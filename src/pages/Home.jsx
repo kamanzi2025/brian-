@@ -59,7 +59,7 @@ export function Home() {
 
   // Outstanding receivables
   const outstanding = useLiveQuery(
-    () => db.customers.toArray().then((rows) => rows.reduce((s, c) => s + (c.balance_owed ?? 0), 0)),
+    () => db.customers.toArray().then((rows) => rows.reduce((s, c) => s + Math.max(0, c.balance_owed ?? 0), 0)),
     []
   )
 

@@ -234,19 +234,24 @@ export async function savePurchase({ purchase, items }) {
 // Records a payment and adjusts the relevant balance.
 //   direction='in'  → received from customer  → reduce customer.balance_owed
 //   direction='out' → paid to supplier         → reduce supplier.balance_owed
+// A customer payment larger than the balance leaves a negative balance — the
+// customer's credit with the shop — rather than silently dropping the excess.
 export async function savePayment({ payment, customerId, supplierId }) {
   await db.transaction(
     'rw',
     [db.payments, db.customers, db.suppliers],
     async () => {
-      await db.payments.put(payment)
+      await db.payments.put({
+        ...payment,
+        customer_id: payment.direction === 'in' ? customerId ?? null : null,
+      })
 
       if (payment.direction === 'in' && customerId) {
         await db.customers
           .where('id')
           .equals(customerId)
           .modify((c) => {
-            c.balance_owed = Math.max(0, +(c.balance_owed || 0) - +payment.amount)
+            c.balance_owed = +(c.balance_owed || 0) - +payment.amount
             c.updated_at = nowIso()
             c.synced = 0
           })

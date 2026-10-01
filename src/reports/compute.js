@@ -258,15 +258,19 @@ export async function computeBalanceSheet() {
     0
   )
 
-  const accountsReceivable = allCustomers.reduce((s, c) => s + (c.balance_owed ?? 0), 0)
+  // A negative balance_owed is customer credit (overpayment) — money the shop
+  // owes back, so it's a liability rather than negative receivables.
+  const accountsReceivable = allCustomers.reduce((s, c) => s + Math.max(0, c.balance_owed ?? 0), 0)
+  const customerCredit = allCustomers.reduce((s, c) => s + Math.max(0, -(c.balance_owed ?? 0)), 0)
 
   const totalAssets = cashOnHand + inventoryValue + accountsReceivable
   const accountsPayable = allSuppliers.reduce((s, sup) => s + (sup.balance_owed ?? 0), 0)
-  const equity = totalAssets - accountsPayable
+  const totalLiabilities = accountsPayable + customerCredit
+  const equity = totalAssets - totalLiabilities
 
   return {
     assets: { cashOnHand, inventoryValue, accountsReceivable, total: totalAssets },
-    liabilities: { accountsPayable, total: accountsPayable },
+    liabilities: { accountsPayable, customerCredit, total: totalLiabilities },
     equity,
   }
 }

@@ -82,6 +82,9 @@ export function BalanceSheet() {
           Liabilities
         </p>
         <BSRow label="Accounts Payable (suppliers)" value={liabilities.accountsPayable} indent />
+        {liabilities.customerCredit > 0 && (
+          <BSRow label="Customer Credit (overpayments)" value={liabilities.customerCredit} indent />
+        )}
         <BSRow separator />
         <BSRow label="Total Liabilities" value={liabilities.total} bold />
       </section>

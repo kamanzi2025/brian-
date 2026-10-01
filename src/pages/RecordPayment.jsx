@@ -57,6 +57,12 @@ export function RecordPayment() {
   const entity = direction === 'in' ? customer : supplier
   const entityLabel = direction === 'in' ? 'Customer' : 'Supplier'
 
+  // Customer paying more than they owe: the extra becomes credit on their account
+  const overpayment =
+    direction === 'in' && customer && +amount > 0
+      ? +amount - Math.max(0, customer.balance_owed ?? 0)
+      : 0
+
   // When user types RMB amount + has a rate, auto-fill local amount
   function handleRmbChange(val) {
     setRmbAmount(val)
@@ -194,9 +200,15 @@ export function RecordPayment() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-semibold text-gray-800">{entity.name}</p>
-                <p className="text-sm text-yellow-600 font-medium">
-                  Balance owed: {fmt(entity.balance_owed ?? 0)}
-                </p>
+                {(entity.balance_owed ?? 0) < 0 ? (
+                  <p className="text-sm text-green-600 font-medium">
+                    Credit: {fmt(-entity.balance_owed)}
+                  </p>
+                ) : (
+                  <p className="text-sm text-yellow-600 font-medium">
+                    Balance owed: {fmt(entity.balance_owed ?? 0)}
+                  </p>
+                )}
               </div>
               <button
                 onClick={() =>
@@ -303,6 +315,13 @@ export function RecordPayment() {
               >
                 Use full balance ({fmt(entity.balance_owed)})
               </button>
+            )}
+            {overpayment > 0 && (
+              <p className="mt-2 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                {customer.name} only owes {fmt(Math.max(0, customer.balance_owed ?? 0))}. The extra{' '}
+                <span className="font-semibold">{fmt(overpayment)}</span> will be kept as credit on
+                their account. Check the amount if this is a mistake.
+              </p>
             )}
           </div>
           <div>
@@ -428,8 +447,8 @@ export function RecordPayment() {
             <p className="font-semibold text-gray-800">{c.name}</p>
             <div className="flex gap-4 text-xs text-gray-400 mt-0.5">
               {c.phone && <span>{c.phone}</span>}
-              <span className={c.balance_owed > 0 ? 'text-yellow-600 font-medium' : ''}>
-                Balance: {fmt(c.balance_owed ?? 0)}
+              <span className={c.balance_owed > 0 ? 'text-yellow-600 font-medium' : c.balance_owed < 0 ? 'text-green-600 font-medium' : ''}>
+                {c.balance_owed < 0 ? `Credit: ${fmt(-c.balance_owed)}` : `Balance: ${fmt(c.balance_owed ?? 0)}`}
               </span>
             </div>
           </div>

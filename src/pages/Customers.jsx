@@ -86,6 +86,9 @@ export function Customers() {
               {c.balance_owed > 0 && (
                 <span className="text-sm font-bold text-yellow-600">Owes {fmt(c.balance_owed)}</span>
               )}
+              {c.balance_owed < 0 && (
+                <span className="text-sm font-bold text-green-600">Credit {fmt(-c.balance_owed)}</span>
+              )}
             </div>
           </button>
         ))}
