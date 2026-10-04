@@ -244,6 +244,7 @@ export async function savePayment({ payment, customerId, supplierId }) {
       await db.payments.put({
         ...payment,
         customer_id: payment.direction === 'in' ? customerId ?? null : null,
+        deleted: false,
       })
 
       if (payment.direction === 'in' && customerId) {

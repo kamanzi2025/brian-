@@ -46,7 +46,7 @@ export function SupplierDetail() {
     [id]
   )
   const payments = useLiveQuery(
-    () => db.payments.where('supplier_id').equals(id).reverse().sortBy('date'),
+    () => db.payments.where('supplier_id').equals(id).filter((p) => !p.deleted).reverse().sortBy('date'),
     [id]
   )
 

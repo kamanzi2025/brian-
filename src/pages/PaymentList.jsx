@@ -22,6 +22,7 @@ export function PaymentList() {
       db.payments
         .where('date')
         .between(range.from, range.to, true, true)
+        .filter((p) => !p.deleted)
         .reverse()
         .sortBy('date')
         .then((rows) => rows.reverse()),

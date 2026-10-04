@@ -225,7 +225,7 @@ export async function computeBalanceSheet() {
   const [allSales, allPayments, allExpenses, allPurchases, allProducts, allCustomers, allSuppliers] =
     await Promise.all([
       db.sales.filter((s) => !s.voided && s.status !== 'cancelled').toArray(),
-      db.payments.toArray(),
+      db.payments.filter((p) => !p.deleted).toArray(),
       db.expenses.toArray(),
       db.purchases.toArray(),
       db.products.toArray(),
@@ -283,7 +283,7 @@ export async function computeCashFlow({ from, to }) {
       .where('date').between(from, to, true, true)
       .filter((s) => !s.voided && s.status !== 'cancelled')
       .toArray(),
-    db.payments.where('date').between(from, to, true, true).toArray(),
+    db.payments.where('date').between(from, to, true, true).filter((p) => !p.deleted).toArray(),
     db.expenses.where('date').between(from, to, true, true).toArray(),
   ])
 
