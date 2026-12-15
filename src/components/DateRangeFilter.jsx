@@ -1,4 +1,5 @@
 import { today } from '../utils/format'
+import { addDays, startOfMonth, startOfWeek } from '../utils/dates'
 
 /**
  * DateRangeFilter — compact two-input date picker with quick-select pills.
@@ -22,27 +23,19 @@ export function DateRangeFilter({ from, to, onChange }) {
     {
       label: 'This week',
       get() {
-        const now = new Date()
-        const day = now.getDay()
-        const mon = new Date(now)
-        mon.setDate(now.getDate() - ((day + 6) % 7))
-        return { from: mon.toISOString().split('T')[0], to: today() }
+        return { from: startOfWeek(today()), to: today() }
       },
     },
     {
       label: 'This month',
       get() {
-        const now = new Date()
-        const first = new Date(now.getFullYear(), now.getMonth(), 1)
-        return { from: first.toISOString().split('T')[0], to: today() }
+        return { from: startOfMonth(today()), to: today() }
       },
     },
     {
       label: 'Last 30d',
       get() {
-        const d = new Date()
-        d.setDate(d.getDate() - 29)
-        return { from: d.toISOString().split('T')[0], to: today() }
+        return { from: addDays(today(), -29), to: today() }
       },
     },
   ]

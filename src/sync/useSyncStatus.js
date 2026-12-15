@@ -20,6 +20,28 @@ function reportSyncError(message) {
   window.dispatchEvent(new Event(SYNC_ERROR_EVENT))
 }
 
+// Fired after every sync attempt (success or failure).
+export const SYNC_FINISHED_EVENT = 'autoparts:sync-finished'
+
+/**
+ * True while this device has never completed a sync and the first download
+ * is still running, i.e. local data may be empty. Reports use it to show a
+ * loading state instead of zeros. Becomes false after the first attempt
+ * ends, even if it failed, so reports are never blocked indefinitely.
+ */
+export function useFirstSyncPending() {
+  const initial = () =>
+    SUPABASE_CONFIGURED && navigator.onLine && !localStorage.getItem('autoparts_lastSyncedAt')
+  const [pending, setPending] = useState(initial)
+  useEffect(() => {
+    if (!pending) return
+    const done = () => setPending(false)
+    window.addEventListener(SYNC_FINISHED_EVENT, done)
+    return () => window.removeEventListener(SYNC_FINISHED_EVENT, done)
+  }, [pending])
+  return pending
+}
+
 export function useLastSyncError() {
   const [message, setMessage] = useState(() => localStorage.getItem(SYNC_ERROR_KEY))
   useEffect(() => {
@@ -61,6 +83,7 @@ export function useSyncStatus() {
       reportSyncError(err.message)
     } finally {
       syncingRef.current = false
+      window.dispatchEvent(new Event(SYNC_FINISHED_EVENT))
     }
   }, [])
 

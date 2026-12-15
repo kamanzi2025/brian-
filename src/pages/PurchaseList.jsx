@@ -5,6 +5,7 @@ import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { DateRangeFilter } from '../components/DateRangeFilter'
 import { fmt, today } from '../utils/format'
+import { addDays } from '../utils/dates'
 
 const STATUS_LABELS = {
   paid: 'Paid',
@@ -20,7 +21,7 @@ const STATUS_COLORS = {
 
 export function PurchaseList() {
   const navigate = useNavigate()
-  const defaultFrom = (() => { const d = new Date(); d.setDate(d.getDate() - 29); return d.toISOString().split('T')[0] })()
+  const defaultFrom = addDays(today(), -29)
   const [range, setRange] = useState({ from: defaultFrom, to: today() })
   const [statusFilter, setStatusFilter] = useState('all')
 

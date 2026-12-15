@@ -17,12 +17,13 @@ const revenueOf = (rows) =>
   rows.reduce((s, r) => s + (r.subtotal ?? ((r.total ?? 0) - (r.vat_amount ?? 0))), 0)
 
 function HeroRevenue({ value, previous }) {
+  const loading = value === undefined
   const shown = useCountUp(value ?? 0)
-  const change = previous > 0 ? ((value - previous) / previous) * 100 : null
+  const change = !loading && previous > 0 ? ((value - previous) / previous) * 100 : null
   return (
     <div className="glass-hero fade-in p-5 sm:p-6">
       <p className="text-sm font-medium text-white/85">Today's Sales</p>
-      <p className="text-3xl sm:text-4xl font-bold tabular-nums mt-1 break-all">{fmt(shown)}</p>
+      <p className="text-3xl sm:text-4xl font-bold tabular-nums mt-1 break-all">{loading ? '…' : fmt(shown)}</p>
       <div className="flex items-center gap-2 mt-2 text-sm text-white/90">
         {change != null ? (
           <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 font-semibold">
@@ -35,6 +36,7 @@ function HeroRevenue({ value, previous }) {
     </div>
   )
 }
+import { addDays } from '../utils/dates'
 
 const SYNCED_TABLES = [
   'products', 'customers', 'suppliers', 'sales', 'expenses', 'payments',
@@ -61,7 +63,7 @@ export function Home() {
   )
 
   // Yesterday's revenue — display only, for the hero card's change indicator
-  const yesterdayStr = new Date(new Date(todayStr + 'T00:00:00Z').getTime() - 86400000).toISOString().slice(0, 10)
+  const yesterdayStr = addDays(todayStr, -1)
   const yesterdayRevenue = useLiveQuery(
     () =>
       db.sales
@@ -75,7 +77,7 @@ export function Home() {
 
   // Gross margin % (last 30 days) — uses cost_price on sale_items with product fallback
   const grossMargin = useLiveQuery(async () => {
-    const cutoff = (() => { const d = new Date(); d.setDate(d.getDate() - 29); return d.toISOString().split('T')[0] })()
+    const cutoff = addDays(todayStr, -29)
     const sales = await db.sales
       .where('date').aboveOrEqual(cutoff)
       .filter((s) => !s.voided && s.status !== 'cancelled')
@@ -98,7 +100,7 @@ export function Home() {
       cogs += item.quantity * cost
     }
     return revenue > 0 ? ((revenue - cogs) / revenue) * 100 : null
-  }, [])
+  }, [todayStr])
 
   // Outstanding receivables
   const outstanding = useLiveQuery(
@@ -166,7 +168,7 @@ export function Home() {
         )}
 
         {/* Hero: today's sales */}
-        <HeroRevenue value={todayRevenue ?? 0} previous={yesterdayRevenue ?? 0} />
+        <HeroRevenue value={todayRevenue} previous={yesterdayRevenue ?? 0} />
 
         {/* Stat cards */}
         <div className="grid grid-cols-2 gap-3">

@@ -1,4 +1,4 @@
-import { useLiveQuery } from 'dexie-react-hooks'
+import { useReportQuery } from '../../hooks/useReportQuery'
 import { computePL, computePLMonthly } from '../../reports/compute'
 import { BarChart } from '../../components/BarChart'
 import { fmt } from '../../utils/format'
@@ -41,8 +41,8 @@ function Pct({ value }) {
 }
 
 export function PLReport({ from, to }) {
-  const data = useLiveQuery(() => computePL({ from, to }), [from, to])
-  const monthly = useLiveQuery(() => computePLMonthly({ from, to }), [from, to])
+  const data = useReportQuery(computePL, { from, to })
+  const monthly = useReportQuery(computePLMonthly, { from, to })
 
   if (!data) return <Skeleton />
 
