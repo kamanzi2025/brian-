@@ -15,7 +15,7 @@ const METHODS = [
 ]
 
 const inputCls =
-  'w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+  'glass-input px-4 py-3 text-base'
 
 export function RecordPayment() {
   const navigate = useNavigate()
@@ -163,8 +163,8 @@ export function RecordPayment() {
         )}
 
         {/* ── Direction toggle ──────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+        <section className="glass-card p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Payment Direction
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -192,8 +192,8 @@ export function RecordPayment() {
         </section>
 
         {/* ── Entity picker ─────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+        <section className="glass-card p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             {entityLabel}
           </p>
           {entity ? (
@@ -233,15 +233,15 @@ export function RecordPayment() {
 
         {/* ── RMB Converter (supplier payments only) ────── */}
         {direction === 'out' && (
-          <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+          <section className="glass-card p-4">
             <button
               onClick={() => setShowRmbConverter((v) => !v)}
               className="flex items-center justify-between w-full"
             >
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
                 RMB Currency Converter
               </p>
-              <span className="text-gray-400 text-sm">{showRmbConverter ? '∧' : '∨'}</span>
+              <span className="text-gray-500 text-sm">{showRmbConverter ? '∧' : '∨'}</span>
             </button>
             {showRmbConverter && (
               <div className="mt-3 space-y-3">
@@ -258,7 +258,7 @@ export function RecordPayment() {
                       type="number"
                       min="0"
                       step="0.01"
-                      className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="glass-input px-3 py-2.5 text-sm"
                       value={rmbAmount}
                       onChange={(e) => handleRmbChange(e.target.value)}
                       placeholder="0.00"
@@ -270,7 +270,7 @@ export function RecordPayment() {
                       type="number"
                       min="0"
                       step="0.01"
-                      className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="glass-input px-3 py-2.5 text-sm"
                       value={exchangeRate}
                       onChange={(e) => handleRateChange(e.target.value)}
                     />
@@ -290,7 +290,7 @@ export function RecordPayment() {
         )}
 
         {/* ── Amount + date ─────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-3">
+        <section className="glass-card p-4 space-y-3">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Amount <span className="text-red-500">*</span>
@@ -347,8 +347,8 @@ export function RecordPayment() {
 
         {/* ── Supplier-specific fields ─────────────────── */}
         {direction === 'out' && (
-          <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-3">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+          <section className="glass-card p-4 space-y-3">
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
               Supplier Payment Details
             </p>
             <div>
@@ -401,8 +401,8 @@ export function RecordPayment() {
         )}
 
         {/* ── Payment method ────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Method</p>
+        <section className="glass-card p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Method</p>
           <div className="grid grid-cols-2 gap-2">
             {METHODS.map(({ key, label }) => (
               <button
@@ -445,7 +445,7 @@ export function RecordPayment() {
         renderItem={(c) => (
           <div>
             <p className="font-semibold text-gray-800">{c.name}</p>
-            <div className="flex gap-4 text-xs text-gray-400 mt-0.5">
+            <div className="flex gap-4 text-xs text-gray-500 mt-0.5">
               {c.phone && <span>{c.phone}</span>}
               <span className={c.balance_owed > 0 ? 'text-yellow-600 font-medium' : c.balance_owed < 0 ? 'text-green-600 font-medium' : ''}>
                 {c.balance_owed < 0 ? `Credit: ${fmt(-c.balance_owed)}` : `Balance: ${fmt(c.balance_owed ?? 0)}`}
@@ -470,7 +470,7 @@ export function RecordPayment() {
         renderItem={(s) => (
           <div>
             <p className="font-semibold text-gray-800">{s.name}</p>
-            <div className="flex gap-4 text-xs text-gray-400 mt-0.5">
+            <div className="flex gap-4 text-xs text-gray-500 mt-0.5">
               {s.phone && <span>{s.phone}</span>}
               <span className={s.balance_owed > 0 ? 'text-yellow-600 font-medium' : 'text-green-600 font-medium'}>
                 {s.balance_owed > 0 ? `Balance: ${fmt(s.balance_owed)}` : '✓ Paid in full'}

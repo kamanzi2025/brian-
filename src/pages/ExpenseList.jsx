@@ -38,7 +38,7 @@ export function ExpenseList() {
   return (
     <Layout title="Expenses" showBack>
       <div className="space-y-4 pb-4">
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+        <section className="glass-card p-4">
           <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />
         </section>
 
@@ -81,14 +81,14 @@ export function ExpenseList() {
 
         {/* List */}
         {expenses === undefined ? (
-          <p className="text-center text-gray-400 py-10">Loading…</p>
+          <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">No expenses in this period.</p>
+          <p className="text-center text-gray-500 py-10">No expenses in this period.</p>
         ) : (
           filtered.map((expense) => (
             <div
               key={expense.id}
-              className="bg-white rounded-xl border border-gray-100 shadow-sm p-4"
+              className="glass-card p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -96,7 +96,7 @@ export function ExpenseList() {
                     {expense.description || expense.category || 'Expense'}
                   </p>
                   <div className="flex gap-2 mt-0.5">
-                    <p className="text-xs text-gray-400">{expense.date}</p>
+                    <p className="text-xs text-gray-500">{expense.date}</p>
                     {expense.category && (
                       <>
                         <span className="text-xs text-gray-300">·</span>

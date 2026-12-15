@@ -49,12 +49,12 @@ function ActionCard({ emoji, label, description, onClick }) {
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-4 bg-white border border-gray-100 rounded-xl p-4 shadow-sm text-left hover:shadow-md active:bg-gray-50 transition-shadow"
+      className="w-full flex items-center gap-4 glass-card p-4 text-left lift active:bg-white/90"
     >
       <span className="text-3xl w-10 text-center shrink-0">{emoji}</span>
       <div>
         <p className="font-semibold text-gray-800">{label}</p>
-        <p className="text-sm text-gray-400 mt-0.5">{description}</p>
+        <p className="text-sm text-gray-500 mt-0.5">{description}</p>
       </div>
       <svg className="w-5 h-5 text-gray-300 ml-auto shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -90,7 +90,7 @@ export function More() {
 
         {/* Quick actions */}
         <section>
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Quick Actions
           </p>
           <div className="space-y-2">
@@ -111,7 +111,7 @@ export function More() {
 
         {/* Transactions */}
         <section>
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Transactions
           </p>
           <div className="space-y-2">
@@ -156,7 +156,7 @@ export function More() {
 
         {/* Reports */}
         <section>
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Reports
           </p>
           <ActionCard
@@ -169,7 +169,7 @@ export function More() {
 
         {/* Data management */}
         <section>
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Data
           </p>
           <div className="space-y-2">
@@ -190,7 +190,7 @@ export function More() {
 
         {/* Settings */}
         <section>
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Settings
           </p>
           <ActionCard
@@ -203,7 +203,7 @@ export function More() {
 
         {/* Backup & Restore */}
         <section>
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Backup &amp; Restore
           </p>
           <div className="space-y-2">

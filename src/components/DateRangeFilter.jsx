@@ -80,7 +80,7 @@ export function DateRangeFilter({ from, to, onChange }) {
           onChange={(e) => set('from', e.target.value)}
           className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
-        <span className="text-gray-400 text-sm">–</span>
+        <span className="text-gray-500 text-sm">–</span>
         <input
           type="date"
           value={to}

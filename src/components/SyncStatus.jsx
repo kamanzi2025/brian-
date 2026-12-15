@@ -55,7 +55,7 @@ export function SyncStatus({ status, lastSyncedAt, error, onRetry }) {
       <span className={`w-2 h-2 rounded-full flex-shrink-0 ${dot}`} />
       <span className={`font-medium ${text}`}>{label}</span>
       {formattedTime && status === 'synced' && (
-        <span className="text-gray-400">at {formattedTime}</span>
+        <span className="text-gray-500">at {formattedTime}</span>
       )}
       {status === 'error' && (
         <button
@@ -66,7 +66,7 @@ export function SyncStatus({ status, lastSyncedAt, error, onRetry }) {
         </button>
       )}
       {error && status === 'error' && (
-        <span className="text-xs text-gray-400 truncate max-w-[200px]" title={error}>
+        <span className="text-xs text-gray-500 truncate max-w-[200px]" title={error}>
           ({error})
         </span>
       )}

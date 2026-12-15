@@ -17,7 +17,7 @@ export function APAging() {
 
   if (data.total === 0) {
     return (
-      <div className="text-center py-16 text-gray-400">
+      <div className="text-center py-16 text-gray-500">
         <p className="text-3xl mb-2">✅</p>
         <p className="font-medium text-gray-600">No outstanding supplier balances</p>
         <p className="text-sm mt-1">All supplier invoices are paid.</p>

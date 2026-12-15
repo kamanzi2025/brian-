@@ -20,7 +20,7 @@ export function CashFlow({ from, to }) {
 
   if (data.rows.length === 0) {
     return (
-      <div className="text-center py-16 text-gray-400">
+      <div className="text-center py-16 text-gray-500">
         <p className="text-2xl mb-2">💸</p>
         <p>No cash transactions in this period.</p>
       </div>
@@ -63,8 +63,8 @@ export function CashFlow({ from, to }) {
 
       {/* ── Weekly chart ───────────────────────────────── */}
       {data.weeklyData.length > 0 && (
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+        <section className="glass-dense p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Weekly Cash Movement
           </p>
           <BarChart
@@ -79,8 +79,8 @@ export function CashFlow({ from, to }) {
       )}
 
       {/* ── Transaction log ────────────────────────────── */}
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+      <section className="glass-dense overflow-hidden">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
           Transactions ({data.rows.length})
         </p>
         {data.rows.map((row, i) => (
@@ -95,7 +95,7 @@ export function CashFlow({ from, to }) {
             />
             <div className="flex-1 min-w-0">
               <p className="text-sm text-gray-700 truncate">{row.label}</p>
-              <p className="text-xs text-gray-400">{displayDate(row.date)}</p>
+              <p className="text-xs text-gray-500">{displayDate(row.date)}</p>
             </div>
             <span
               className={`text-sm font-semibold tabular-nums shrink-0 ${

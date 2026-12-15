@@ -47,7 +47,7 @@ export function InventoryReport() {
           <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
             <p className="text-xs font-medium text-gray-500">Cost Value</p>
             <p className="text-base font-bold text-gray-800 tabular-nums mt-0.5 leading-tight">{fmt(data.totalValue)}</p>
-            <p className="text-xs text-gray-400 mt-0.5">what you paid</p>
+            <p className="text-xs text-gray-500 mt-0.5">what you paid</p>
           </div>
           <div className="bg-blue-50 rounded-xl p-3 border border-blue-100">
             <p className="text-xs font-medium text-blue-600">Wholesale</p>
@@ -73,7 +73,7 @@ export function InventoryReport() {
           </div>
         </div>
 
-        <p className="text-xs text-gray-400 text-center">
+        <p className="text-xs text-gray-500 text-center">
           {data.totalProducts} products · {data.outOfStock} out of stock · {data.lowStock} low stock
         </p>
       </div>
@@ -87,7 +87,7 @@ export function InventoryReport() {
             className={`px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
               filter === f.key
                 ? 'bg-blue-700 text-white'
-                : 'bg-white text-gray-600 border border-gray-200'
+                : 'bg-white/70 text-gray-700 border border-white/80'
             }`}
           >
             {f.label}
@@ -109,9 +109,9 @@ export function InventoryReport() {
 
       {/* ── Product rows ───────────────────────────────── */}
       {rows.length === 0 ? (
-        <p className="text-center text-gray-400 py-10">No products match this filter.</p>
+        <p className="text-center text-gray-500 py-10">No products match this filter.</p>
       ) : (
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="glass-dense overflow-hidden">
           {rows.map((p, i) => (
             <div
               key={p.id}
@@ -128,22 +128,22 @@ export function InventoryReport() {
                     {!p.isOutOfStock && p.isLowStock && <span className="text-xs px-1.5 py-0.5 bg-yellow-100 text-yellow-700 rounded-full font-medium">Low</span>}
                     {p.isSlowMover && !p.isOutOfStock && <span className="text-xs px-1.5 py-0.5 bg-orange-100 text-orange-700 rounded-full font-medium">Slow</span>}
                   </div>
-                  {p.sku && <p className="text-xs text-gray-400 mt-0.5">SKU: {p.sku}{p.category ? ` · ${p.category}` : ''}</p>}
-                  <p className="text-xs text-gray-400">Last sold: {p.lastSoldDate ? displayDate(p.lastSoldDate) : 'Never'}</p>
+                  {p.sku && <p className="text-xs text-gray-500 mt-0.5">SKU: {p.sku}{p.category ? ` · ${p.category}` : ''}</p>}
+                  <p className="text-xs text-gray-500">Last sold: {p.lastSoldDate ? displayDate(p.lastSoldDate) : 'Never'}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-xs text-gray-400">{p.qty_total} units total</p>
+                  <p className="text-xs text-gray-500">{p.qty_total} units total</p>
                 </div>
               </div>
 
               {/* 3 price points per unit */}
               <div className="grid grid-cols-3 gap-1.5 mb-2">
                 <div className="bg-gray-50 rounded-lg px-2 py-1.5">
-                  <p className="text-xs text-gray-400">Cost/unit</p>
+                  <p className="text-xs text-gray-500">Cost/unit</p>
                   <p className="text-sm font-bold text-gray-700">{fmt(p.cost_price ?? 0)}</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg px-2 py-1.5">
-                  <p className="text-xs text-gray-400">Wholesale</p>
+                  <p className="text-xs text-gray-500">Wholesale</p>
                   <p className="text-sm font-bold text-gray-700">{fmt(p.wholesale_price ?? 0)}</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg px-2 py-1.5">
@@ -170,11 +170,11 @@ export function InventoryReport() {
               {p.qty_total > 0 && (
                 <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-gray-100">
                   <div>
-                    <p className="text-xs text-gray-400">Cost value</p>
+                    <p className="text-xs text-gray-500">Cost value</p>
                     <p className="text-xs font-semibold text-gray-700">{fmt(p.stockValue)}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-400">Wholesale val.</p>
+                    <p className="text-xs text-gray-500">Wholesale val.</p>
                     <p className="text-xs font-semibold text-gray-700">{fmt(p.wholesaleValue)}</p>
                   </div>
                   <div>
@@ -196,7 +196,7 @@ export function InventoryReport() {
           </p>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <p className="text-xs text-gray-400">Cost value</p>
+              <p className="text-xs text-gray-500">Cost value</p>
               <p className="text-sm font-bold text-gray-700">{fmt(filteredCostValue)}</p>
             </div>
             <div>

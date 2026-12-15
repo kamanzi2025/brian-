@@ -34,7 +34,7 @@ export function Reports() {
             className={`flex-shrink-0 px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
               tab === t.key
                 ? 'bg-blue-700 text-white'
-                : 'bg-white text-gray-600 border border-gray-200'
+                : 'bg-white/70 text-gray-700 border border-white/80'
             }`}
           >
             {t.label}
@@ -53,7 +53,7 @@ export function Reports() {
                 className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                   preset === p.key
                     ? 'bg-gray-700 text-white'
-                    : 'bg-white text-gray-600 border border-gray-200'
+                    : 'bg-white/70 text-gray-700 border border-white/80'
                 }`}
               >
                 {p.label}
@@ -69,7 +69,7 @@ export function Reports() {
                   type="date"
                   value={customFrom}
                   onChange={(e) => setCustomFrom(e.target.value)}
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="glass-input px-3 py-2 text-sm"
                 />
               </div>
               <div className="flex-1">
@@ -79,14 +79,14 @@ export function Reports() {
                   value={customTo}
                   min={customFrom}
                   onChange={(e) => setCustomTo(e.target.value)}
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="glass-input px-3 py-2 text-sm"
                 />
               </div>
             </div>
           )}
 
           {preset !== 'custom' && (
-            <p className="text-xs text-gray-400 text-center">
+            <p className="text-xs text-gray-500 text-center">
               {from} → {to}
             </p>
           )}

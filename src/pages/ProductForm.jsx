@@ -33,7 +33,7 @@ function Field({ label, required, children }) {
 }
 
 const inputCls =
-  'w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+  'glass-input px-4 py-3 text-base'
 
 export function ProductForm() {
   const { id } = useParams()
@@ -142,10 +142,10 @@ export function ProductForm() {
 
         {/* Active toggle */}
         {isEditing && (
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center justify-between">
+          <div className="glass-card px-4 py-3 flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-gray-700">Active</p>
-              <p className="text-xs text-gray-400">Inactive products are hidden from the sales screen</p>
+              <p className="text-xs text-gray-500">Inactive products are hidden from the sales screen</p>
             </div>
             <button
               onClick={() => set('active', !form.active)}
@@ -228,7 +228,7 @@ export function ProductForm() {
         </div>
 
         {/* Pricing */}
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Pricing</p>
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Pricing</p>
         <div className="grid grid-cols-3 gap-3">
           <Field label="Cost Price">
             <input
@@ -260,7 +260,7 @@ export function ProductForm() {
         </div>
 
         {/* Stock */}
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Stock</p>
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Stock</p>
         <div className="grid grid-cols-3 gap-3">
           <Field label="Warehouse Qty">
             <input
@@ -313,7 +313,7 @@ export function ProductForm() {
         </div>
 
         {/* Vehicle compatibility */}
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
           Vehicle Compatibility (optional)
         </p>
         <div className="grid grid-cols-2 gap-3">

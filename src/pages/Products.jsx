@@ -70,19 +70,19 @@ export function Products() {
     <div className="flex items-center gap-2">
       <button
         onClick={() => setShowImport(true)}
-        className="flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white text-sm font-semibold px-3 py-1.5 rounded-lg"
+        className="glass-btn text-sm px-3 py-1.5"
       >
         Import
       </button>
       <button
         onClick={() => navigate('/stock/transfer')}
-        className="flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white text-sm font-semibold px-3 py-1.5 rounded-lg"
+        className="glass-btn text-sm px-3 py-1.5"
       >
         Transfer
       </button>
       <button
         onClick={() => navigate('/products/new')}
-        className="flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white text-sm font-semibold px-3 py-1.5 rounded-lg"
+        className="glass-btn text-sm px-3 py-1.5"
       >
         + Add
       </button>
@@ -97,7 +97,7 @@ export function Products() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search name, SKU, part number, category…"
-          className="w-full border border-gray-300 bg-white rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="glass-input px-4 py-3 text-base"
         />
 
         {/* Filter tabs + view toggle */}
@@ -112,7 +112,7 @@ export function Products() {
               className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
                 filter === key
                   ? 'bg-blue-700 text-white'
-                  : 'bg-white text-gray-600 border border-gray-200'
+                  : 'bg-white/70 text-gray-700 border border-white/80'
               }`}
             >
               {label}
@@ -123,7 +123,7 @@ export function Products() {
             <button
               onClick={() => setViewMode('cards')}
               className={`px-3 py-1.5 text-sm font-medium transition-colors ${
-                viewMode === 'cards' ? 'bg-blue-700 text-white' : 'bg-white text-gray-500'
+                viewMode === 'cards' ? 'bg-blue-700 text-white' : 'bg-white/70 text-gray-700'
               }`}
             >
               Cards
@@ -131,7 +131,7 @@ export function Products() {
             <button
               onClick={() => setViewMode('table')}
               className={`px-3 py-1.5 text-sm font-medium transition-colors ${
-                viewMode === 'table' ? 'bg-blue-700 text-white' : 'bg-white text-gray-500'
+                viewMode === 'table' ? 'bg-blue-700 text-white' : 'bg-white/70 text-gray-700'
               }`}
             >
               Table
@@ -140,14 +140,14 @@ export function Products() {
         </div>
 
         {allProducts === undefined ? (
-          <p className="text-center text-gray-400 py-10">Loading…</p>
+          <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : visible.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">
+          <p className="text-center text-gray-500 py-10">
             {query ? 'No products match your search.' : 'No products yet. Tap Add to create one.'}
           </p>
         ) : viewMode === 'table' ? (
           /* ── TABLE VIEW ─────────────────────────────── */
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+          <div className="glass-dense overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
@@ -172,11 +172,11 @@ export function Products() {
                         onClick={() => navigate(`/products/${product.id}/edit`)}
                         className="border-t border-gray-50 hover:bg-gray-50 cursor-pointer"
                       >
-                        <td className="px-3 py-2.5 text-gray-400 text-xs whitespace-nowrap">{date}</td>
+                        <td className="px-3 py-2.5 text-gray-500 text-xs whitespace-nowrap">{date}</td>
                         <td className="px-3 py-2.5">
                           <p className="font-semibold text-gray-800 truncate max-w-[140px]">{product.name}</p>
-                          {product.category && <p className="text-xs text-gray-400">{product.category}</p>}
-                          <p className="text-xs text-gray-400">Qty: {qty}</p>
+                          {product.category && <p className="text-xs text-gray-500">{product.category}</p>}
+                          <p className="text-xs text-gray-500">Qty: {qty}</p>
                         </td>
                         <td className="px-3 py-2.5 text-gray-600 text-xs whitespace-nowrap">{partNo}</td>
                         <td className="px-3 py-2.5 text-right text-gray-700 font-medium whitespace-nowrap">
@@ -220,12 +220,12 @@ export function Products() {
               <button
                 key={product.id}
                 onClick={() => navigate(`/products/${product.id}/edit`)}
-                className="w-full text-left bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md active:bg-gray-50 transition-shadow"
+                className="w-full text-left glass-dense p-4 lift active:bg-white/90"
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="min-w-0 flex-1">
                     <ProductInfo product={product} />
-                    {product.category && <p className="text-xs text-gray-400">{product.category}</p>}
+                    {product.category && <p className="text-xs text-gray-500">{product.category}</p>}
                   </div>
                   <div className="shrink-0">{stockBadge(product)}</div>
                 </div>
@@ -233,11 +233,11 @@ export function Products() {
                 {/* 3 price points */}
                 <div className="grid grid-cols-3 gap-1.5 mb-2">
                   <div className="bg-gray-50 rounded-lg px-2 py-1.5">
-                    <p className="text-xs text-gray-400">Cost</p>
+                    <p className="text-xs text-gray-500">Cost</p>
                     <p className="text-sm font-bold text-gray-700">{fmt(product.cost_price ?? 0)}</p>
                   </div>
                   <div className="bg-gray-50 rounded-lg px-2 py-1.5">
-                    <p className="text-xs text-gray-400">Wholesale</p>
+                    <p className="text-xs text-gray-500">Wholesale</p>
                     <p className="text-sm font-bold text-gray-700">{fmt(product.wholesale_price ?? 0)}</p>
                   </div>
                   <div className="bg-blue-50 rounded-lg px-2 py-1.5">
@@ -263,11 +263,11 @@ export function Products() {
                 {qtyTotal > 0 && (
                   <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-gray-100">
                     <div>
-                      <p className="text-xs text-gray-400">Cost value</p>
+                      <p className="text-xs text-gray-500">Cost value</p>
                       <p className="text-sm font-semibold text-gray-700">{fmt(costVal)}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-gray-400">Wholesale value</p>
+                      <p className="text-xs text-gray-500">Wholesale value</p>
                       <p className="text-sm font-semibold text-green-700">{fmt(wholesaleVal)}</p>
                     </div>
                   </div>

@@ -132,22 +132,22 @@ export function NewQuotation() {
       <div className="space-y-4 pb-4">
 
         {/* Customer */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Customer</p>
+        <section className="glass-card p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Customer</p>
           {customer ? (
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-semibold text-gray-800">{customer.name}</p>
-                {customer.phone && <p className="text-sm text-gray-400">{customer.phone}</p>}
+                {customer.phone && <p className="text-sm text-gray-500">{customer.phone}</p>}
               </div>
-              <button onClick={() => setCustomer(null)} className="text-xs text-gray-400 underline">
+              <button onClick={() => setCustomer(null)} className="text-xs text-gray-500 underline">
                 Remove
               </button>
             </div>
           ) : (
             <button
               onClick={() => setShowCustomerPicker(true)}
-              className="w-full text-left text-gray-400 text-sm py-1"
+              className="w-full text-left text-gray-500 text-sm py-1"
             >
               Optional — tap to assign customer →
             </button>
@@ -155,8 +155,8 @@ export function NewQuotation() {
         </section>
 
         {/* Expiry date */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+        <section className="glass-card p-4">
+          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             Expiry Date (optional)
           </label>
           <input
@@ -169,12 +169,12 @@ export function NewQuotation() {
         </section>
 
         {/* Items */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+        <section className="glass-card overflow-hidden">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
             Items
           </p>
           {items.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-6">No items yet.</p>
+            <p className="text-gray-500 text-sm text-center py-6">No items yet.</p>
           ) : (
             items.map((item, idx) => (
               <div key={idx} className="px-4 py-3 border-t border-gray-50">
@@ -189,7 +189,7 @@ export function NewQuotation() {
                 </div>
                 <div className="flex items-center gap-3">
                   <QtyControl value={item.quantity} onChange={(qty) => updateQty(idx, qty)} />
-                  <span className="text-gray-400 text-sm">×</span>
+                  <span className="text-gray-500 text-sm">×</span>
                   <div className="flex-1">
                     <input
                       type="number"
@@ -219,8 +219,8 @@ export function NewQuotation() {
         </section>
 
         {/* Notes */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+        <section className="glass-card p-4">
+          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             Notes (optional)
           </label>
           <textarea
@@ -233,7 +233,7 @@ export function NewQuotation() {
         </section>
 
         {/* Totals */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+        <div className="glass-card p-4 space-y-2">
           <div className="flex items-center justify-between text-sm text-gray-500">
             <span>Subtotal ({items.length} item{items.length !== 1 ? 's' : ''})</span>
             <span>{fmt(subtotal)}</span>
@@ -274,11 +274,11 @@ export function NewQuotation() {
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-gray-800 truncate">{p.name}</p>
-              {p.sku && <p className="text-xs text-gray-400">SKU: {p.sku}</p>}
+              {p.sku && <p className="text-xs text-gray-500">SKU: {p.sku}</p>}
             </div>
             <div className="text-right shrink-0">
               <p className="font-bold text-gray-800">{fmt(p.selling_price)}</p>
-              <p className="text-xs text-gray-400">{p.qty_store ?? 0} in store</p>
+              <p className="text-xs text-gray-500">{p.qty_store ?? 0} in store</p>
             </div>
           </div>
         )}
@@ -296,7 +296,7 @@ export function NewQuotation() {
         renderItem={(c) => (
           <div>
             <p className="font-semibold text-gray-800">{c.name}</p>
-            {c.phone && <p className="text-xs text-gray-400">{c.phone}</p>}
+            {c.phone && <p className="text-xs text-gray-500">{c.phone}</p>}
           </div>
         )}
       />

@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { computePL, computePLMonthly } from '../../reports/compute'
 import { BarChart } from '../../components/BarChart'
 import { fmt } from '../../utils/format'
+import { useCountUp } from '../../hooks/useCountUp'
 
 // Renders a single P&L line item: label on the left, value on the right.
 // negative=true wraps the value in parentheses (accounting convention).
@@ -61,8 +62,8 @@ export function PLReport({ from, to }) {
       </div>
 
       {/* ── P&L breakdown ──────────────────────────────── */}
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+      <section className="glass-dense p-4">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
           Breakdown
         </p>
         <PLRow label={`Revenue  (${data.saleCount} sales)`} value={data.revenue} bold />
@@ -91,21 +92,21 @@ export function PLReport({ from, to }) {
           </div>
         </div>
 
-        <p className="text-xs text-gray-400 mt-3">
+        <p className="text-xs text-gray-500 mt-3">
           * COGS uses current product cost prices as an approximation.
         </p>
       </section>
 
       {/* ── VAT collected (informational — not part of revenue/profit) ── */}
       {data.vatCollected > 0 && (
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+        <section className="glass-dense p-4">
           <div className="flex justify-between items-baseline">
             <span className="text-sm text-gray-600">VAT Collected (18%)</span>
             <span className="text-sm font-semibold text-gray-700 tabular-nums">
               {fmt(data.vatCollected)}
             </span>
           </div>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-gray-500 mt-1">
             Shown for reference only — held for tax remittance, not counted as revenue or profit.
           </p>
         </section>
@@ -113,8 +114,8 @@ export function PLReport({ from, to }) {
 
       {/* ── Expense breakdown ───────────────────────────── */}
       {expenseEntries.length > 0 && (
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+        <section className="glass-dense p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Expenses by Category
           </p>
           {expenseEntries.map(([cat, amount]) => (
@@ -136,8 +137,8 @@ export function PLReport({ from, to }) {
 
       {/* ── Monthly trend chart ─────────────────────────── */}
       {monthly && monthly.length > 1 && (
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+        <section className="glass-dense p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Monthly Trend
           </p>
           <BarChart
@@ -148,7 +149,7 @@ export function PLReport({ from, to }) {
             ]}
             height={180}
           />
-          <p className="text-xs text-gray-400 mt-2 text-center">
+          <p className="text-xs text-gray-500 mt-2 text-center">
             Red bars = months with a net loss
           </p>
         </section>
@@ -159,14 +160,15 @@ export function PLReport({ from, to }) {
 
 function KpiCard({ label, value, color }) {
   const colors = {
-    blue: 'text-blue-700 bg-blue-50',
-    green: 'text-green-700 bg-green-50',
-    red: 'text-red-700 bg-red-50',
+    blue: 'text-blue-800',
+    green: 'text-green-700',
+    red: 'text-red-700',
   }
+  const shown = useCountUp(value)
   return (
-    <div className={`rounded-xl p-3 ${colors[color]}`}>
-      <p className="text-xs font-medium opacity-70">{label}</p>
-      <p className="text-lg font-bold tabular-nums mt-0.5 break-all">{fmt(value)}</p>
+    <div className={`glass-dense lift fade-in p-3 min-w-0 ${colors[color]}`}>
+      <p className="text-xs font-medium text-gray-600">{label}</p>
+      <p className="text-lg font-bold tabular-nums mt-0.5 break-all">{fmt(shown)}</p>
     </div>
   )
 }
@@ -176,10 +178,10 @@ function Skeleton() {
     <div className="space-y-4 animate-pulse">
       <div className="grid grid-cols-3 gap-2">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-16 bg-gray-100 rounded-xl" />
+          <div key={i} className="h-16 bg-white/50 rounded-2xl" />
         ))}
       </div>
-      <div className="h-48 bg-gray-100 rounded-xl" />
+      <div className="h-48 bg-white/50 rounded-2xl" />
     </div>
   )
 }

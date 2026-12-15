@@ -6,7 +6,7 @@ import { Layout } from '../components/Layout'
 import { fmt, newId, nowIso } from '../utils/format'
 
 const inputCls =
-  'w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+  'glass-input px-4 py-3 text-base'
 
 const PAYMENT_TERMS = ['Net 7', 'Net 15', 'Net 30', 'Net 60', 'COD', 'Prepaid']
 
@@ -38,7 +38,7 @@ function SupplierForm({ initial, onSave, onCancel }) {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-3">
+    <div className="glass-card p-4 space-y-3">
       <p className="font-semibold text-gray-700">{initial ? 'Edit Supplier' : 'New Supplier'}</p>
 
       <input
@@ -123,7 +123,7 @@ export function Suppliers() {
   const addButton = (
     <button
       onClick={() => { setEditing(null); setShowForm(true) }}
-      className="flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white text-sm font-semibold px-3 py-1.5 rounded-lg"
+      className="glass-btn text-sm px-3 py-1.5"
     >
       + Add
     </button>
@@ -146,13 +146,13 @@ export function Suppliers() {
             <button
               key={s.id}
               onClick={() => navigate(`/suppliers/${s.id}`)}
-              className="w-full text-left bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md active:bg-gray-50 transition-shadow"
+              className="w-full text-left glass-card p-4 lift active:bg-white/90"
             >
               <div className="flex items-center justify-between">
                 <div className="min-w-0">
                   <p className="font-semibold text-gray-800 truncate">{s.name}</p>
                   <div className="flex gap-3 mt-0.5 flex-wrap">
-                    {s.phone && <span className="text-xs text-gray-400">{s.phone}</span>}
+                    {s.phone && <span className="text-xs text-gray-500">{s.phone}</span>}
                     {s.payment_terms && (
                       <span className="text-xs text-blue-600">{s.payment_terms}</span>
                     )}
@@ -178,7 +178,7 @@ export function Suppliers() {
         })}
 
         {(suppliers ?? []).length === 0 && !showForm && (
-          <p className="text-center text-gray-400 py-10 text-sm">No suppliers yet. Tap + Add.</p>
+          <p className="text-center text-gray-500 py-10 text-sm">No suppliers yet. Tap + Add.</p>
         )}
       </div>
     </Layout>

@@ -175,19 +175,19 @@ export function NewReturn() {
       <div className="space-y-4 pb-4">
 
         {/* Link to original sale */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+        <section className="glass-card p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             Original Sale (optional)
           </p>
           {linkedSale ? (
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-semibold text-gray-800">Sale #{linkedSale.id.slice(0, 8).toUpperCase()}</p>
-                <p className="text-xs text-gray-400">{linkedSale.date} · {fmt(linkedSale.total)}</p>
+                <p className="text-xs text-gray-500">{linkedSale.date} · {fmt(linkedSale.total)}</p>
               </div>
               <button
                 onClick={() => { setLinkedSale(null); setSaleLookup(''); }}
-                className="text-xs text-gray-400 underline"
+                className="text-xs text-gray-500 underline"
               >
                 Remove
               </button>
@@ -241,12 +241,12 @@ export function NewReturn() {
         )}
 
         {/* Return items */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+        <section className="glass-card overflow-hidden">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
             Items Being Returned
           </p>
           {items.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-6">No items yet.</p>
+            <p className="text-gray-500 text-sm text-center py-6">No items yet.</p>
           ) : (
             items.map((item, idx) => (
               <div key={idx} className="px-4 py-3 border-t border-gray-50">
@@ -281,8 +281,8 @@ export function NewReturn() {
         </section>
 
         {/* Reason */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+        <section className="glass-card p-4">
+          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             Reason <span className="text-red-500">*</span>
           </label>
           <textarea
@@ -295,7 +295,7 @@ export function NewReturn() {
         </section>
 
         {/* Totals */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+        <div className="glass-card p-4 space-y-2">
           <div className="flex items-center justify-between text-sm text-gray-500">
             <span>Subtotal</span>
             <span>{fmt(subtotal)}</span>
@@ -336,7 +336,7 @@ export function NewReturn() {
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-gray-800 truncate">{p.name}</p>
-              {p.sku && <p className="text-xs text-gray-400">SKU: {p.sku}</p>}
+              {p.sku && <p className="text-xs text-gray-500">SKU: {p.sku}</p>}
             </div>
             <p className="font-bold text-gray-800 shrink-0">{fmt(p.selling_price)}</p>
           </div>

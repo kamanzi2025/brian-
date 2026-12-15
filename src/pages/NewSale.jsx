@@ -185,22 +185,22 @@ export function NewSale() {
       <div className="space-y-4 pb-4">
 
         {/* ── Customer ──────────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Customer</p>
+        <section className="glass-dense p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Customer</p>
           {customer ? (
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-semibold text-gray-800">{customer.name}</p>
-                {customer.phone && <p className="text-sm text-gray-400">{customer.phone}</p>}
+                {customer.phone && <p className="text-sm text-gray-500">{customer.phone}</p>}
               </div>
-              <button onClick={() => setCustomer(null)} className="text-xs text-gray-400 underline">
+              <button onClick={() => setCustomer(null)} className="text-xs text-gray-500 underline">
                 Remove
               </button>
             </div>
           ) : (
             <button
               onClick={() => setShowCustomerPicker(true)}
-              className="w-full text-left text-gray-400 text-sm py-1"
+              className="w-full text-left text-gray-500 text-sm py-1"
             >
               Walk-in customer — tap to assign →
             </button>
@@ -208,9 +208,9 @@ export function NewSale() {
         </section>
 
         {/* ── Salesman + Delivery ───────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-3">
+        <section className="glass-dense p-4 space-y-3">
           <div>
-            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
+            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
               Salesman Name
             </label>
             <input
@@ -218,11 +218,11 @@ export function NewSale() {
               value={salesmanName}
               onChange={(e) => setSalesmanName(e.target.value)}
               placeholder="e.g. John"
-              className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="glass-input px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
+            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
               Delivery Address <span className="text-gray-300 normal-case font-normal">(if delivery required)</span>
             </label>
             <input
@@ -230,14 +230,14 @@ export function NewSale() {
               value={deliveryAddress}
               onChange={(e) => setDeliveryAddress(e.target.value)}
               placeholder="Leave blank if customer collects"
-              className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="glass-input px-3 py-2 text-sm"
             />
           </div>
         </section>
 
         {/* ── Price mode toggle ─────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+        <section className="glass-dense p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             Selling Price Type
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -257,15 +257,15 @@ export function NewSale() {
                 <p className={`text-sm font-semibold ${priceMode === key ? 'text-blue-700' : 'text-gray-700'}`}>
                   {label}
                 </p>
-                <p className="text-xs text-gray-400 mt-0.5">{sub}</p>
+                <p className="text-xs text-gray-500 mt-0.5">{sub}</p>
               </button>
             ))}
           </div>
         </section>
 
         {/* ── VAT toggle ────────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+        <section className="glass-dense p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             VAT
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -285,20 +285,20 @@ export function NewSale() {
                 <p className={`text-sm font-semibold ${includeVat === key ? 'text-blue-700' : 'text-gray-700'}`}>
                   {label}
                 </p>
-                <p className="text-xs text-gray-400 mt-0.5">{sub}</p>
+                <p className="text-xs text-gray-500 mt-0.5">{sub}</p>
               </button>
             ))}
           </div>
         </section>
 
         {/* ── Line items ────────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+        <section className="glass-dense overflow-hidden">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
             Items
           </p>
 
           {items.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-6">No items yet.</p>
+            <p className="text-gray-500 text-sm text-center py-6">No items yet.</p>
           ) : (
             items.map((item, idx) => {
               const storeQty = item.product.qty_store ?? 0
@@ -314,7 +314,7 @@ export function NewSale() {
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="min-w-0 flex-1">
                       <ProductInfo product={item.product} />
-                      <p className="text-xs text-gray-400 mt-1">
+                      <p className="text-xs text-gray-500 mt-1">
                         Retail: {fmt(retailPrice)} · Wholesale: {fmt(wholesalePrice)}
                       </p>
                     </div>
@@ -331,7 +331,7 @@ export function NewSale() {
                     <div className="shrink-0">
                       <QtyControl value={item.quantity} onChange={(qty) => updateQty(idx, qty)} />
                     </div>
-                    <span className="text-gray-400 text-sm shrink-0">×</span>
+                    <span className="text-gray-500 text-sm shrink-0">×</span>
                     <div className="flex-1 min-w-0 relative">
                       <input
                         type="number"
@@ -366,7 +366,7 @@ export function NewSale() {
                       Only {storeQty} in store — transfer from warehouse first
                     </p>
                   ) : (
-                    <p className="text-xs text-gray-400 mt-1">{storeQty} in store</p>
+                    <p className="text-xs text-gray-500 mt-1">{storeQty} in store</p>
                   )}
                 </div>
               )
@@ -384,8 +384,8 @@ export function NewSale() {
         </section>
 
         {/* ── Payment method ────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+        <section className="glass-dense p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Payment Method
           </p>
           <div className="grid grid-cols-3 gap-2">
@@ -420,7 +420,7 @@ export function NewSale() {
         </section>
 
         {/* ── Total & save ──────────────────────────────── */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+        <div className="glass-dense p-4 space-y-2">
           <div className="flex items-center justify-between text-sm text-gray-500">
             <span>Subtotal ({items.length} item{items.length !== 1 ? 's' : ''})</span>
             <span>{fmt(subtotal)}</span>
@@ -472,7 +472,7 @@ export function NewSale() {
             </div>
             <div className="text-right shrink-0">
               <p className="font-bold text-gray-800">{fmt(p.selling_price)}</p>
-              <p className="text-xs text-gray-400">{p.qty_store ?? 0} store · {p.qty_warehouse ?? 0} wh.</p>
+              <p className="text-xs text-gray-500">{p.qty_store ?? 0} store · {p.qty_warehouse ?? 0} wh.</p>
             </div>
           </div>
         )}
@@ -490,7 +490,7 @@ export function NewSale() {
         renderItem={(c) => (
           <div>
             <p className="font-semibold text-gray-800">{c.name}</p>
-            <div className="flex gap-4 text-xs text-gray-400 mt-0.5">
+            <div className="flex gap-4 text-xs text-gray-500 mt-0.5">
               {c.phone && <span>{c.phone}</span>}
               {c.balance_owed > 0 && (
                 <span className="text-yellow-600 font-medium">Owes: {fmt(c.balance_owed)}</span>

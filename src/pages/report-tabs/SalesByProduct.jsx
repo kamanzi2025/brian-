@@ -16,7 +16,7 @@ export function SalesByProduct({ from, to }) {
   }
 
   if (data.rows.length === 0) {
-    return <p className="text-center text-gray-400 py-10">No sales data for this period.</p>
+    return <p className="text-center text-gray-500 py-10">No sales data for this period.</p>
   }
 
   return (
@@ -38,7 +38,7 @@ export function SalesByProduct({ from, to }) {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="glass-dense overflow-hidden">
         <div className="bg-gray-50 px-4 py-2 grid grid-cols-12 text-xs font-semibold text-gray-500 uppercase tracking-wide">
           <span className="col-span-4">Product</span>
           <span className="col-span-2 text-right">Qty</span>
@@ -52,7 +52,7 @@ export function SalesByProduct({ from, to }) {
           >
             <div className="col-span-4 min-w-0">
               <p className="text-sm font-medium text-gray-800 truncate">{row.name}</p>
-              {row.sku && <p className="text-xs text-gray-400">{row.sku}</p>}
+              {row.sku && <p className="text-xs text-gray-500">{row.sku}</p>}
             </div>
             <span className="col-span-2 text-right text-sm text-gray-600 tabular-nums">
               {row.qty_sold}
@@ -69,7 +69,7 @@ export function SalesByProduct({ from, to }) {
                 {fmt(row.gross_profit)}
               </span>
               {row.margin != null && (
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-500">
                   {row.margin.toFixed(1)}%
                 </p>
               )}

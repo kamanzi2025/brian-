@@ -185,13 +185,13 @@ export function NewPurchase() {
       <div className="space-y-4 pb-4">
 
         {/* ── Supplier ──────────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Supplier</p>
+        <section className="glass-card p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Supplier</p>
           {supplier ? (
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-semibold text-gray-800">{supplier.name}</p>
-                {supplier.phone && <p className="text-sm text-gray-400">{supplier.phone}</p>}
+                {supplier.phone && <p className="text-sm text-gray-500">{supplier.phone}</p>}
                 {openTab && (
                   <span className="inline-block mt-1 text-xs bg-blue-100 text-blue-700 font-semibold px-2 py-0.5 rounded-full">
                     Open tab: since {openTab.opened_date}
@@ -213,11 +213,11 @@ export function NewPurchase() {
         </section>
 
         {/* ── RMB Mode toggle ───────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+        <section className="glass-card p-4">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-semibold text-gray-700">China Supplier / RMB Pricing</p>
-              <p className="text-xs text-gray-400">Enter prices in Chinese Yuan (¥)</p>
+              <p className="text-xs text-gray-500">Enter prices in Chinese Yuan (¥)</p>
             </div>
             <button
               onClick={() => setUseRmb((v) => !v)}
@@ -239,7 +239,7 @@ export function NewPurchase() {
                   step="0.01"
                   value={exchangeRate}
                   onChange={(e) => setExchangeRate(e.target.value)}
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="glass-input px-3 py-2 text-sm"
                 />
               </div>
               <div className="bg-amber-50 border border-amber-100 rounded-xl px-3 py-2 flex items-center">
@@ -253,13 +253,13 @@ export function NewPurchase() {
         </section>
 
         {/* ── Line items ────────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+        <section className="glass-card overflow-hidden">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
             Items Received
           </p>
 
           {items.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-6">No items yet.</p>
+            <p className="text-gray-500 text-sm text-center py-6">No items yet.</p>
           ) : (
             items.map((item, idx) => {
               const effectiveCost = getEffectiveCost(item)
@@ -281,7 +281,7 @@ export function NewPurchase() {
                   {/* Qty + unit cost */}
                   <div className="flex items-center gap-2">
                     <QtyControl value={item.quantity} onChange={(qty) => updateItem(idx, 'quantity', qty)} />
-                    <span className="text-gray-400 text-sm">×</span>
+                    <span className="text-gray-500 text-sm">×</span>
                     <div className="flex-1">
                       {useRmb ? (
                         <div className="relative">
@@ -313,7 +313,7 @@ export function NewPurchase() {
                   {/* Freight + Tax per item */}
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-xs text-gray-400 mb-0.5 block">Freight / item</label>
+                      <label className="text-xs text-gray-500 mb-0.5 block">Freight / item</label>
                       <input
                         type="number"
                         min="0"
@@ -325,7 +325,7 @@ export function NewPurchase() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs text-gray-400 mb-0.5 block">Tax / item</label>
+                      <label className="text-xs text-gray-500 mb-0.5 block">Tax / item</label>
                       <input
                         type="number"
                         min="0"
@@ -367,8 +367,8 @@ export function NewPurchase() {
         </section>
 
         {/* ── Global freight cost ───────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+        <section className="glass-card p-4">
+          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             Sea Freight / Shipping (overall)
           </label>
           <input
@@ -378,14 +378,14 @@ export function NewPurchase() {
             value={freightCost}
             onChange={(e) => setFreightCost(e.target.value)}
             placeholder="0.00"
-            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="glass-input px-4 py-3 text-base"
           />
-          <p className="text-xs text-gray-400 mt-1">Added on top of per-item freight.</p>
+          <p className="text-xs text-gray-500 mt-1">Added on top of per-item freight.</p>
         </section>
 
         {/* ── Deposit paid ──────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+        <section className="glass-card p-4">
+          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             Deposit / Advance Paid
           </label>
           <input
@@ -395,7 +395,7 @@ export function NewPurchase() {
             value={depositPaid}
             onChange={(e) => setDepositPaid(e.target.value)}
             placeholder="0.00"
-            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="glass-input px-4 py-3 text-base"
           />
           {depositPaid && parseFloat(depositPaid) > 0 && (
             <p className="text-xs text-green-700 mt-1">
@@ -405,8 +405,8 @@ export function NewPurchase() {
         </section>
 
         {/* ── Payment status ────────────────────────────── */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+        <section className="glass-card p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
             Payment Status
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -435,7 +435,7 @@ export function NewPurchase() {
         </section>
 
         {/* ── Total breakdown ───────────────────────────── */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+        <div className="glass-card p-4 space-y-2">
           <div className="flex items-center justify-between text-sm text-gray-500">
             <span>Items subtotal</span>
             <span>{fmt(itemsTotal)}</span>
@@ -456,7 +456,7 @@ export function NewPurchase() {
             <p className="font-bold text-gray-800">Total</p>
             <p className="text-2xl font-bold text-gray-800">{fmt(total)}</p>
           </div>
-          <p className="text-xs text-gray-400">{items.length} item{items.length !== 1 ? 's' : ''}</p>
+          <p className="text-xs text-gray-500">{items.length} item{items.length !== 1 ? 's' : ''}</p>
         </div>
 
         {error && (
@@ -485,11 +485,11 @@ export function NewPurchase() {
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-gray-800 truncate">{p.name}</p>
-              {p.sku && <p className="text-xs text-gray-400">SKU: {p.sku}</p>}
+              {p.sku && <p className="text-xs text-gray-500">SKU: {p.sku}</p>}
             </div>
             <div className="text-right shrink-0">
               <p className="font-bold text-gray-800">{fmt(p.cost_price)}</p>
-              <p className="text-xs text-gray-400">{p.qty_store ?? 0} store · {p.qty_warehouse ?? 0} wh.</p>
+              <p className="text-xs text-gray-500">{p.qty_store ?? 0} store · {p.qty_warehouse ?? 0} wh.</p>
             </div>
           </div>
         )}
@@ -507,7 +507,7 @@ export function NewPurchase() {
         renderItem={(s) => (
           <div>
             <p className="font-semibold text-gray-800">{s.name}</p>
-            <div className="flex gap-4 text-xs text-gray-400 mt-0.5">
+            <div className="flex gap-4 text-xs text-gray-500 mt-0.5">
               {s.phone && <span>{s.phone}</span>}
               {s.balance_owed > 0 && (
                 <span className="text-yellow-600 font-medium">Balance: {fmt(s.balance_owed)}</span>
