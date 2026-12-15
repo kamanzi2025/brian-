@@ -6,6 +6,8 @@ import { voidSale } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { VoidModal } from '../components/VoidModal'
 import { InvoicePrint } from '../components/InvoicePrint'
+import { ProductInfo } from '../components/ProductInfo'
+import { partNumber, description, fitment } from '../utils/productInfo'
 import { fmt } from '../utils/format'
 
 const METHOD_LABELS = {
@@ -50,6 +52,8 @@ export function SaleDetail() {
   // Build items for InvoicePrint
   const invoiceItems = saleItems.map((item) => ({
     product_name: productMap[item.product_id]?.name ?? 'Unknown product',
+    part_number: partNumber(productMap[item.product_id]),
+    description: description(productMap[item.product_id]) || fitment(productMap[item.product_id]),
     quantity: item.quantity,
     unit_price: item.unit_price,
     subtotal: item.subtotal ?? item.quantity * item.unit_price,
@@ -120,13 +124,8 @@ export function SaleDetail() {
               return (
                 <div key={item.id} className="px-4 py-3 border-t border-gray-50">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="font-semibold text-gray-800 truncate">
-                        {product?.name ?? 'Unknown product'}
-                      </p>
-                      {product?.sku && (
-                        <p className="text-xs text-gray-400">SKU: {product.sku}</p>
-                      )}
+                    <div className="min-w-0 flex-1">
+                      <ProductInfo product={product} />
                       <p className="text-xs text-gray-400 mt-0.5">
                         {item.quantity} × {fmt(item.unit_price)}
                       </p>

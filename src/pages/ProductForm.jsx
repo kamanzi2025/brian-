@@ -12,7 +12,7 @@ const CATEGORIES = [
 ]
 
 const EMPTY = {
-  name: '', sku: '', category: '',
+  name: '', sku: '', description: '', category: '',
   cost_price: '', selling_price: '', wholesale_price: '',
   qty_warehouse: '0', qty_store: '0', reorder_level: '5',
   supplier_id: '',
@@ -43,6 +43,10 @@ export function ProductForm() {
   const [form, setForm] = useState(EMPTY)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
+  // Part number is required for new products and for products that already
+  // have one. Older products saved without one stay editable.
+  const [hadPartNumber, setHadPartNumber] = useState(false)
+  const partNumberRequired = !isEditing || hadPartNumber
 
   const suppliers = useLiveQuery(() => db.suppliers.orderBy('name').toArray(), [])
 
@@ -50,9 +54,11 @@ export function ProductForm() {
     if (isEditing) {
       db.products.get(id).then((p) => {
         if (p) {
+          setHadPartNumber(!!p.sku?.trim())
           setForm({
             name: p.name ?? '',
             sku: p.sku ?? '',
+            description: p.description ?? '',
             category: p.category ?? '',
             cost_price: String(p.cost_price ?? ''),
             selling_price: String(p.selling_price ?? ''),
@@ -84,6 +90,10 @@ export function ProductForm() {
       setError('Product name is required.')
       return
     }
+    if (partNumberRequired && !form.sku.trim()) {
+      setError('Part number is required.')
+      return
+    }
     setSaving(true)
     setError(null)
     try {
@@ -91,6 +101,7 @@ export function ProductForm() {
         id: isEditing ? id : newId(),
         name: form.name.trim(),
         sku: form.sku.trim() || null,
+        description: form.description.trim() || null,
         category: form.category.trim() || null,
         cost_price: parseFloat(form.cost_price) || 0,
         selling_price: parseFloat(form.selling_price) || 0,
@@ -163,9 +174,9 @@ export function ProductForm() {
         </Field>
 
         <div className="grid grid-cols-2 gap-3">
-          <Field label="SKU / Part No.">
+          <Field label="Part number" required={partNumberRequired}>
             <input
-              className={inputCls}
+              className={`${inputCls} font-mono`}
               value={form.sku}
               onChange={(e) => set('sku', e.target.value)}
               placeholder="e.g., TY-90915"
@@ -180,6 +191,16 @@ export function ProductForm() {
             />
           </Field>
         </div>
+
+        <Field label="Description">
+          <textarea
+            rows={2}
+            className={inputCls}
+            value={form.description}
+            onChange={(e) => set('description', e.target.value)}
+            placeholder="e.g., Front brake pads, ceramic, for Toyota Corolla 2010–2018"
+          />
+        </Field>
 
         <div className="grid grid-cols-2 gap-3">
           <Field label="Category">

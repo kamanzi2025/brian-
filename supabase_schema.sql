@@ -253,6 +253,7 @@ ALTER TABLE products ADD COLUMN IF NOT EXISTS vehicle_makes    TEXT;
 ALTER TABLE products ADD COLUMN IF NOT EXISTS vehicle_models   TEXT;
 ALTER TABLE products ADD COLUMN IF NOT EXISTS year_from        INTEGER;
 ALTER TABLE products ADD COLUMN IF NOT EXISTS year_to          INTEGER;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS description      TEXT;     -- v7
 
 -- Backfill: set wholesale_price = selling_price for existing products
 UPDATE products SET wholesale_price = selling_price WHERE wholesale_price = 0;

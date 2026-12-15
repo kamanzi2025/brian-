@@ -5,6 +5,8 @@ import { db } from '../db/db'
 import { saveSale } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
+import { ProductInfo } from '../components/ProductInfo'
+import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
 import { fmt, today, nowIso, newId } from '../utils/format'
 
 const PAYMENT_METHODS = [
@@ -310,9 +312,9 @@ export function NewSale() {
                 <div key={idx} className={`px-4 py-3 border-t border-gray-50 ${overStock ? 'bg-red-50' : ''}`}>
                   {/* Name + remove */}
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <div className="min-w-0">
-                      <p className="font-semibold text-gray-800 truncate">{item.product.name}</p>
-                      <p className="text-xs text-gray-400">
+                    <div className="min-w-0 flex-1">
+                      <ProductInfo product={item.product} />
+                      <p className="text-xs text-gray-400 mt-1">
                         Retail: {fmt(retailPrice)} · Wholesale: {fmt(wholesalePrice)}
                       </p>
                     </div>
@@ -326,9 +328,11 @@ export function NewSale() {
 
                   {/* Qty + editable unit price + line total */}
                   <div className="flex items-center gap-2 mb-1.5">
-                    <QtyControl value={item.quantity} onChange={(qty) => updateQty(idx, qty)} />
+                    <div className="shrink-0">
+                      <QtyControl value={item.quantity} onChange={(qty) => updateQty(idx, qty)} />
+                    </div>
                     <span className="text-gray-400 text-sm shrink-0">×</span>
-                    <div className="flex-1 relative">
+                    <div className="flex-1 min-w-0 relative">
                       <input
                         type="number"
                         min="0"
@@ -456,16 +460,15 @@ export function NewSale() {
         isOpen={showProductPicker}
         onClose={() => setShowProductPicker(false)}
         title="Select Product"
-        placeholder="Search name or SKU…"
+        placeholder="Search name, part number or description…"
         items={allProducts ?? []}
-        searchKeys={['name', 'sku']}
+        searchKeys={PRODUCT_SEARCH_KEYS}
         onSelect={addProduct}
         emptyMessage="No products found. Add some from the Inventory page."
         renderItem={(p) => (
-          <div className="flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <p className="font-semibold text-gray-800 truncate">{p.name}</p>
-              {p.sku && <p className="text-xs text-gray-400">SKU: {p.sku}</p>}
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <ProductInfo product={p} />
             </div>
             <div className="text-right shrink-0">
               <p className="font-bold text-gray-800">{fmt(p.selling_price)}</p>

@@ -6,7 +6,7 @@ import { fmt } from '../utils/format'
  * Props:
  *   sale            sale record (id, date, payment_method, subtotal, vat_amount, total, voided,
  *                               salesman_name, delivery_address)
- *   items           [{ product_name, quantity, unit_price, subtotal }]
+ *   items           [{ product_name, part_number?, description?, quantity, unit_price, subtotal }]
  *   customer        customer record or null (walk-in)
  *   onClose         closes the overlay
  */
@@ -24,7 +24,8 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
     if (sale.delivery_address) lines.push(`Deliver: ${sale.delivery_address}`)
     lines.push('─'.repeat(36))
     items.forEach((item) => {
-      lines.push(`${item.product_name}`)
+      lines.push(item.part_number ? `${item.product_name} [${item.part_number}]` : `${item.product_name}`)
+      if (item.description) lines.push(`  ${item.description}`)
       lines.push(`  ${item.quantity} x ${fmt(item.unit_price)} = ${fmt(item.subtotal)}`)
     })
     lines.push('─'.repeat(36))
@@ -128,9 +129,17 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
               {items.map((item, i) => (
                 <div
                   key={i}
-                  className="px-3 py-2 grid grid-cols-12 text-sm border-t border-gray-50 items-center"
+                  className="px-3 py-2 grid grid-cols-12 text-sm border-t border-gray-50 items-start"
                 >
-                  <span className="col-span-5 text-gray-800 truncate pr-1">{item.product_name}</span>
+                  <span className="col-span-5 text-gray-800 pr-1 break-words min-w-0">
+                    {item.product_name}
+                    <span className="block text-xs font-mono font-bold text-gray-600 break-all">
+                      {item.part_number || <span className="font-sans font-normal italic text-gray-400">No part number</span>}
+                    </span>
+                    {item.description && (
+                      <span className="block text-xs text-gray-500">{item.description}</span>
+                    )}
+                  </span>
                   <span className="col-span-2 text-center text-gray-500">{item.quantity}</span>
                   <span className="col-span-2 text-right text-gray-500">{fmt(item.unit_price)}</span>
                   <span className="col-span-3 text-right font-medium text-gray-800">

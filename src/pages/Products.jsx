@@ -4,6 +4,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { fmt } from '../utils/format'
+import { ProductImportModal } from '../components/ProductImportModal'
+import { ProductInfo } from '../components/ProductInfo'
 
 function totalQty(p) {
   return (p.qty_warehouse ?? 0) + (p.qty_store ?? 0)
@@ -24,6 +26,7 @@ export function Products() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [viewMode, setViewMode] = useState('cards') // 'cards' | 'table'
+  const [showImport, setShowImport] = useState(false)
 
   const allProducts = useLiveQuery(() => db.products.orderBy('name').toArray(), [])
 
@@ -44,6 +47,7 @@ export function Products() {
           p.name?.toLowerCase().includes(q) ||
           p.sku?.toLowerCase().includes(q) ||
           p.oem_number?.toLowerCase().includes(q) ||
+          p.description?.toLowerCase().includes(q) ||
           p.category?.toLowerCase().includes(q)
       )
     }
@@ -64,6 +68,12 @@ export function Products() {
 
   const headerActions = (
     <div className="flex items-center gap-2">
+      <button
+        onClick={() => setShowImport(true)}
+        className="flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white text-sm font-semibold px-3 py-1.5 rounded-lg"
+      >
+        Import
+      </button>
       <button
         onClick={() => navigate('/stock/transfer')}
         className="flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white text-sm font-semibold px-3 py-1.5 rounded-lg"
@@ -154,7 +164,7 @@ export function Products() {
                   {visible.map((product) => {
                     const qty = totalQty(product)
                     const wholesaleVal = qty * (product.wholesale_price ?? 0)
-                    const partNo = product.oem_number || product.sku || '—'
+                    const partNo = product.sku || product.oem_number || '—'
                     const date = product.updated_at ? product.updated_at.slice(0, 10) : '—'
                     return (
                       <tr
@@ -213,10 +223,8 @@ export function Products() {
                 className="w-full text-left bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md active:bg-gray-50 transition-shadow"
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <div className="min-w-0">
-                    <p className="font-semibold text-gray-800 truncate">{product.name}</p>
-                    {product.sku && <p className="text-xs text-gray-400 mt-0.5">SKU: {product.sku}</p>}
-                    {product.oem_number && <p className="text-xs text-gray-400">OEM: {product.oem_number}</p>}
+                  <div className="min-w-0 flex-1">
+                    <ProductInfo product={product} />
                     {product.category && <p className="text-xs text-gray-400">{product.category}</p>}
                   </div>
                   <div className="shrink-0">{stockBadge(product)}</div>
@@ -269,6 +277,10 @@ export function Products() {
           })
         )}
       </div>
+
+      {showImport && (
+        <ProductImportModal products={allProducts ?? []} onClose={() => setShowImport(false)} />
+      )}
     </Layout>
   )
 }
