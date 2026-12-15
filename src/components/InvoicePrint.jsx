@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { fmt } from '../utils/format'
 
 /**
@@ -9,6 +10,11 @@ import { fmt } from '../utils/format'
  *   items           [{ product_name, part_number?, description?, quantity, unit_price, subtotal }]
  *   customer        customer record or null (walk-in)
  *   onClose         closes the overlay
+ *
+ * Rendered into document.body through a portal. The print rule below hides
+ * every direct child of <body> except this overlay; when the overlay lived
+ * inside the app's #root, it was hidden along with the app and the printed
+ * page came out blank.
  */
 export function InvoicePrint({ sale, items, customer, onClose }) {
   const businessName = 'AutoParts Store Manager'
@@ -44,24 +50,35 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
     window.print()
   }
 
-  return (
+  return createPortal(
     <>
       <style>{`
         @media print {
           @page { size: A4; margin: 15mm; }
           body > *:not(#invoice-print-root) { display: none !important; }
+          html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
           #invoice-print-root {
             display: block !important;
             position: static !important;
+            inset: auto !important;
+            padding: 0 !important;
             background: white !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
           }
           .no-print { display: none !important; }
           .invoice-body {
             max-width: 100% !important;
+            width: 100% !important;
             border-radius: 0 !important;
             box-shadow: none !important;
             padding: 0 !important;
+            overflow: visible !important;
+            color: #000 !important;
           }
+          .invoice-body * { color: #000 !important; }
+          .invoice-row { break-inside: avoid; page-break-inside: avoid; }
+          .invoice-items { border-color: #9ca3af !important; }
         }
       `}</style>
 
@@ -112,15 +129,16 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
               )}
             </div>
 
-            {sale.voided && (
+            {/* voided is 0/1 locally and false/true after sync; a bare 0 would render as "0" */}
+            {sale.voided ? (
               <div className="bg-red-50 border border-red-200 rounded-xl px-3 py-2 text-center">
                 <p className="text-red-700 font-bold text-sm tracking-widest">VOID</p>
               </div>
-            )}
+            ) : null}
 
             {/* Line items */}
-            <div className="border border-gray-100 rounded-xl overflow-hidden">
-              <div className="bg-gray-50 px-3 py-2 grid grid-cols-12 text-xs font-medium text-gray-500">
+            <div className="invoice-items border border-gray-100 rounded-xl overflow-hidden">
+              <div className="invoice-row bg-gray-50 px-3 py-2 grid grid-cols-12 text-xs font-medium text-gray-500">
                 <span className="col-span-5">Description</span>
                 <span className="col-span-2 text-center">Qty</span>
                 <span className="col-span-2 text-right">Price</span>
@@ -129,7 +147,7 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
               {items.map((item, i) => (
                 <div
                   key={i}
-                  className="px-3 py-2 grid grid-cols-12 text-sm border-t border-gray-50 items-start"
+                  className="invoice-row px-3 py-2 grid grid-cols-12 text-sm border-t border-gray-50 items-start"
                 >
                   <span className="col-span-5 text-gray-800 pr-1 break-words min-w-0">
                     {item.product_name}
@@ -199,6 +217,7 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
           </div>
         </div>
       </div>
-    </>
+    </>,
+    document.body
   )
 }
