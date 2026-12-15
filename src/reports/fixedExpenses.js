@@ -14,6 +14,8 @@
  *    fixed amount is skipped for that month, so it is never counted twice.
  */
 
+import { kigaliDate } from '../utils/dates'
+
 export const FIXED_CATEGORIES = [
   { key: 'rent', label: 'Rent' },
   { key: 'salaries', label: 'Salaries' },
@@ -24,11 +26,8 @@ export const FIXED_CATEGORIES = [
   { key: 'other_fixed', label: 'Other (Fixed)' },
 ]
 
-// 'YYYY-MM-DD' in the device's local timezone (toISOString() would use UTC).
-export function localIsoDate(d = new Date()) {
-  const p = (n) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
-}
+// Today's Kigali calendar date (kept under this name for existing callers).
+export const localIsoDate = (d = new Date()) => kigaliDate(d)
 
 // Every 'YYYY-MM' from the month of `from` to the month of `to`, inclusive.
 export function monthKeys(from, to) {

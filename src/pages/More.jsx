@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
+import { todayKigali } from '../utils/dates'
 
 const ALL_TABLES = [
   'products', 'customers', 'suppliers',
@@ -24,7 +25,7 @@ async function exportData() {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `autoparts-backup-${new Date().toISOString().slice(0, 10)}.json`
+  a.download = `autoparts-backup-${todayKigali()}.json`
   a.click()
   URL.revokeObjectURL(url)
 }

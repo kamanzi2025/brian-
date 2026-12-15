@@ -1,11 +1,11 @@
-import { useLiveQuery } from 'dexie-react-hooks'
+import { useReportQuery } from '../../hooks/useReportQuery'
 import { computeCashFlow } from '../../reports/compute'
 import { BarChart } from '../../components/BarChart'
 import { fmt } from '../../utils/format'
 import { displayDate } from '../../reports/dateHelpers'
 
 export function CashFlow({ from, to }) {
-  const data = useLiveQuery(() => computeCashFlow({ from, to }), [from, to])
+  const data = useReportQuery(computeCashFlow, { from, to })
 
   if (!data) {
     return (

@@ -1,9 +1,9 @@
-import { useLiveQuery } from 'dexie-react-hooks'
+import { useReportQuery } from '../../hooks/useReportQuery'
 import { computeSalesByProduct } from '../../reports/compute'
 import { fmt } from '../../utils/format'
 
 export function SalesByProduct({ from, to }) {
-  const data = useLiveQuery(() => computeSalesByProduct({ from, to }), [from, to])
+  const data = useReportQuery(computeSalesByProduct, { from, to })
 
   if (!data) {
     return (

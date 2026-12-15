@@ -5,6 +5,7 @@ import { useAuth } from '../hooks/useAuth'
 import { Layout } from '../components/Layout'
 import { useLastSyncError } from '../sync/useSyncStatus'
 import { fmt, today } from '../utils/format'
+import { addDays } from '../utils/dates'
 
 const SYNCED_TABLES = [
   'products', 'customers', 'suppliers', 'sales', 'expenses', 'payments',
@@ -32,7 +33,7 @@ export function Home() {
 
   // Gross margin % (last 30 days) — uses cost_price on sale_items with product fallback
   const grossMargin = useLiveQuery(async () => {
-    const cutoff = (() => { const d = new Date(); d.setDate(d.getDate() - 29); return d.toISOString().split('T')[0] })()
+    const cutoff = addDays(todayStr, -29)
     const sales = await db.sales
       .where('date').aboveOrEqual(cutoff)
       .filter((s) => !s.voided && s.status !== 'cancelled')
@@ -55,7 +56,7 @@ export function Home() {
       cogs += item.quantity * cost
     }
     return revenue > 0 ? ((revenue - cogs) / revenue) * 100 : null
-  }, [])
+  }, [todayStr])
 
   // Outstanding receivables
   const outstanding = useLiveQuery(
@@ -126,7 +127,7 @@ export function Home() {
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
             <p className="text-xs text-gray-400 uppercase tracking-wide">Today's Revenue</p>
-            <p className="text-2xl font-bold text-gray-800 mt-1">{fmt(todayRevenue ?? 0)}</p>
+            <p className="text-2xl font-bold text-gray-800 mt-1">{todayRevenue === undefined ? '…' : fmt(todayRevenue)}</p>
           </div>
           <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
             <p className="text-xs text-gray-400 uppercase tracking-wide">Gross Margin</p>

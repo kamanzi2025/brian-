@@ -1,13 +1,9 @@
 // ─── Date range presets for the reports date picker ──────────────────────────
-// JavaScript Date month arithmetic handles year boundaries correctly:
-//   new Date(2024, -1, 1) → December 1, 2023
-//   new Date(2024, 12, 1) → January 1, 2025
+// All ranges are Kigali calendar dates built from plain date strings (see
+// utils/dates.js) — no Date-at-local-midnight + toISOString(), which shifted
+// every range one day early.
 
-import { localIsoDate } from './fixedExpenses'
-
-// Local calendar date. toISOString() converts to UTC first, which in Kigali
-// (UTC+2) turned "1 Dec" into "30 Nov" and made "This Month" span two months.
-const fmt = (d) => localIsoDate(d)
+import { todayKigali, startOfMonth, endOfMonth, formatCalendarDate, daysBetween as daysBetweenDates } from '../utils/dates'
 
 export const PRESETS = [
   { key: 'this_month', label: 'This Month' },
@@ -18,42 +14,31 @@ export const PRESETS = [
   { key: 'custom', label: 'Custom' },
 ]
 
-export function getPresetRange(preset) {
-  const now = new Date()
-  const y = now.getFullYear()
-  const m = now.getMonth() // 0-indexed
-
+export function getPresetRange(preset, today = todayKigali()) {
   switch (preset) {
     case 'this_month':
-      return { from: fmt(new Date(y, m, 1)), to: fmt(new Date(y, m + 1, 0)) }
+      return { from: startOfMonth(today), to: endOfMonth(today) }
     case 'last_month':
-      return { from: fmt(new Date(y, m - 1, 1)), to: fmt(new Date(y, m, 0)) }
+      return { from: startOfMonth(today, -1), to: endOfMonth(today, -1) }
     case 'last_3m':
-      return { from: fmt(new Date(y, m - 2, 1)), to: fmt(new Date(y, m + 1, 0)) }
+      return { from: startOfMonth(today, -2), to: endOfMonth(today) }
     case 'this_year':
-      return { from: `${y}-01-01`, to: `${y}-12-31` }
+      return { from: `${today.slice(0, 4)}-01-01`, to: `${today.slice(0, 4)}-12-31` }
     case 'all_time':
       // Up to today. Fixed monthly expenses are additionally clamped to the
       // earliest real sale/expense (see reports/fixedExpenses.js).
-      return { from: '2000-01-01', to: fmt(now) }
+      return { from: '2000-01-01', to: today }
     default:
-      return { from: fmt(new Date(y, m, 1)), to: fmt(new Date(y, m + 1, 0)) }
+      return { from: startOfMonth(today), to: endOfMonth(today) }
   }
 }
 
 // Format a YYYY-MM-DD string for display
 export function displayDate(iso) {
-  if (!iso) return '—'
-  return new Date(iso + 'T00:00:00').toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
+  return formatCalendarDate(iso)
 }
 
 // Days between two ISO date strings
-export function daysBetween(fromIso, toIso = new Date().toISOString().split('T')[0]) {
-  return Math.floor(
-    (new Date(toIso + 'T00:00:00') - new Date(fromIso + 'T00:00:00')) / 86400000
-  )
+export function daysBetween(fromIso, toIso = todayKigali()) {
+  return daysBetweenDates(fromIso, toIso)
 }

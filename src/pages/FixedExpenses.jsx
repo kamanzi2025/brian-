@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { newId, nowIso } from '../utils/format'
+import { lastDayOfMonth } from '../utils/dates'
 
 const inputCls =
   'w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
@@ -16,12 +17,6 @@ const FIELDS = [
   { key: 'bank_loan',   label: 'Bank Loan',      emoji: '🏦' },
   { key: 'other_fixed', label: 'Other (Fixed)',  emoji: '📋' },
 ]
-
-// 'YYYY-MM' → 'YYYY-MM-DD' of that month's last day
-function lastDayOfMonth(ym) {
-  const [y, m] = ym.split('-').map(Number)
-  return `${ym}-${String(new Date(y, m, 0).getDate()).padStart(2, '0')}`
-}
 
 export function FixedExpenses() {
   const existing = useLiveQuery(() => db.fixed_expense_config.toArray(), [])

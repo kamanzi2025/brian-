@@ -15,6 +15,7 @@
 
 import { db } from '../db/db'
 import { fixedExpensesForRange, localIsoDate } from './fixedExpenses'
+import { todayKigali, addDays, startOfWeek, daysBetween, monthLabel, formatCalendarDate } from '../utils/dates'
 
 // ─── PROFIT & LOSS ────────────────────────────────────────────────────────────
 
@@ -178,10 +179,7 @@ export async function computePLMonthly({ from, to }) {
       const totalExpenses = d.expenses + fixedMonthly
       return {
         key,
-        label: new Date(key + '-01T00:00:00').toLocaleDateString('en-US', {
-          month: 'short',
-          year: '2-digit',
-        }),
+        label: monthLabel(key),
         revenue: d.revenue,
         cogs: d.cogs,
         variableExpenses: d.expenses,
@@ -311,10 +309,7 @@ export async function computeCashFlow({ from, to }) {
   const weeklyData = Object.entries(weekMap)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([wk, d]) => ({
-      label: new Date(wk + 'T00:00:00').toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-      }),
+      label: formatCalendarDate(wk, { month: 'short', day: 'numeric' }),
       in: d.in,
       out: d.out,
     }))
@@ -323,10 +318,7 @@ export async function computeCashFlow({ from, to }) {
 }
 
 function weekStart(dateStr) {
-  const d = new Date(dateStr + 'T00:00:00')
-  const diff = (d.getDay() + 6) % 7 // Monday = 0
-  d.setDate(d.getDate() - diff)
-  return d.toISOString().split('T')[0]
+  return startOfWeek(dateStr) // Monday
 }
 
 // ─── INVENTORY ────────────────────────────────────────────────────────────────
@@ -423,7 +415,7 @@ export async function computeARAging() {
     if (!oldestByCustomer[s.customer_id]) oldestByCustomer[s.customer_id] = s.date
   }
 
-  const today = new Date().toISOString().split('T')[0]
+  const today = todayKigali()
   const rows = customers
     .map((c) => {
       const oldest = oldestByCustomer[c.id]
@@ -458,7 +450,7 @@ export async function computeAPAging() {
     if (!oldestBySupplier[p.supplier_id]) oldestBySupplier[p.supplier_id] = p.date
   }
 
-  const today = new Date().toISOString().split('T')[0]
+  const today = todayKigali()
   const rows = suppliers
     .map((s) => {
       const oldest = oldestBySupplier[s.id]
@@ -482,15 +474,7 @@ export async function computeAPAging() {
 // ─── Shared helpers ───────────────────────────────────────────────────────────
 
 function nDaysAgo(n) {
-  const d = new Date()
-  d.setDate(d.getDate() - n)
-  return d.toISOString().split('T')[0]
-}
-
-function daysBetween(from, to) {
-  return Math.floor(
-    (new Date(to + 'T00:00:00') - new Date(from + 'T00:00:00')) / 86400000
-  )
+  return addDays(todayKigali(), -n)
 }
 
 export function bucket(days) {

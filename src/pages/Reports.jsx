@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Layout } from '../components/Layout'
 import { PRESETS, getPresetRange } from '../reports/dateHelpers'
 import { today } from '../utils/format'
+import { useFirstSyncPending } from '../sync/useSyncStatus'
 import { PLReport } from './report-tabs/PLReport'
 import { BalanceSheet } from './report-tabs/BalanceSheet'
 import { CashFlow } from './report-tabs/CashFlow'
@@ -16,6 +17,7 @@ const TABS = [
 export function Reports() {
   const [tab, setTab] = useState('pl')
   const [preset, setPreset] = useState('this_month')
+  const firstSyncPending = useFirstSyncPending()
   const [customFrom, setCustomFrom] = useState(today())
   const [customTo, setCustomTo] = useState(today())
 
@@ -94,10 +96,22 @@ export function Reports() {
       )}
 
       {/* ── Report content ───────────────────────────────── */}
+      {firstSyncPending ? (
+        <div className="space-y-3 animate-pulse" role="status" aria-live="polite">
+          <p className="text-sm text-gray-500 text-center not-italic">
+            Downloading your data… reports appear when the first sync finishes.
+          </p>
+          <div className="h-16 bg-gray-100 rounded-xl" />
+          <div className="h-48 bg-gray-100 rounded-xl" />
+        </div>
+      ) : (
+        <>
       {tab === 'pl' && <PLReport from={from} to={to} />}
       {tab === 'balance' && <BalanceSheet />}
       {tab === 'cashflow' && <CashFlow from={from} to={to} />}
       {tab === 'inventory' && <InventoryReport />}
+        </>
+      )}
     </Layout>
   )
 }
