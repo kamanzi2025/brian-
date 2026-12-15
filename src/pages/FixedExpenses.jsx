@@ -17,11 +17,18 @@ const FIELDS = [
   { key: 'other_fixed', label: 'Other (Fixed)',  emoji: '📋' },
 ]
 
+// 'YYYY-MM' → 'YYYY-MM-DD' of that month's last day
+function lastDayOfMonth(ym) {
+  const [y, m] = ym.split('-').map(Number)
+  return `${ym}-${String(new Date(y, m, 0).getDate()).padStart(2, '0')}`
+}
+
 export function FixedExpenses() {
   const existing = useLiveQuery(() => db.fixed_expense_config.toArray(), [])
 
   const [form, setForm] = useState({
     rent: '', salaries: '', electricity: '', water: '', fuel: '', bank_loan: '', other_fixed: '',
+    start_month: '', end_month: '',
   })
   const [saved, setSaved] = useState(false)
 
@@ -38,6 +45,8 @@ export function FixedExpenses() {
         fuel:        String(rec.fuel ?? ''),
         bank_loan:   String(rec.bank_loan ?? ''),
         other_fixed: String(rec.other_fixed ?? ''),
+        start_month: rec.start_date ? rec.start_date.slice(0, 7) : '',
+        end_month: rec.end_date ? rec.end_date.slice(0, 7) : '',
       })
     }
   }, [existing])
@@ -57,6 +66,10 @@ export function FixedExpenses() {
       fuel:        parseFloat(form.fuel) || 0,
       bank_loan:   parseFloat(form.bank_loan) || 0,
       other_fixed: parseFloat(form.other_fixed) || 0,
+      // Reports charge these only from the start month up to the end month
+      // (or the current month). Stored as full dates: first / last day.
+      start_date:  form.start_month ? `${form.start_month}-01` : null,
+      end_date:    form.end_month ? lastDayOfMonth(form.end_month) : null,
       updated_at:  nowIso(),
       synced:      0,
     }
@@ -73,8 +86,10 @@ export function FixedExpenses() {
       <div className="space-y-4">
         <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3">
           <p className="text-sm text-blue-700">
-            These amounts are automatically subtracted from profit in every monthly report.
-            Set each to 0 if it doesn't apply.
+            Each amount is subtracted from profit once for every month from the start month up to
+            this month (never future months). If you also log an expense with the same category in a
+            month (e.g. the actual Bank Loan payment), the logged amount is used instead for that month.
+            Set an amount to 0 if it doesn't apply.
           </p>
         </div>
 
@@ -96,6 +111,36 @@ export function FixedExpenses() {
           ))}
         </div>
 
+        {/* Period these amounts apply to */}
+        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Start month</label>
+              <input
+                type="month"
+                className={inputCls}
+                value={form.start_month}
+                max={form.end_month || undefined}
+                onChange={(e) => set('start_month', e.target.value)}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">End month</label>
+              <input
+                type="month"
+                className={inputCls}
+                value={form.end_month}
+                min={form.start_month || undefined}
+                onChange={(e) => set('end_month', e.target.value)}
+              />
+            </div>
+          </div>
+          <p className="text-xs text-gray-400">
+            Leave start empty to begin at your first recorded sale or expense. Leave end empty if
+            these costs are ongoing.
+          </p>
+        </div>
+
         {/* Monthly total */}
         <div className="bg-gray-50 rounded-xl border border-gray-100 px-4 py-3 flex justify-between items-center">
           <span className="text-sm font-medium text-gray-600">Total per month</span>
@@ -104,7 +149,7 @@ export function FixedExpenses() {
 
         {saved && (
           <div className="bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-center">
-            <p className="text-green-700 font-semibold text-sm">Saved! These amounts will be applied to all reports.</p>
+            <p className="text-green-700 font-semibold text-sm">Saved! Reports now use these amounts.</p>
           </div>
         )}
 

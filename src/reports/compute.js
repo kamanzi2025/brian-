@@ -14,6 +14,7 @@
  */
 
 import { db } from '../db/db'
+import { fixedExpensesForRange, localIsoDate } from './fixedExpenses'
 
 // ─── PROFIT & LOSS ────────────────────────────────────────────────────────────
 
@@ -22,24 +23,24 @@ import { db } from '../db/db'
  * COGS uses cost_price recorded on each sale_item; falls back to the
  * product's current cost_price for records saved before that field was added.
  */
-// Returns the sum of all configured fixed monthly expense amounts
-function fixedMonthlyTotal(config) {
-  return (
-    (config.water ?? 0) +
-    (config.electricity ?? 0) +
-    (config.fuel ?? 0) +
-    (config.bank_loan ?? 0) +
-    (config.salaries ?? 0) +
-    (config.rent ?? 0) +
-    (config.other_fixed ?? 0)
-  )
-}
-
-// Count distinct calendar months fully or partially covered by [from, to]
-function monthsInRange(from, to) {
-  const f = new Date(from + 'T00:00:00')
-  const t = new Date(to + 'T00:00:00')
-  return (t.getFullYear() - f.getFullYear()) * 12 + (t.getMonth() - f.getMonth()) + 1
+// Fixed monthly expenses are charged by fixedExpensesForRange() (see
+// fixedExpenses.js for the rules). This loads what it needs from Dexie.
+async function loadFixedExpenses({ from, to }) {
+  const [config] = await db.fixed_expense_config.toArray()
+  // Every one-off expense's month + category, so a logged payment replaces the
+  // fixed amount for that month even if it falls outside the report range.
+  const allExpenses = await db.expenses.toArray()
+  const firstSale = await db.sales.orderBy('date').first()
+  const firstExpense = await db.expenses.orderBy('date').first()
+  const dataStart = [firstSale?.date, firstExpense?.date].filter(Boolean).sort()[0] ?? null
+  return fixedExpensesForRange({
+    config,
+    from,
+    to,
+    expenses: allExpenses.filter((e) => e.date),
+    dataStart,
+    today: localIsoDate(),
+  })
 }
 
 export async function computePL({ from, to }) {
@@ -84,26 +85,11 @@ export async function computePL({ from, to }) {
     return acc
   }, {})
 
-  // Add configured fixed monthly expenses pro-rated to the date range
-  const fecRows = await db.fixed_expense_config.toArray()
-  const fec = fecRows[0] ?? {}
-  const monthCount = monthsInRange(from, to)
-  const fixedExpenses = fixedMonthlyTotal(fec) * monthCount
-
-  // Merge fixed expenses into the category breakdown
-  const fixedCategories = {
-    Water: fec.water ?? 0,
-    Electricity: fec.electricity ?? 0,
-    Fuel: fec.fuel ?? 0,
-    'Bank Loan': fec.bank_loan ?? 0,
-    Salaries: fec.salaries ?? 0,
-    Rent: fec.rent ?? 0,
-    'Other (Fixed)': fec.other_fixed ?? 0,
-  }
-  for (const [cat, monthly] of Object.entries(fixedCategories)) {
-    if (monthly > 0) {
-      expenseByCategory[cat] = (expenseByCategory[cat] ?? 0) + monthly * monthCount
-    }
+  // Fixed monthly expenses: once per applicable month, never in the future
+  const fixed = await loadFixedExpenses({ from, to })
+  const fixedExpenses = fixed.total
+  for (const [cat, amount] of Object.entries(fixed.byCategory)) {
+    expenseByCategory[cat] = (expenseByCategory[cat] ?? 0) + amount
   }
 
   const totalExpenses = variableExpenses + fixedExpenses
@@ -154,10 +140,7 @@ export async function computePLMonthly({ from, to }) {
     .where('date').between(from, to, true, true)
     .toArray()
 
-  // Load fixed monthly config
-  const fecRows = await db.fixed_expense_config.toArray()
-  const fec = fecRows[0] ?? {}
-  const fixedMonthly = fixedMonthlyTotal(fec)
+  const fixed = await loadFixedExpenses({ from, to })
 
   // Aggregate into YYYY-MM buckets
   const months = {}
@@ -185,10 +168,13 @@ export async function computePLMonthly({ from, to }) {
     ensure(k)
     months[k].expenses += e.amount ?? 0
   }
+  // Months with fixed costs but no sales still appear (as losses)
+  for (const k of Object.keys(fixed.byMonth)) ensure(k)
 
   return Object.entries(months)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, d]) => {
+      const fixedMonthly = fixed.byMonth[key] ?? 0
       const totalExpenses = d.expenses + fixedMonthly
       return {
         key,

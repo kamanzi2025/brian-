@@ -3,7 +3,11 @@
 //   new Date(2024, -1, 1) → December 1, 2023
 //   new Date(2024, 12, 1) → January 1, 2025
 
-const fmt = (d) => d.toISOString().split('T')[0]
+import { localIsoDate } from './fixedExpenses'
+
+// Local calendar date. toISOString() converts to UTC first, which in Kigali
+// (UTC+2) turned "1 Dec" into "30 Nov" and made "This Month" span two months.
+const fmt = (d) => localIsoDate(d)
 
 export const PRESETS = [
   { key: 'this_month', label: 'This Month' },
@@ -29,7 +33,9 @@ export function getPresetRange(preset) {
     case 'this_year':
       return { from: `${y}-01-01`, to: `${y}-12-31` }
     case 'all_time':
-      return { from: '2000-01-01', to: '2099-12-31' }
+      // Up to today. Fixed monthly expenses are additionally clamped to the
+      // earliest real sale/expense (see reports/fixedExpenses.js).
+      return { from: '2000-01-01', to: fmt(now) }
     default:
       return { from: fmt(new Date(y, m, 1)), to: fmt(new Date(y, m + 1, 0)) }
   }
