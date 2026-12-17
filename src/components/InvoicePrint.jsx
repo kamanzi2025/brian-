@@ -97,11 +97,11 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
 
       <div
         id="invoice-print-root"
-        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 px-4"
+        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-sm px-4"
       >
-        <div className="invoice-body bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden">
+        <div className="invoice-body bg-white rounded-2xl shadow-xl ring-1 ring-blue-200/70 w-full max-w-sm overflow-hidden">
           {/* Header */}
-          <div className="bg-blue-700 text-white px-5 py-4 no-print flex items-center justify-between">
+          <div className="bg-gradient-to-br from-blue-600 to-blue-800 text-white px-5 py-4 no-print flex items-center justify-between">
             <p className="font-semibold">Invoice</p>
             <button onClick={onClose} className="text-white/70 hover:text-white text-xl leading-none">
               ×
@@ -205,7 +205,7 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
             <div className="grid grid-cols-3 gap-2 no-print pt-1">
               <button
                 onClick={handlePrint}
-                className="flex flex-col items-center gap-1 py-3 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-xs font-medium"
+                className="glass-btn flex-col justify-center gap-1 py-3 !rounded-xl text-blue-800 text-xs font-medium"
               >
                 <span className="text-lg">🖨️</span>
                 Print A4
@@ -214,14 +214,14 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
                 href={`https://wa.me/?text=${encodedText}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center gap-1 py-3 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-xs font-medium"
+                className="glass-btn flex-col justify-center gap-1 py-3 !rounded-xl text-blue-800 text-xs font-medium"
               >
                 <span className="text-lg">💬</span>
                 WhatsApp
               </a>
               <a
                 href={`mailto:?subject=Invoice ${sale.id.slice(0, 8).toUpperCase()}&body=${encodedText}`}
-                className="flex flex-col items-center gap-1 py-3 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-xs font-medium"
+                className="glass-btn flex-col justify-center gap-1 py-3 !rounded-xl text-blue-800 text-xs font-medium"
               >
                 <span className="text-lg">✉️</span>
                 Email

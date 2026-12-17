@@ -147,6 +147,18 @@ export function Home() {
   return (
     <Layout action={signOutAction}>
       <div className="space-y-5">
+        {/* Search: tapping opens the full search page */}
+        <button
+          onClick={() => navigate('/search')}
+          className="glass-input flex items-center gap-2 px-4 py-3 text-left text-gray-500 hover:bg-white"
+        >
+          <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path strokeLinecap="round" d="M21 21l-4.3-4.3" />
+          </svg>
+          <span className="truncate">Search invoices, parts, customers…</span>
+        </button>
+
         {/* Unsynced warning */}
         {unsyncedCount > 0 && (
           <div className="glass-dense border-yellow-300! bg-yellow-50/90! px-4 py-3 text-sm text-yellow-900">
