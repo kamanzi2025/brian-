@@ -53,6 +53,19 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
   return createPortal(
     <>
       <style>{`
+        /* On screen only (kept out of the print block so printing is unchanged):
+           the card never grows taller than the visible window; the header with
+           the close button stays put and the invoice scrolls underneath it. */
+        @media screen {
+          .invoice-body {
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 16px);
+            max-height: calc(100dvh - 16px);
+          }
+          .invoice-body > .no-print { flex-shrink: 0; }
+          .invoice-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+        }
         @media print {
           @page { size: A4; margin: 15mm; }
           body > *:not(#invoice-print-root) { display: none !important; }
@@ -95,8 +108,8 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
             </button>
           </div>
 
-          {/* Invoice body */}
-          <div className="px-5 py-4 space-y-4">
+          {/* Invoice body (scrolls on screen; see the screen block above) */}
+          <div className="invoice-scroll px-5 py-4 space-y-4">
             {/* Business + meta */}
             <div>
               <p className="text-lg font-bold text-gray-900">{businessName}</p>
