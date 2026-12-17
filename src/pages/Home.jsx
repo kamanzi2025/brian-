@@ -4,13 +4,9 @@ import { db } from '../db/db'
 import { useAuth } from '../hooks/useAuth'
 import { Layout } from '../components/Layout'
 import { useLastSyncError } from '../sync/useSyncStatus'
+import { countUnsynced } from '../sync/unsynced'
 import { fmt, today } from '../utils/format'
 import { addDays } from '../utils/dates'
-
-const SYNCED_TABLES = [
-  'products', 'customers', 'suppliers', 'sales', 'expenses', 'payments',
-  'purchases', 'quotations', 'returns', 'stock_movements',
-]
 
 export function Home() {
   const navigate = useNavigate()
@@ -96,13 +92,7 @@ export function Home() {
   const customerCount = useLiveQuery(() => db.customers.count(), [])
   const saleCount = useLiveQuery(() => db.sales.count(), [])
 
-  const unsyncedCount = useLiveQuery(
-    () =>
-      Promise.all(SYNCED_TABLES.map((t) => db[t].where('synced').equals(0).count())).then(
-        (counts) => counts.reduce((a, b) => a + b, 0)
-      ),
-    []
-  )
+  const unsyncedCount = useLiveQuery(countUnsynced, [])
 
   const signOutAction = (
     <button onClick={signOut} className="text-white/70 hover:text-white text-sm underline">

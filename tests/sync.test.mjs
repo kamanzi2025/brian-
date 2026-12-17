@@ -8,6 +8,7 @@ import {
 import { computePL } from '../src/reports/compute.js'
 import { getPresetRange } from '../src/reports/dateHelpers.js'
 import { FIXED_CONFIG_ID } from '../src/db/fixedConfig.js'
+import { countUnsynced } from '../src/sync/unsynced.js'
 
 before(async () => {
   mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-17T10:00:00Z') })
@@ -161,5 +162,18 @@ describe('two devices that both had their own old settings', () => {
     assert.equal(a.length, 1)
     assert.equal(b.length, 1)
     assert.equal(a[0].rent, b[0].rent)
+  })
+})
+
+describe('unsynced counter (Home banner)', () => {
+  it('counts loans and the shared fixed-expense row until they upload, but not stray config rows', async () => {
+    await useDevice('A')
+    assert.equal(await countUnsynced(), 0)
+    await db.loans.put(loan(uuid(40), 'Bank Y', 100000, '2026-10-01', null, { synced: 0 }))
+    await db.fixed_expense_config.put({ id: FIXED_CONFIG_ID, ...CFG_756, updated_at: '2026-12-01T00:00:00Z', synced: 0 })
+    await db.fixed_expense_config.put({ id: 7, ...CFG_756, updated_at: '2026-12-01T00:00:00Z', synced: 0 }) // never pushed
+    assert.equal(await countUnsynced(), 2)
+    assert.equal(await sync(), null)
+    assert.equal(await db.loans.where('synced').equals(0).count(), 0)
   })
 })
