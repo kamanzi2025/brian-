@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Environment files hold secrets — never commit them (the example file is fine)
+.env
+.env.*
+!.env.example
