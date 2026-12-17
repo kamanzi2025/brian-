@@ -1,7 +1,7 @@
 import { useReportQuery } from '../../hooks/useReportQuery'
 import { computeCashFlow } from '../../reports/compute'
 import { BarChart } from '../../components/BarChart'
-import { fmt } from '../../utils/format'
+import { fmt, fmtWhole } from '../../utils/format'
 import { displayDate } from '../../reports/dateHelpers'
 
 export function CashFlow({ from, to }) {
@@ -31,16 +31,16 @@ export function CashFlow({ from, to }) {
     <div className="space-y-4">
       {/* ── Summary cards ──────────────────────────────── */}
       <div className="grid grid-cols-3 gap-2">
-        <div className="bg-green-50 rounded-xl p-3">
+        <div className="bg-green-50 rounded-xl p-2 min-[400px]:p-3">
           <p className="text-xs font-medium text-green-600">Cash In</p>
-          <p className="text-lg font-bold text-green-700 tabular-nums mt-0.5">{fmt(data.totalIn)}</p>
+          <p className="whitespace-nowrap text-sm min-[400px]:text-lg font-bold text-green-700 tabular-nums mt-0.5">{fmtWhole(data.totalIn)}</p>
         </div>
-        <div className="bg-red-50 rounded-xl p-3">
+        <div className="bg-red-50 rounded-xl p-2 min-[400px]:p-3">
           <p className="text-xs font-medium text-red-600">Cash Out</p>
-          <p className="text-lg font-bold text-red-700 tabular-nums mt-0.5">{fmt(data.totalOut)}</p>
+          <p className="whitespace-nowrap text-sm min-[400px]:text-lg font-bold text-red-700 tabular-nums mt-0.5">{fmtWhole(data.totalOut)}</p>
         </div>
         <div
-          className={`rounded-xl p-3 ${
+          className={`rounded-xl p-2 min-[400px]:p-3 ${
             data.netFlow >= 0 ? 'bg-blue-50' : 'bg-yellow-50'
           }`}
         >
@@ -52,11 +52,11 @@ export function CashFlow({ from, to }) {
             Net Flow
           </p>
           <p
-            className={`text-lg font-bold tabular-nums mt-0.5 ${
+            className={`whitespace-nowrap text-sm min-[400px]:text-lg font-bold tabular-nums mt-0.5 ${
               data.netFlow >= 0 ? 'text-blue-700' : 'text-yellow-700'
             }`}
           >
-            {data.netFlow < 0 ? `(${fmt(Math.abs(data.netFlow))})` : fmt(data.netFlow)}
+            {data.netFlow < 0 ? `(${fmtWhole(Math.abs(data.netFlow))})` : fmtWhole(data.netFlow)}
           </p>
         </div>
       </div>

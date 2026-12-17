@@ -1,6 +1,6 @@
 import { useReportQuery } from '../../hooks/useReportQuery'
 import { computeSalesByProduct } from '../../reports/compute'
-import { fmt } from '../../utils/format'
+import { fmt, fmtWhole } from '../../utils/format'
 
 export function SalesByProduct({ from, to }) {
   const data = useReportQuery(computeSalesByProduct, { from, to })
@@ -25,15 +25,15 @@ export function SalesByProduct({ from, to }) {
       <div className="grid grid-cols-3 gap-2">
         <div className="bg-blue-50 rounded-xl p-3">
           <p className="text-xs font-medium text-blue-600 opacity-70">Revenue</p>
-          <p className="text-base font-bold text-blue-800 tabular-nums mt-0.5">{fmt(data.totalRevenue)}</p>
+          <p className="whitespace-nowrap text-sm min-[400px]:text-base font-bold text-blue-800 tabular-nums mt-0.5">{fmtWhole(data.totalRevenue)}</p>
         </div>
         <div className="bg-orange-50 rounded-xl p-3">
           <p className="text-xs font-medium text-orange-600 opacity-70">COGS</p>
-          <p className="text-base font-bold text-orange-800 tabular-nums mt-0.5">{fmt(data.totalCogs)}</p>
+          <p className="whitespace-nowrap text-sm min-[400px]:text-base font-bold text-orange-800 tabular-nums mt-0.5">{fmtWhole(data.totalCogs)}</p>
         </div>
         <div className="bg-green-50 rounded-xl p-3">
           <p className="text-xs font-medium text-green-600 opacity-70">Gross Profit</p>
-          <p className="text-base font-bold text-green-800 tabular-nums mt-0.5">{fmt(data.totalProfit)}</p>
+          <p className="whitespace-nowrap text-sm min-[400px]:text-base font-bold text-green-800 tabular-nums mt-0.5">{fmtWhole(data.totalProfit)}</p>
         </div>
       </div>
 

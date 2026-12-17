@@ -122,7 +122,7 @@ export function Loans() {
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-gray-800 truncate">{l.name}{l.lender ? ` · ${l.lender}` : ''}</p>
                   <p className="text-sm text-gray-500">
-                    {fmt(l.monthly_amount)} / month · {monthText(l.start_date)} →{' '}
+                    <span className="whitespace-nowrap">{fmt(l.monthly_amount)} / month</span> · {monthText(l.start_date)} →{' '}
                     {l.end_date ? monthText(l.end_date) : 'ongoing'}
                     {ended ? ' (finished)' : ''}
                   </p>

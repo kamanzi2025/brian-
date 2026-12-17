@@ -25,11 +25,11 @@ export function SalesByCategory({ from, to }) {
       <div className="grid grid-cols-2 gap-2">
         <div className="bg-blue-50 rounded-xl p-3">
           <p className="text-xs font-medium text-blue-600 opacity-70">Total Revenue</p>
-          <p className="text-base font-bold text-blue-800 tabular-nums mt-0.5">{fmt(data.totalRevenue)}</p>
+          <p className="whitespace-nowrap text-base font-bold text-blue-800 tabular-nums mt-0.5">{fmt(data.totalRevenue)}</p>
         </div>
         <div className="bg-green-50 rounded-xl p-3">
           <p className="text-xs font-medium text-green-600 opacity-70">Total Profit</p>
-          <p className="text-base font-bold text-green-800 tabular-nums mt-0.5">{fmt(data.totalProfit)}</p>
+          <p className="whitespace-nowrap text-base font-bold text-green-800 tabular-nums mt-0.5">{fmt(data.totalProfit)}</p>
         </div>
       </div>
 

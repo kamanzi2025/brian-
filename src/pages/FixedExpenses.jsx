@@ -161,7 +161,7 @@ export function FixedExpenses() {
         {/* Monthly total */}
         <div className="bg-gray-50 rounded-xl border border-gray-100 px-4 py-3 flex justify-between items-center">
           <span className="text-sm font-medium text-gray-600">Total per month</span>
-          <span className="text-lg font-bold text-gray-900">{fmt(monthly)}</span>
+          <span className="whitespace-nowrap text-base min-[400px]:text-lg font-bold text-gray-900">{fmt(monthly)}</span>
         </div>
 
         {saved && (

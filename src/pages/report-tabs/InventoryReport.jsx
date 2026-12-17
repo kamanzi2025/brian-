@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { computeInventory } from '../../reports/compute'
-import { fmt } from '../../utils/format'
+import { fmt, fmtWhole } from '../../utils/format'
 import { displayDate } from '../../reports/dateHelpers'
 
 const FILTERS = [
@@ -46,17 +46,17 @@ export function InventoryReport() {
         <div className="grid grid-cols-3 gap-2">
           <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
             <p className="text-xs font-medium text-gray-500">Cost Value</p>
-            <p className="text-base font-bold text-gray-800 tabular-nums mt-0.5 leading-tight">{fmt(data.totalValue)}</p>
+            <p className="text-sm min-[400px]:text-base font-bold text-gray-800 tabular-nums mt-0.5 leading-tight whitespace-nowrap">{fmtWhole(data.totalValue)}</p>
             <p className="text-xs text-gray-400 mt-0.5">what you paid</p>
           </div>
           <div className="bg-blue-50 rounded-xl p-3 border border-blue-100">
             <p className="text-xs font-medium text-blue-600">Wholesale</p>
-            <p className="text-base font-bold text-blue-700 tabular-nums mt-0.5 leading-tight">{fmt(data.totalWholesaleValue)}</p>
+            <p className="text-sm min-[400px]:text-base font-bold text-blue-700 tabular-nums mt-0.5 leading-tight whitespace-nowrap">{fmtWhole(data.totalWholesaleValue)}</p>
             <p className="text-xs text-blue-400 mt-0.5">at wholesale</p>
           </div>
           <div className="bg-green-50 rounded-xl p-3 border border-green-100">
             <p className="text-xs font-medium text-green-600">Retail Value</p>
-            <p className="text-base font-bold text-green-700 tabular-nums mt-0.5 leading-tight">{fmt(data.totalRetailValue)}</p>
+            <p className="text-sm min-[400px]:text-base font-bold text-green-700 tabular-nums mt-0.5 leading-tight whitespace-nowrap">{fmtWhole(data.totalRetailValue)}</p>
             <p className="text-xs text-green-400 mt-0.5">if sold retail</p>
           </div>
         </div>

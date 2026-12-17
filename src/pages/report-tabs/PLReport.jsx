@@ -1,7 +1,7 @@
 import { useReportQuery } from '../../hooks/useReportQuery'
 import { computePL, computePLMonthly } from '../../reports/compute'
 import { BarChart } from '../../components/BarChart'
-import { fmt } from '../../utils/format'
+import { fmt, fmtWhole } from '../../utils/format'
 
 // Renders a single P&L line item: label on the left, value on the right.
 // negative=true wraps the value in parentheses (accounting convention).
@@ -164,9 +164,9 @@ function KpiCard({ label, value, color }) {
     red: 'text-red-700 bg-red-50',
   }
   return (
-    <div className={`rounded-xl p-3 ${colors[color]}`}>
+    <div className={`rounded-xl p-2 min-[400px]:p-3 ${colors[color]}`}>
       <p className="text-xs font-medium opacity-70">{label}</p>
-      <p className="text-lg font-bold tabular-nums mt-0.5 break-all">{fmt(value)}</p>
+      <p className="whitespace-nowrap text-sm min-[400px]:text-lg font-bold tabular-nums mt-0.5">{fmtWhole(value)}</p>
     </div>
   )
 }
