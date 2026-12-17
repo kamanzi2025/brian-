@@ -413,8 +413,8 @@ export function NewSale() {
             (+(customer.balance_owed ?? 0) + total) > customer.credit_limit && (
             <p className="text-xs text-red-600 mt-2 font-medium">
               ⚠ This sale would exceed {customer.name}'s credit limit of {
-                customer.credit_limit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-              } (current balance: {(+(customer.balance_owed ?? 0)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}).
+                fmt(customer.credit_limit)
+              } (current balance: {fmt(customer.balance_owed ?? 0)}).
             </p>
           )}
         </section>

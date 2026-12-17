@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom'
-import { fmt } from '../utils/format'
+import { fmtExact as fmt } from '../utils/format'
 
 /**
  * InvoicePrint — printable/shareable A4 invoice overlay.

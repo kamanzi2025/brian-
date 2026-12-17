@@ -6,7 +6,7 @@ import { savePurchase } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
 import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
-import { fmt, today, nowIso, newId } from '../utils/format'
+import { fmt, fmtRate, today, nowIso, newId } from '../utils/format'
 
 function QtyControl({ value, onChange }) {
   return (
@@ -246,7 +246,7 @@ export function NewPurchase() {
               <div className="bg-amber-50 border border-amber-100 rounded-xl px-3 py-2 flex items-center">
                 <div>
                   <p className="text-xs text-amber-600 font-medium">Rate used for all items</p>
-                  <p className="text-sm font-bold text-amber-800">1 ¥ = {fmt(parseFloat(exchangeRate) || 0)}</p>
+                  <p className="text-sm font-bold text-amber-800">1 ¥ = {fmtRate(parseFloat(exchangeRate) || 0)}</p>
                 </div>
               </div>
             </div>
