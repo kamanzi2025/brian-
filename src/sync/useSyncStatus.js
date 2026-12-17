@@ -90,8 +90,10 @@ export function useSyncStatus() {
   useEffect(() => {
     if (!SUPABASE_CONFIGURED) return
 
-    // Sync on mount
-    sync()
+    // Sync on mount. Deferred one tick: sync() sets state straight away, and
+    // doing that synchronously inside an effect forces an extra render. It also
+    // means React's dev double-mount cancels the first call instead of syncing twice.
+    const first = setTimeout(sync, 0)
 
     // Sync whenever the browser regains network connectivity
     const handleOnline = () => sync()
@@ -106,6 +108,7 @@ export function useSyncStatus() {
     }, 5 * 60 * 1000)
 
     return () => {
+      clearTimeout(first)
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
       clearInterval(interval)
