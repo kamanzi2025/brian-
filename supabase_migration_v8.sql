@@ -99,3 +99,9 @@ BEGIN
       FOR ALL USING (auth.role() = 'authenticated');
   END IF;
 END $$;
+
+-- ── 6. Table privileges for logged-in users ──────────────────────────────────
+-- Row-level security decides WHICH rows; these grants let the "authenticated"
+-- role touch the tables at all. GRANT is idempotent (safe to run again).
+GRANT SELECT, INSERT, UPDATE, DELETE ON loans                TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON fixed_expense_config TO authenticated;
