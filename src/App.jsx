@@ -1,5 +1,6 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './hooks/useAuth'
+import { ScrollToTop } from './components/ScrollToTop'
 import { Login } from './pages/Login'
 import { Home } from './pages/Home'
 import { Products } from './pages/Products'
@@ -101,6 +102,7 @@ function AppRoutes() {
 export default function App() {
   return (
     <HashRouter>
+      <ScrollToTop />
       <AuthProvider>
         <AppRoutes />
       </AuthProvider>
