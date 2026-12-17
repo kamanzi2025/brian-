@@ -8,6 +8,10 @@ const LOCAL_SESSION = { user: { id: 'local', email: 'local@device' }, local: tru
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(NO_SUPABASE ? LOCAL_SESSION : undefined)
+  // Set only when the user arrived via a password-recovery email link.
+  // Takes priority over the normal session check so we show the "set a new
+  // password" screen instead of dropping them straight into the app.
+  const [isRecovery, setIsRecovery] = useState(false)
 
   useEffect(() => {
     if (NO_SUPABASE) return
@@ -20,8 +24,9 @@ export function AuthProvider({ children }) {
     // Listen for sign-in / sign-out events
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
       setSession(session)
+      if (event === 'PASSWORD_RECOVERY') setIsRecovery(true)
     })
 
     return () => subscription.unsubscribe()
@@ -37,8 +42,28 @@ export function AuthProvider({ children }) {
     return supabase.auth.signOut()
   }
 
+  // Always resolves the same way regardless of whether the email is actually
+  // registered — Supabase doesn't report that distinction back to the client,
+  // which is deliberate: it stops a stranger from using this form to find out
+  // which emails have accounts.
+  const sendPasswordReset = (email) =>
+    NO_SUPABASE
+      ? Promise.resolve({ data: {}, error: null })
+      : supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + import.meta.env.BASE_URL,
+        })
+
+  const updatePassword = (password) =>
+    NO_SUPABASE
+      ? Promise.resolve({ data: {}, error: null })
+      : supabase.auth.updateUser({ password })
+
+  const clearRecovery = () => setIsRecovery(false)
+
   return (
-    <AuthContext.Provider value={{ session, signIn, signOut }}>
+    <AuthContext.Provider
+      value={{ session, isRecovery, signIn, signOut, sendPasswordReset, updatePassword, clearRecovery }}
+    >
       {children}
     </AuthContext.Provider>
   )

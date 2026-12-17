@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './hooks/useAuth'
 import { Login } from './pages/Login'
+import { ResetPassword } from './pages/ResetPassword'
 import { Home } from './pages/Home'
 import { Products } from './pages/Products'
 import { ProductForm } from './pages/ProductForm'
@@ -83,7 +84,7 @@ function AuthenticatedRoutes() {
 }
 
 function AppRoutes() {
-  const { session } = useAuth()
+  const { session, isRecovery } = useAuth()
 
   if (session === undefined) {
     return (
@@ -92,6 +93,10 @@ function AppRoutes() {
       </div>
     )
   }
+
+  // Checked before the normal session gate: a recovery-link session should
+  // land on "set a new password", not straight into the app.
+  if (isRecovery) return <ResetPassword />
 
   if (!session) return <Login />
 
