@@ -63,13 +63,13 @@ export function InventoryReport() {
 
         {/* Store / Warehouse split */}
         <div className="grid grid-cols-2 gap-2">
-          <div className="bg-blue-50 rounded-xl px-4 py-2.5 flex items-center justify-between border border-blue-100">
+          <div className="bg-blue-50 rounded-xl px-2.5 min-[400px]:px-4 py-2.5 flex items-center justify-between gap-1 border border-blue-100">
             <p className="text-xs font-semibold text-blue-500 uppercase">Store</p>
-            <p className="text-sm font-bold text-blue-700">{fmt(data.totalStoreValue)}</p>
+            <p className="whitespace-nowrap text-xs min-[400px]:text-sm font-bold text-blue-700">{fmtWhole(data.totalStoreValue)}</p>
           </div>
-          <div className="bg-amber-50 rounded-xl px-4 py-2.5 flex items-center justify-between border border-amber-100">
+          <div className="bg-amber-50 rounded-xl px-2.5 min-[400px]:px-4 py-2.5 flex items-center justify-between gap-1 border border-amber-100">
             <p className="text-xs font-semibold text-amber-500 uppercase">Warehouse</p>
-            <p className="text-sm font-bold text-amber-700">{fmt(data.totalWarehouseValue)}</p>
+            <p className="whitespace-nowrap text-xs min-[400px]:text-sm font-bold text-amber-700">{fmtWhole(data.totalWarehouseValue)}</p>
           </div>
         </div>
 
@@ -197,11 +197,11 @@ export function InventoryReport() {
           <div className="grid grid-cols-2 gap-2">
             <div>
               <p className="text-xs text-gray-400">Cost value</p>
-              <p className="text-sm font-bold text-gray-700">{fmt(filteredCostValue)}</p>
+              <p className="whitespace-nowrap text-sm font-bold text-gray-700">{fmtWhole(filteredCostValue)}</p>
             </div>
             <div>
               <p className="text-xs text-green-500">Retail value</p>
-              <p className="text-sm font-bold text-green-700">{fmt(filteredRetailValue)}</p>
+              <p className="whitespace-nowrap text-sm font-bold text-green-700">{fmtWhole(filteredRetailValue)}</p>
             </div>
           </div>
         </div>
