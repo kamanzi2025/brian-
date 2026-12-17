@@ -1,9 +1,10 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { BottomNav } from './BottomNav'
 import { useSyncStatus } from '../sync/useSyncStatus'
 
 export function Layout({ children, title, showBack = false, action }) {
   const navigate = useNavigate()
+  const onSearchPage = useLocation().pathname === '/search'
   useSyncStatus()
 
   return (
@@ -25,6 +26,19 @@ export function Layout({ children, title, showBack = false, action }) {
         <h1 className="flex-1 font-bold text-lg tracking-tight truncate">
           {title ?? 'AutoParts Store Manager'}
         </h1>
+
+        {!onSearchPage && (
+          <Link
+            to="/search"
+            aria-label="Search"
+            className="shrink-0 text-white/80 hover:text-white p-1"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path strokeLinecap="round" d="M21 21l-4.3-4.3" />
+            </svg>
+          </Link>
+        )}
 
         {action && <div className="shrink-0">{action}</div>}
       </header>

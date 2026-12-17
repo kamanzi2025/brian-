@@ -28,6 +28,7 @@ import { SupplierDetail } from './pages/SupplierDetail'
 import { FixedExpenses } from './pages/FixedExpenses'
 import { Loans } from './pages/Loans'
 import { Reports } from './pages/Reports'
+import { Search } from './pages/Search'
 
 function AuthenticatedRoutes() {
   return (
@@ -77,6 +78,7 @@ function AuthenticatedRoutes() {
       <Route path="/fixed-expenses" element={<FixedExpenses />} />
       <Route path="/loans" element={<Loans />} />
       <Route path="/reports" element={<Reports />} />
+      <Route path="/search" element={<Search />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
