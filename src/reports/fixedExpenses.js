@@ -53,9 +53,12 @@ const maxStr = (...xs) => xs.filter(Boolean).sort().at(-1)
  * @param expenses    one-off expense rows inside [from, to]
  * @param dataStart   'YYYY-MM-DD' of the earliest sale/expense, or null
  * @param today       'YYYY-MM-DD' (local)
+ * @param loanMonths  Set of 'YYYY-MM' where a loan from the Loans page applies.
+ *                    The fixed "Bank Loan" amount is skipped in those months so
+ *                    the same loan is never charged twice.
  * @returns { total, byCategory: {label: amt}, byMonth: {'YYYY-MM': amt} }
  */
-export function fixedExpensesForRange({ config, from, to, expenses = [], dataStart, today }) {
+export function fixedExpensesForRange({ config, from, to, expenses = [], dataStart, today, loanMonths }) {
   const result = { total: 0, byCategory: {}, byMonth: {} }
   if (!config) return result
 
@@ -72,6 +75,7 @@ export function fixedExpensesForRange({ config, from, to, expenses = [], dataSta
     for (const { key, label } of FIXED_CATEGORIES) {
       const amount = +(config[key] ?? 0)
       if (amount <= 0 || logged.has(`${month}|${label}`)) continue
+      if (key === 'bank_loan' && loanMonths?.has(month)) continue // Loans page owns loans
       result.total += amount
       result.byCategory[label] = (result.byCategory[label] ?? 0) + amount
       result.byMonth[month] = (result.byMonth[month] ?? 0) + amount

@@ -15,6 +15,8 @@
 
 import { db } from '../db/db'
 import { fixedExpensesForRange, localIsoDate } from './fixedExpenses'
+import { loansForRange, loanActiveMonths, mergeRecurring, withoutLoanDuplicates } from './loans'
+import { pickFixedConfig } from '../db/fixedConfig'
 import { todayKigali, addDays, startOfWeek, daysBetween, monthLabel, formatCalendarDate } from '../utils/dates'
 
 // ─── PROFIT & LOSS ────────────────────────────────────────────────────────────
@@ -27,21 +29,30 @@ import { todayKigali, addDays, startOfWeek, daysBetween, monthLabel, formatCalen
 // Fixed monthly expenses are charged by fixedExpensesForRange() (see
 // fixedExpenses.js for the rules). This loads what it needs from Dexie.
 async function loadFixedExpenses({ from, to }) {
-  const [config] = await db.fixed_expense_config.toArray()
+  const config = pickFixedConfig(await db.fixed_expense_config.toArray())
+  const loans = await db.loans.toArray()
   // Every one-off expense's month + category, so a logged payment replaces the
   // fixed amount for that month even if it falls outside the report range.
   const allExpenses = await db.expenses.toArray()
   const firstSale = await db.sales.orderBy('date').first()
   const firstExpense = await db.expenses.orderBy('date').first()
   const dataStart = [firstSale?.date, firstExpense?.date].filter(Boolean).sort()[0] ?? null
-  return fixedExpensesForRange({
+  const today = localIsoDate()
+  // Months where a loan from the Loans page applies: the loan is charged from
+  // there, so the fixed "Bank Loan" amount and one-off "Bank Loan" expenses
+  // for those months are left out (see reports/loans.js).
+  const loanMonths = loanActiveMonths(loans, today)
+  const fixed = fixedExpensesForRange({
     config,
     from,
     to,
     expenses: allExpenses.filter((e) => e.date),
     dataStart,
-    today: localIsoDate(),
+    today,
+    loanMonths,
   })
+  const merged = mergeRecurring(fixed, loansForRange({ loans, from, to, today }))
+  return { ...merged, loanMonths }
 }
 
 export async function computePL({ from, to }) {
@@ -74,9 +85,13 @@ export async function computePL({ from, to }) {
     }, 0)
   }
 
-  const expenses = await db.expenses
-    .where('date').between(from, to, true, true)
-    .toArray()
+  // Fixed monthly expenses + loans: once per applicable month, never in the future
+  const fixed = await loadFixedExpenses({ from, to })
+
+  const expenses = withoutLoanDuplicates(
+    await db.expenses.where('date').between(from, to, true, true).toArray(),
+    fixed.loanMonths
+  )
 
   const variableExpenses = expenses.reduce((s, e) => s + (e.amount ?? 0), 0)
 
@@ -86,8 +101,6 @@ export async function computePL({ from, to }) {
     return acc
   }, {})
 
-  // Fixed monthly expenses: once per applicable month, never in the future
-  const fixed = await loadFixedExpenses({ from, to })
   const fixedExpenses = fixed.total
   for (const [cat, amount] of Object.entries(fixed.byCategory)) {
     expenseByCategory[cat] = (expenseByCategory[cat] ?? 0) + amount
@@ -137,11 +150,12 @@ export async function computePLMonthly({ from, to }) {
       : []
   const pMap = new Map(products.map((p) => [p.id, p]))
 
-  const allExpenses = await db.expenses
-    .where('date').between(from, to, true, true)
-    .toArray()
-
   const fixed = await loadFixedExpenses({ from, to })
+
+  const allExpenses = withoutLoanDuplicates(
+    await db.expenses.where('date').between(from, to, true, true).toArray(),
+    fixed.loanMonths
+  )
 
   // Aggregate into YYYY-MM buckets
   const months = {}

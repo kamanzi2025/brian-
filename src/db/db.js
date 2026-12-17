@@ -1,4 +1,5 @@
 import Dexie from 'dexie'
+import { collapseLegacyConfig } from './fixedConfig'
 
 // Each table's index string:
 //   First item = primary key.
@@ -150,6 +151,28 @@ db.version(4).stores(STORES_V4).upgrade(async (tx) => {
     if (s.salesman_name    === undefined) s.salesman_name    = null
     if (s.delivery_address === undefined) s.delivery_address = null
   })
+})
+
+// ─── Version 5 schema: fixed expenses and loans now sync ─────────────────────
+// fixed_expense_config keeps its '++id' key (Dexie cannot change a primary key)
+// and gains the `updated_at` / `synced` indexes every synced table has.
+// loans is new. Soft-deleted loans stay in the table (`deleted: true`).
+const STORES_V5 = {
+  ...STORES_V4,
+  fixed_expense_config: '++id, updated_at, synced',
+  loans: 'id, start_date, updated_at, synced',
+}
+
+db.version(5).stores(STORES_V5).upgrade(async (tx) => {
+  // Existing device-local fixed expenses become the shared row and are queued
+  // for upload (synced = 0) — the first sync UPLOADS them, it never replaces
+  // them. A device without any config stays empty and uploads nothing.
+  const table = tx.table('fixed_expense_config')
+  const kept = collapseLegacyConfig(await table.toArray(), new Date().toISOString())
+  if (kept) {
+    await table.clear()
+    await table.put(kept)
+  }
 })
 
 // ─── Convenience helpers ─────────────────────────────────────────────────────

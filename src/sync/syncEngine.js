@@ -27,6 +27,12 @@
  *   devices simultaneously) is extremely rare, and the "last write wins"
  *   strategy is the simplest correct approach for this use case.
  *
+ * NEVER LOSING LOCAL DATA:
+ *   Pull only ever upserts; nothing in this file deletes a local row, so an
+ *   empty (or failing) server can't wipe a device. Push runs BEFORE pull, so a
+ *   device's own unsynced rows (e.g. its first fixed-expense setup) reach the
+ *   server first, and pull skips any row still waiting to be pushed.
+ *
  * TABLES WITH NO `synced` FIELD (sale_items, purchase_items):
  *   These are child rows — they're synced by walking the parent relationship.
  *   When a sale is synced, its items are synced at the same time.
@@ -36,6 +42,7 @@
 
 import { db, getUnsynced, markSynced, upsertLocal } from '../db/db'
 import { supabase, SUPABASE_CONFIGURED } from '../db/supabase'
+import { pushableConfigRows } from '../db/fixedConfig'
 
 // Tables that have their own `synced` flag and are synced independently
 const SYNCED_TABLES = [
@@ -50,6 +57,8 @@ const SYNCED_TABLES = [
   'returns',
   'stock_movements',
   'supplier_tabs',
+  'fixed_expense_config', // one shared row (see db/fixedConfig.js)
+  'loans',                // soft-deleted via `deleted`, like payments
 ]
 
 // Shown in the UI as "last synced" — not used to decide what to pull.
@@ -76,8 +85,16 @@ function savePullCursors(cursors) {
 
 // ─── PUSH ────────────────────────────────────────────────────────────────────
 
+// Rows a table is allowed to upload. Anything else stays local.
+const PUSH_FILTERS = {
+  // Only the shared config row: a stray row with an old numeric id would make
+  // Postgres reject the whole batch.
+  fixed_expense_config: pushableConfigRows,
+}
+
 async function pushTable(tableName) {
-  const rows = await getUnsynced(tableName)
+  const unsynced = await getUnsynced(tableName)
+  const rows = PUSH_FILTERS[tableName] ? PUSH_FILTERS[tableName](unsynced) : unsynced
   if (rows.length === 0) return
 
   // Dexie stores `synced` as 0/1 integers; strip it before sending to Postgres

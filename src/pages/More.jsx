@@ -12,7 +12,7 @@ const ALL_TABLES = [
   'expenses', 'payments',
   'quotations', 'quotation_items',
   'returns', 'return_items',
-  'stock_movements', 'supplier_tabs', 'fixed_expense_config',
+  'stock_movements', 'supplier_tabs', 'fixed_expense_config', 'loans',
 ]
 
 async function exportData() {
@@ -197,8 +197,14 @@ export function More() {
           <ActionCard
             emoji="📋"
             label="Fixed Monthly Expenses"
-            description="Configure recurring costs: rent, salaries, utilities, bank loans"
+            description="Configure recurring costs: rent, salaries, utilities"
             onClick={() => navigate('/fixed-expenses')}
+          />
+          <ActionCard
+            emoji="🏦"
+            label="Loans"
+            description="Track each loan: monthly amount, start and end month"
+            onClick={() => navigate('/loans')}
           />
         </section>
 
