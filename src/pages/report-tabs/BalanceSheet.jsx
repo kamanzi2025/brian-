@@ -52,12 +52,12 @@ export function BalanceSheet() {
         >
           {fmt(equity)}
         </p>
-        <p className="text-xs text-gray-400 mt-1">Assets − Liabilities</p>
+        <p className="text-xs text-gray-500 mt-1">Assets − Liabilities</p>
       </div>
 
       {/* Assets */}
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+      <section className="glass-dense p-4">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
           Assets
         </p>
         <BSRow
@@ -70,15 +70,15 @@ export function BalanceSheet() {
         <BSRow label="Accounts Receivable" value={assets.accountsReceivable} indent />
         <BSRow separator />
         <BSRow label="Total Assets" value={assets.total} bold />
-        <p className="text-xs text-gray-400 mt-3 leading-relaxed">
+        <p className="text-xs text-gray-500 mt-3 leading-relaxed">
           Cash is estimated from recorded transactions. Negative cash indicates more outflows are
           recorded than inflows — check for missing receipts.
         </p>
       </section>
 
       {/* Liabilities */}
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+      <section className="glass-dense p-4">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
           Liabilities
         </p>
         <BSRow label="Accounts Payable (suppliers)" value={liabilities.accountsPayable} indent />
@@ -90,8 +90,8 @@ export function BalanceSheet() {
       </section>
 
       {/* Equity detail */}
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+      <section className="glass-dense p-4">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
           Equity
         </p>
         <BSRow label="Total Assets" value={assets.total} indent />
@@ -100,7 +100,7 @@ export function BalanceSheet() {
         <BSRow label="Owner's Equity" value={equity} bold />
       </section>
 
-      <p className="text-xs text-gray-400 text-center pb-2">
+      <p className="text-xs text-gray-500 text-center pb-2">
         This is a snapshot based on all recorded data — not filtered by date.
       </p>
     </div>

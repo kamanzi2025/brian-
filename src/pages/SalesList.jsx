@@ -52,7 +52,7 @@ export function SalesList() {
     <Layout title="Sales" showBack>
       <div className="space-y-4 pb-4">
         {/* Date range */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+        <section className="glass-card p-4">
           <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />
         </section>
 
@@ -93,9 +93,9 @@ export function SalesList() {
 
         {/* List */}
         {sales === undefined ? (
-          <p className="text-center text-gray-400 py-10">Loading…</p>
+          <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">No sales match your filters.</p>
+          <p className="text-center text-gray-500 py-10">No sales match your filters.</p>
         ) : (
           filtered.map((sale) => {
             const customer = sale.customer_id ? customerMap[sale.customer_id] : null
@@ -103,7 +103,7 @@ export function SalesList() {
               <button
                 key={sale.id}
                 onClick={() => navigate(`/sales/${sale.id}`)}
-                className="w-full text-left bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md active:bg-gray-50 transition-shadow"
+                className="w-full text-left glass-card p-4 lift active:bg-white/90"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -111,9 +111,9 @@ export function SalesList() {
                       {customer?.name ?? 'Walk-in customer'}
                     </p>
                     <div className="flex gap-2 mt-0.5">
-                      <p className="text-xs text-gray-400">{sale.date}</p>
+                      <p className="text-xs text-gray-500">{sale.date}</p>
                       <span className="text-xs text-gray-300">·</span>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-xs text-gray-500">
                         {METHOD_LABELS[sale.payment_method] ?? sale.payment_method}
                       </p>
                     </div>
@@ -121,7 +121,7 @@ export function SalesList() {
                   <div className="text-right shrink-0">
                     <p className="font-bold text-gray-800">{fmt(sale.total)}</p>
                     {(sale.vat_amount ?? 0) > 0 && (
-                      <p className="text-xs text-gray-400">incl. VAT {fmt(sale.vat_amount)}</p>
+                      <p className="text-xs text-gray-500">incl. VAT {fmt(sale.vat_amount)}</p>
                     )}
                   </div>
                 </div>

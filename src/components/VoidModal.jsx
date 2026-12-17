@@ -30,7 +30,7 @@ export function VoidModal({ saleId, onConfirm, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 px-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-5 space-y-4">
+      <div className="glass-modal rounded-2xl w-full max-w-sm p-5 space-y-4">
         <div className="flex items-start justify-between gap-2">
           <div>
             <h2 className="text-base font-semibold text-gray-900">Void this sale?</h2>
@@ -40,7 +40,7 @@ export function VoidModal({ saleId, onConfirm, onClose }) {
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 text-xl leading-none mt-0.5"
+            className="text-gray-500 hover:text-gray-600 text-xl leading-none mt-0.5"
             aria-label="Close"
           >
             ×

@@ -6,6 +6,37 @@ import { Layout } from '../components/Layout'
 import { useLastSyncError } from '../sync/useSyncStatus'
 import { countUnsynced } from '../sync/unsynced'
 import { fmt, today } from '../utils/format'
+import { StatCard } from '../components/StatCard'
+import { useCountUp } from '../hooks/useCountUp'
+import {
+  TrendingUp, TrendingDown, Percent, HandCoins, Store, Warehouse,
+  ShoppingCart, FileText, Truck, Receipt, Package, Users, ReceiptText, AlertTriangle,
+} from 'lucide-react'
+
+// Same revenue formula as today's figure, used only for the change indicator.
+const revenueOf = (rows) =>
+  rows.reduce((s, r) => s + (r.subtotal ?? ((r.total ?? 0) - (r.vat_amount ?? 0))), 0)
+
+function HeroRevenue({ value, previous }) {
+  const loading = value === undefined
+  const shown = useCountUp(value ?? 0)
+  const change = !loading && previous > 0 ? ((value - previous) / previous) * 100 : null
+  return (
+    <div className="glass-hero fade-in p-5 sm:p-6">
+      <p className="text-sm font-medium text-white/85">Today's Sales</p>
+      <p className="text-3xl sm:text-4xl font-bold tabular-nums mt-1 break-all">{loading ? '…' : fmt(shown)}</p>
+      <div className="flex items-center gap-2 mt-2 text-sm text-white/90">
+        {change != null ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 font-semibold">
+            {change >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
+            {change >= 0 ? '+' : '−'}{Math.abs(change).toFixed(1)}%
+          </span>
+        ) : null}
+        <span>vs yesterday ({fmt(previous ?? 0)}) · excl. VAT</span>
+      </div>
+    </div>
+  )
+}
 import { addDays } from '../utils/dates'
 
 export function Home() {
@@ -25,6 +56,19 @@ export function Home() {
         .toArray()
         .then((rows) => rows.reduce((s, r) => s + (r.subtotal ?? ((r.total ?? 0) - (r.vat_amount ?? 0))), 0)),
     [todayStr]
+  )
+
+  // Yesterday's revenue — display only, for the hero card's change indicator
+  const yesterdayStr = addDays(todayStr, -1)
+  const yesterdayRevenue = useLiveQuery(
+    () =>
+      db.sales
+        .where('date')
+        .equals(yesterdayStr)
+        .filter((s) => !s.voided && s.status !== 'cancelled')
+        .toArray()
+        .then(revenueOf),
+    [yesterdayStr]
   )
 
   // Gross margin % (last 30 days) — uses cost_price on sale_items with product fallback
@@ -95,7 +139,7 @@ export function Home() {
   const unsyncedCount = useLiveQuery(countUnsynced, [])
 
   const signOutAction = (
-    <button onClick={signOut} className="text-white/70 hover:text-white text-sm underline">
+    <button onClick={signOut} className="glass-btn px-3 py-1.5 text-sm">
       Sign out
     </button>
   )
@@ -105,7 +149,7 @@ export function Home() {
       <div className="space-y-5">
         {/* Unsynced warning */}
         {unsyncedCount > 0 && (
-          <div className="bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3 text-sm text-yellow-800">
+          <div className="glass-dense border-yellow-300! bg-yellow-50/90! px-4 py-3 text-sm text-yellow-900">
             <span className="font-semibold">{unsyncedCount}</span> change{unsyncedCount !== 1 ? 's' : ''} not yet synced — will upload when online.
             {syncError && (
               <p className="mt-1 text-xs text-red-700 break-words">Sync error: {syncError}</p>
@@ -113,59 +157,52 @@ export function Home() {
           </div>
         )}
 
-        {/* Today KPIs */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-            <p className="text-xs text-gray-400 uppercase tracking-wide">Today's Revenue</p>
-            <p className="text-2xl font-bold text-gray-800 mt-1">{todayRevenue === undefined ? '…' : fmt(todayRevenue)}</p>
-          </div>
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-            <p className="text-xs text-gray-400 uppercase tracking-wide">Gross Margin</p>
-            <p className="text-2xl font-bold text-gray-800 mt-1">
-              {grossMargin != null ? `${grossMargin.toFixed(1)}%` : '—'}
-            </p>
-            <p className="text-xs text-gray-400">last 30 days</p>
-          </div>
-        </div>
+        {/* Hero: today's sales */}
+        <HeroRevenue value={todayRevenue} previous={yesterdayRevenue ?? 0} />
 
-        {/* Receivables */}
-        {(outstanding ?? 0) > 0 && (
-          <button
+        {/* Stat cards */}
+        <div className="grid grid-cols-2 gap-3">
+          <StatCard
+            label="Gross Margin"
+            icon={Percent}
+            value={grossMargin != null ? `${grossMargin.toFixed(1)}%` : '—'}
+            sub="last 30 days"
+          />
+          <StatCard
+            label="Receivables"
+            icon={HandCoins}
+            value={outstanding ?? 0}
+            format={fmt}
+            tone={(outstanding ?? 0) > 0 ? 'orange' : 'default'}
+            sub="owed by customers"
             onClick={() => navigate('/reports')}
-            className="w-full bg-orange-50 border border-orange-200 rounded-xl px-4 py-3 text-left"
-          >
-            <p className="text-xs text-orange-600 font-semibold uppercase tracking-wide">Outstanding Receivables</p>
-            <p className="text-xl font-bold text-orange-800 mt-0.5">{fmt(outstanding ?? 0)}</p>
-          </button>
-        )}
-
-        {/* Stock by location */}
-        <div className="grid grid-cols-2 gap-3">
-          <div
-            className="bg-blue-50 rounded-xl border border-blue-100 shadow-sm p-4 cursor-pointer active:scale-95 transition-transform"
+          />
+          <StatCard
+            label="Store Stock"
+            icon={Store}
+            value={storeTotal ?? 0}
+            tone="blue"
+            sub="units at store"
             onClick={() => navigate('/products')}
-          >
-            <p className="text-xs font-semibold text-blue-500 uppercase tracking-wide">Store Stock</p>
-            <p className="text-3xl font-bold text-blue-700 mt-1">{storeTotal ?? '…'}</p>
-            <p className="text-xs text-blue-400 mt-0.5">units at store</p>
-          </div>
-          <div
-            className="bg-amber-50 rounded-xl border border-amber-100 shadow-sm p-4 cursor-pointer active:scale-95 transition-transform"
+          />
+          <StatCard
+            label="Warehouse"
+            icon={Warehouse}
+            value={warehouseTotal ?? 0}
+            tone="amber"
+            sub="units in warehouse"
             onClick={() => navigate('/products')}
-          >
-            <p className="text-xs font-semibold text-amber-500 uppercase tracking-wide">Warehouse</p>
-            <p className="text-3xl font-bold text-amber-700 mt-1">{warehouseTotal ?? '…'}</p>
-            <p className="text-xs text-amber-400 mt-0.5">units in warehouse</p>
-          </div>
+          />
         </div>
 
         {/* Low stock alert — sorted by urgency */}
         {(lowStockItems ?? []).length > 0 && (
           <button
             onClick={() => navigate('/products')}
-            className="w-full bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3 text-left"
+            className="w-full glass-dense lift border-yellow-300! bg-yellow-50/90! px-4 py-3 text-left"
           >
-            <p className="text-sm font-semibold text-yellow-800 mb-1">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-yellow-900 mb-1">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
               {lowStockItems.length} product{lowStockItems.length !== 1 ? 's' : ''} running low
             </p>
             {lowStockItems.slice(0, 3).map((p) => (
@@ -183,24 +220,22 @@ export function Home() {
 
         {/* Quick nav grid */}
         <section>
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Quick Actions</p>
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Quick Actions</p>
           <div className="grid grid-cols-2 gap-3">
             {[
-              { label: 'New Sale', emoji: '🧾', path: '/sales/new', highlight: true },
-              { label: 'New Quotation', emoji: '📋', path: '/quotations/new' },
-              { label: 'New Purchase', emoji: '🚚', path: '/purchases/new' },
-              { label: 'Add Expense', emoji: '💸', path: '/expenses/new' },
-            ].map(({ label, emoji, path, highlight }) => (
+              { label: 'New Sale', icon: ShoppingCart, path: '/sales/new', highlight: true },
+              { label: 'New Quotation', icon: FileText, path: '/quotations/new' },
+              { label: 'New Purchase', icon: Truck, path: '/purchases/new' },
+              { label: 'Add Expense', icon: Receipt, path: '/expenses/new' },
+            ].map(({ label, icon: Icon, path, highlight }) => (
               <button
                 key={path}
                 onClick={() => navigate(path)}
-                className={`flex items-center gap-3 rounded-xl p-4 shadow-sm text-left border transition-shadow hover:shadow-md active:scale-95 ${
-                  highlight
-                    ? 'bg-blue-700 border-blue-700 text-white'
-                    : 'bg-white border-gray-100 text-gray-700'
+                className={`lift flex items-center gap-3 p-4 text-left active:scale-95 ${
+                  highlight ? 'glass-hero' : 'glass-card text-gray-800'
                 }`}
               >
-                <span className="text-2xl">{emoji}</span>
+                <Icon className={`w-6 h-6 shrink-0 ${highlight ? 'text-white' : 'text-[var(--hero-to)]'}`} />
                 <span className="font-semibold text-sm">{label}</span>
               </button>
             ))}
@@ -210,18 +245,19 @@ export function Home() {
         {/* Stats row */}
         <section className="grid grid-cols-3 gap-3">
           {[
-            { label: 'Products', value: productCount ?? '…', path: '/products' },
-            { label: 'Customers', value: customerCount ?? '…', path: '/customers' },
-            { label: 'Sales', value: saleCount ?? '…', path: '/sales' },
-          ].map(({ label, value, path }) => (
+            { label: 'Products', icon: Package, value: productCount ?? '…', path: '/products' },
+            { label: 'Customers', icon: Users, value: customerCount ?? '…', path: '/customers' },
+            { label: 'Sales', icon: ReceiptText, value: saleCount ?? '…', path: '/sales' },
+          ].map(({ label, icon: Icon, value, path }) => (
             <button
               key={label}
               onClick={() => path && navigate(path)}
               disabled={!path}
-              className="bg-white rounded-xl border border-gray-100 shadow-sm p-3 text-center hover:shadow-md disabled:cursor-default"
+              className="glass-card lift p-3 text-center disabled:cursor-default"
             >
-              <p className="text-xl font-bold text-gray-800">{value}</p>
-              <p className="text-xs text-gray-400 mt-0.5">{label}</p>
+              <Icon className="w-4 h-4 mx-auto text-gray-500" />
+              <p className="text-xl font-bold text-gray-900 tabular-nums mt-1">{value}</p>
+              <p className="text-xs text-gray-500 mt-0.5">{label}</p>
             </button>
           ))}
         </section>

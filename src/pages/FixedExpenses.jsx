@@ -8,7 +8,7 @@ import { FIXED_CONFIG_ID, pickFixedConfig, isBlankConfig } from '../db/fixedConf
 import { Link } from 'react-router-dom'
 
 const inputCls =
-  'w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+  'glass-input px-4 py-3 text-base'
 
 const FIELDS = [
   { key: 'rent',        label: 'Rent',          emoji: '🏢' },
@@ -110,7 +110,7 @@ export function FixedExpenses() {
           </div>
         )}
 
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-50">
+        <div className="glass-card divide-y divide-gray-50">
           {FIELDS.map(({ key, label, emoji }) => (
             <div key={key} className="flex items-center gap-3 px-4 py-3">
               <span className="text-xl w-8 text-center shrink-0">{emoji}</span>
@@ -129,7 +129,7 @@ export function FixedExpenses() {
         </div>
 
         {/* Period these amounts apply to */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+        <div className="glass-card p-4 space-y-2">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Start month</label>
@@ -152,7 +152,7 @@ export function FixedExpenses() {
               />
             </div>
           </div>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-gray-500">
             Leave start empty to begin at your first recorded sale or expense. Leave end empty if
             these costs are ongoing.
           </p>

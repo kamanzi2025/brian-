@@ -8,8 +8,7 @@ import { todayKigali, lastDayOfMonth, formatCalendarDate } from '../utils/dates'
 import { pickFixedConfig } from '../db/fixedConfig'
 import { findLoanLikeItems } from '../reports/loans'
 
-const inputCls =
-  'w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+const inputCls = 'glass-input px-4 py-3 text-base'
 const fmt = (n) => (+n || 0).toLocaleString('en-US', { maximumFractionDigits: 0 })
 const monthText = (iso) => formatCalendarDate(iso, { month: 'short', year: 'numeric' })
 
@@ -110,7 +109,7 @@ export function Loans() {
           </div>
         )}
 
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-50">
+        <div className="glass-card divide-y divide-gray-50">
           {loans === undefined && <p className="px-4 py-6 text-sm text-gray-400 text-center">Loading…</p>}
           {loans && live.length === 0 && (
             <p className="px-4 py-6 text-sm text-gray-400 text-center">No loans yet. Add one below.</p>
@@ -134,7 +133,7 @@ export function Loans() {
           })}
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-3">
+        <div className="glass-card p-4 space-y-3">
           <p className="font-semibold text-gray-800">{editingId ? 'Edit loan' : 'Add a loan'}</p>
           <input className={inputCls} placeholder="Name (e.g. Equity Bank loan)" value={form.name}
             onChange={(e) => set('name', e.target.value)} />

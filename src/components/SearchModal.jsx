@@ -56,16 +56,16 @@ export function SearchModal({
   return (
     // Dark overlay — tap outside to close
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center glass-overlay"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-white w-full sm:max-w-md sm:mx-4 rounded-t-2xl sm:rounded-2xl flex flex-col max-h-[88vh] shadow-2xl">
+      <div className="glass-modal w-full sm:max-w-md sm:mx-4 rounded-t-2xl sm:rounded-2xl flex flex-col max-h-[88vh]">
         {/* Header */}
         <div className="flex items-center gap-3 px-4 py-3 border-b shrink-0">
           <p className="flex-1 font-bold text-gray-800">{title}</p>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+            className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-600 hover:bg-gray-100"
           >
             ✕
           </button>
@@ -78,14 +78,14 @@ export function SearchModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={placeholder}
-            className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="glass-input px-4 py-2.5 text-base"
           />
         </div>
 
         {/* Scrollable results */}
         <div className="overflow-y-auto flex-1 overscroll-contain">
           {filtered.length === 0 ? (
-            <p className="text-center text-gray-400 py-12 text-sm">{emptyMessage}</p>
+            <p className="text-center text-gray-500 py-12 text-sm">{emptyMessage}</p>
           ) : (
             filtered.map((item) => (
               <button

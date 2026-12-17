@@ -15,8 +15,8 @@ const STATUS_STYLE = {
 function Change({ label, from, to }) {
   return (
     <p className="text-xs text-gray-600 break-words">
-      <span className="text-gray-400">{label}: </span>
-      <span className="line-through text-gray-400">{from || '—'}</span>
+      <span className="text-gray-500">{label}: </span>
+      <span className="line-through text-gray-500">{from || '—'}</span>
       {' → '}
       <span className="font-semibold text-gray-800">{to}</span>
     </p>
@@ -92,15 +92,15 @@ export function ProductImportModal({ products, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center glass-overlay"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-white w-full sm:max-w-lg sm:mx-4 rounded-t-2xl sm:rounded-2xl flex flex-col max-h-[90vh] shadow-2xl">
+      <div className="glass-modal w-full sm:max-w-lg sm:mx-4 rounded-t-2xl sm:rounded-2xl flex flex-col max-h-[90vh]">
         <div className="flex items-center gap-3 px-4 py-3 border-b shrink-0">
           <p className="flex-1 font-bold text-gray-800">Import part numbers</p>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+            className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-600 hover:bg-gray-100"
           >
             ✕
           </button>
@@ -120,7 +120,7 @@ export function ProductImportModal({ products, onClose }) {
               >
                 ⬇ Download template (all {products.length} products)
               </button>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-500">
                 Fill in the template in Excel, then save it as CSV. Keep the <code>id</code> column: it
                 tells apart products that share the same name.
               </p>
@@ -153,7 +153,7 @@ export function ProductImportModal({ products, onClose }) {
                     <div key={r.rowNum} className="px-3 py-2.5 space-y-1">
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-sm font-semibold text-gray-800 break-words min-w-0">
-                          <span className="text-gray-400 font-normal">Row {r.rowNum} · </span>
+                          <span className="text-gray-500 font-normal">Row {r.rowNum} · </span>
                           {r.product?.name ?? (r.input.name || r.input.id || '—')}
                         </p>
                         <span className={`shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full ${st.cls}`}>

@@ -49,7 +49,7 @@ export function PurchaseList() {
   return (
     <Layout title="Purchases" showBack>
       <div className="space-y-4 pb-4">
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+        <section className="glass-card p-4">
           <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />
         </section>
 
@@ -80,15 +80,15 @@ export function PurchaseList() {
 
         {/* List */}
         {purchases === undefined ? (
-          <p className="text-center text-gray-400 py-10">Loading…</p>
+          <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">No purchases in this period.</p>
+          <p className="text-center text-gray-500 py-10">No purchases in this period.</p>
         ) : (
           filtered.map((purchase) => (
             <button
               key={purchase.id}
               onClick={() => navigate(`/purchases/${purchase.id}`)}
-              className="w-full text-left bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md active:bg-gray-50 transition-shadow"
+              className="w-full text-left glass-card p-4 lift active:bg-white/90"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -97,7 +97,7 @@ export function PurchaseList() {
                       ? supplierMap[purchase.supplier_id]
                       : 'Unknown supplier'}
                   </p>
-                  <p className="text-xs text-gray-400 mt-0.5">{purchase.date}</p>
+                  <p className="text-xs text-gray-500 mt-0.5">{purchase.date}</p>
                 </div>
                 <div className="text-right shrink-0 space-y-1">
                   <p className="font-bold text-gray-800">{fmt(purchase.total)}</p>

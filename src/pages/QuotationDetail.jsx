@@ -44,7 +44,7 @@ export function QuotationDetail() {
   if (quotation === undefined || items === undefined) {
     return (
       <Layout title="Quotation" showBack>
-        <p className="text-center text-gray-400 py-10">Loading…</p>
+        <p className="text-center text-gray-500 py-10">Loading…</p>
       </Layout>
     )
   }
@@ -52,7 +52,7 @@ export function QuotationDetail() {
   if (!quotation) {
     return (
       <Layout title="Quotation" showBack>
-        <p className="text-center text-gray-400 py-10">Quotation not found.</p>
+        <p className="text-center text-gray-500 py-10">Quotation not found.</p>
       </Layout>
     )
   }
@@ -88,15 +88,15 @@ export function QuotationDetail() {
     <Layout title="Quotation" showBack>
       <div className="space-y-4 pb-4">
         {/* Header */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+        <div className="glass-card p-4 space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-semibold text-gray-800 text-lg">
                 {customer?.name ?? 'Walk-in / No customer'}
               </p>
-              <p className="text-sm text-gray-400 mt-0.5">{quotation.date}</p>
+              <p className="text-sm text-gray-500 mt-0.5">{quotation.date}</p>
               {quotation.expiry_date && (
-                <p className="text-xs text-gray-400">Expires: {quotation.expiry_date}</p>
+                <p className="text-xs text-gray-500">Expires: {quotation.expiry_date}</p>
               )}
             </div>
             <span
@@ -107,16 +107,16 @@ export function QuotationDetail() {
               {STATUS_LABELS[quotation.status] ?? quotation.status}
             </span>
           </div>
-          <p className="text-xs text-gray-400 font-mono">{quotation.id}</p>
+          <p className="text-xs text-gray-500 font-mono">{quotation.id}</p>
         </div>
 
         {/* Items */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+        <div className="glass-card overflow-hidden">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
             Items
           </p>
           {items.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-6 px-4">No items.</p>
+            <p className="text-gray-500 text-sm text-center py-6 px-4">No items.</p>
           ) : (
             items.map((item) => {
               const product = productMap[item.product_id]
@@ -129,7 +129,7 @@ export function QuotationDetail() {
                     <p className="font-medium text-gray-800 truncate">
                       {product?.name ?? 'Unknown product'}
                     </p>
-                    <p className="text-xs text-gray-400">{fmt(item.unit_price)} each</p>
+                    <p className="text-xs text-gray-500">{fmt(item.unit_price)} each</p>
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-sm text-gray-600">× {item.quantity}</p>
@@ -142,7 +142,7 @@ export function QuotationDetail() {
         </div>
 
         {/* Totals */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-1.5">
+        <div className="glass-card p-4 space-y-1.5">
           <div className="flex justify-between text-sm text-gray-500">
             <span>Subtotal</span>
             <span>{fmt(quotation.subtotal)}</span>
@@ -159,8 +159,8 @@ export function QuotationDetail() {
 
         {/* Notes */}
         {quotation.notes && (
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">Notes</p>
+          <div className="glass-card p-4">
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Notes</p>
             <p className="text-sm text-gray-600">{quotation.notes}</p>
           </div>
         )}
@@ -183,7 +183,7 @@ export function QuotationDetail() {
         {(quotation.status === 'draft' || quotation.status === 'sent') && (
           <>
             {showConvertPanel ? (
-              <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-3">
+              <div className="glass-card p-4 space-y-3">
                 <p className="text-sm font-semibold text-gray-700">Select payment method</p>
                 <div className="grid grid-cols-2 gap-2">
                   {PAYMENT_METHODS.map(({ key, label }) => (

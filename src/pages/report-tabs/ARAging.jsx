@@ -12,7 +12,7 @@ export function ARAging() {
 
   if (data.total === 0) {
     return (
-      <div className="text-center py-16 text-gray-400">
+      <div className="text-center py-16 text-gray-500">
         <p className="text-3xl mb-2">✅</p>
         <p className="font-medium text-gray-600">No outstanding customer balances</p>
         <p className="text-sm mt-1">All customers are paid up.</p>
@@ -40,8 +40,8 @@ export function AgingView({ data, entityLabel, balanceLabel, dateLabel }) {
       </div>
 
       {/* ── Aging buckets ──────────────────────────────── */}
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">
+      <section className="glass-dense p-4">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4">
           Aging Buckets (days outstanding)
         </p>
         <div className="space-y-3">
@@ -63,7 +63,7 @@ export function AgingView({ data, entityLabel, balanceLabel, dateLabel }) {
                     style={{ width: `${pct}%`, backgroundColor: colors.bar }}
                   />
                 </div>
-                <p className="text-xs text-gray-400 mt-0.5 text-right">{pct.toFixed(0)}%</p>
+                <p className="text-xs text-gray-500 mt-0.5 text-right">{pct.toFixed(0)}%</p>
               </div>
             )
           })}
@@ -71,8 +71,8 @@ export function AgingView({ data, entityLabel, balanceLabel, dateLabel }) {
       </section>
 
       {/* ── Entity list ────────────────────────────────── */}
-      <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+      <section className="glass-dense overflow-hidden">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
           Details (oldest first)
         </p>
         {rows.map((row, i) => {
@@ -88,8 +88,8 @@ export function AgingView({ data, entityLabel, balanceLabel, dateLabel }) {
               </span>
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-gray-800 text-sm truncate">{row.name}</p>
-                {row.phone && <p className="text-xs text-gray-400">{row.phone}</p>}
-                <p className="text-xs text-gray-400">
+                {row.phone && <p className="text-xs text-gray-500">{row.phone}</p>}
+                <p className="text-xs text-gray-500">
                   {dateLabel}: {oldestDate ? displayDate(oldestDate) : 'Unknown'}
                 </p>
               </div>

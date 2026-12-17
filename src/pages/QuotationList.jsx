@@ -57,15 +57,15 @@ export function QuotationList() {
 
         {/* List */}
         {quotations === undefined ? (
-          <p className="text-center text-gray-400 py-10">Loading…</p>
+          <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">No quotations found.</p>
+          <p className="text-center text-gray-500 py-10">No quotations found.</p>
         ) : (
           filtered.map((q) => (
             <button
               key={q.id}
               onClick={() => navigate(`/quotations/${q.id}`)}
-              className="w-full text-left bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md active:bg-gray-50 transition-shadow"
+              className="w-full text-left glass-card p-4 lift active:bg-white/90"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -75,11 +75,11 @@ export function QuotationList() {
                       : 'Walk-in / No customer'}
                   </p>
                   <div className="flex gap-2 mt-0.5">
-                    <p className="text-xs text-gray-400">{q.date}</p>
+                    <p className="text-xs text-gray-500">{q.date}</p>
                     {q.expiry_date && (
                       <>
                         <span className="text-xs text-gray-300">·</span>
-                        <p className="text-xs text-gray-400">Expires {q.expiry_date}</p>
+                        <p className="text-xs text-gray-500">Expires {q.expiry_date}</p>
                       </>
                     )}
                   </div>

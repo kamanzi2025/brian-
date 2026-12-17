@@ -74,18 +74,18 @@ export function StockTransfer() {
         </div>
 
         {/* Product selector */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Product</p>
+        <section className="glass-card p-4">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Product</p>
           {displayed ? (
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="font-semibold text-gray-800">{displayed.name}</p>
-                  {displayed.sku && <p className="text-xs text-gray-400">SKU: {displayed.sku}</p>}
+                  {displayed.sku && <p className="text-xs text-gray-500">SKU: {displayed.sku}</p>}
                 </div>
                 <button
                   onClick={() => { setProduct(null); setSuccess(false); setError(null) }}
-                  className="text-xs text-gray-400 underline shrink-0"
+                  className="text-xs text-gray-500 underline shrink-0"
                 >
                   Change
                 </button>
@@ -113,8 +113,8 @@ export function StockTransfer() {
 
         {/* Quantity */}
         {displayed && (
-          <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+          <section className="glass-card p-4">
+            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
               Quantity to Transfer
             </label>
             <div className="flex items-center gap-3">
@@ -139,7 +139,7 @@ export function StockTransfer() {
                 +
               </button>
             </div>
-            <p className="text-xs text-gray-400 text-center mt-2">
+            <p className="text-xs text-gray-500 text-center mt-2">
               Max: {maxQty} units available in warehouse
             </p>
           </section>
@@ -147,8 +147,8 @@ export function StockTransfer() {
 
         {/* Note */}
         {displayed && (
-          <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
-            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
+          <section className="glass-card p-4">
+            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
               Note (optional)
             </label>
             <input
@@ -196,11 +196,11 @@ export function StockTransfer() {
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-gray-800 truncate">{p.name}</p>
-              {p.sku && <p className="text-xs text-gray-400">SKU: {p.sku}</p>}
+              {p.sku && <p className="text-xs text-gray-500">SKU: {p.sku}</p>}
             </div>
             <div className="text-right shrink-0">
               <p className="text-sm font-bold text-amber-700">{p.qty_warehouse ?? 0} wh.</p>
-              <p className="text-xs text-gray-400">{p.qty_store ?? 0} store</p>
+              <p className="text-xs text-gray-500">{p.qty_store ?? 0} store</p>
             </div>
           </div>
         )}

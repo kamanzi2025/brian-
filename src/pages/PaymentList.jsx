@@ -41,7 +41,7 @@ export function PaymentList() {
   return (
     <Layout title="Payments" showBack>
       <div className="space-y-4 pb-4">
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+        <section className="glass-card p-4">
           <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />
         </section>
 
@@ -80,14 +80,14 @@ export function PaymentList() {
 
         {/* List */}
         {payments === undefined ? (
-          <p className="text-center text-gray-400 py-10">Loading…</p>
+          <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">No payments in this period.</p>
+          <p className="text-center text-gray-500 py-10">No payments in this period.</p>
         ) : (
           filtered.map((payment) => (
             <div
               key={payment.id}
-              className="bg-white rounded-xl border border-gray-100 shadow-sm p-4"
+              className="glass-card p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -105,7 +105,7 @@ export function PaymentList() {
                       {METHOD_LABELS[payment.method] ?? payment.method ?? 'Cash'}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-400 mt-1">{payment.date}</p>
+                  <p className="text-xs text-gray-500 mt-1">{payment.date}</p>
                   {payment.note && (
                     <p className="text-xs text-gray-500 mt-0.5 truncate">{payment.note}</p>
                   )}

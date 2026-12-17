@@ -20,14 +20,14 @@ export function ProductInfo({ product, fallbackName = 'Unknown product', compact
             {pn}
           </span>
         ) : (
-          <span className="italic text-gray-400">{NO_PART_NUMBER}</span>
+          <span className="italic text-gray-500">{NO_PART_NUMBER}</span>
         )}
         {product?.oem_number && (
-          <span className="ml-2 text-gray-400 break-all">OEM: {product.oem_number}</span>
+          <span className="ml-2 text-gray-500 break-all">OEM: {product.oem_number}</span>
         )}
       </p>
       {desc && <p className="text-xs text-gray-600 mt-0.5 whitespace-pre-line">{desc}</p>}
-      {fit && <p className="text-xs text-gray-400 mt-0.5">Fits: {fit}</p>}
+      {fit && <p className="text-xs text-gray-500 mt-0.5">Fits: {fit}</p>}
     </div>
   )
 }

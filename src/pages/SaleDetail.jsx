@@ -37,7 +37,7 @@ export function SaleDetail() {
   if (!sale || !saleItems || !products || !customers) {
     return (
       <Layout title="Sale Detail" showBack>
-        <p className="text-center text-gray-400 py-10">Loading…</p>
+        <p className="text-center text-gray-500 py-10">Loading…</p>
       </Layout>
     )
   }
@@ -83,23 +83,23 @@ export function SaleDetail() {
         ) : null}
 
         {/* Header info */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+        <section className="glass-card p-4 space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="text-gray-400">Customer</span>
+            <span className="text-gray-500">Customer</span>
             <span className="font-semibold text-gray-800">{customerName}</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-gray-400">Date</span>
+            <span className="text-gray-500">Date</span>
             <span className="text-gray-700">{sale.date}</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-gray-400">Payment</span>
+            <span className="text-gray-500">Payment</span>
             <span className="text-gray-700">
               {METHOD_LABELS[sale.payment_method] ?? sale.payment_method}
             </span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-gray-400">Status</span>
+            <span className="text-gray-500">Status</span>
             <span
               className={`font-semibold ${
                 sale.voided ? 'text-red-600' : sale.status === 'completed' ? 'text-green-600' : 'text-yellow-600'
@@ -108,16 +108,16 @@ export function SaleDetail() {
               {sale.voided ? 'Voided' : sale.status}
             </span>
           </div>
-          <p className="text-xs text-gray-400 font-mono pt-1">{sale.id}</p>
+          <p className="text-xs text-gray-500 font-mono pt-1">{sale.id}</p>
         </section>
 
         {/* Line items */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+        <section className="glass-card overflow-hidden">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
             Items Sold
           </p>
           {saleItems.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-6">No items recorded.</p>
+            <p className="text-gray-500 text-sm text-center py-6">No items recorded.</p>
           ) : (
             saleItems.map((item) => {
               const product = productMap[item.product_id]
@@ -126,7 +126,7 @@ export function SaleDetail() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <ProductInfo product={product} />
-                      <p className="text-xs text-gray-400 mt-0.5">
+                      <p className="text-xs text-gray-500 mt-0.5">
                         {item.quantity} × {fmt(item.unit_price)}
                       </p>
                     </div>
@@ -141,7 +141,7 @@ export function SaleDetail() {
         </section>
 
         {/* Totals */}
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+        <section className="glass-card p-4 space-y-2">
           <div className="flex justify-between text-sm text-gray-500">
             <span>Subtotal</span>
             <span>{fmt(subtotal)}</span>

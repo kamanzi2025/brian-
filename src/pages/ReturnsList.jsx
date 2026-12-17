@@ -28,7 +28,7 @@ export function ReturnsList() {
   return (
     <Layout title="Returns" showBack>
       <div className="space-y-4 pb-4">
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+        <section className="glass-card p-4">
           <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />
         </section>
 
@@ -42,14 +42,14 @@ export function ReturnsList() {
         )}
 
         {returns === undefined ? (
-          <p className="text-center text-gray-400 py-10">Loading…</p>
+          <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : returns.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">No returns in this period.</p>
+          <p className="text-center text-gray-500 py-10">No returns in this period.</p>
         ) : (
           returns.map((ret) => (
             <div
               key={ret.id}
-              className="bg-white rounded-xl border border-gray-100 shadow-sm p-4"
+              className="glass-card p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -57,7 +57,7 @@ export function ReturnsList() {
                     {ret.reason || 'Return'}
                   </p>
                   <div className="flex gap-2 mt-0.5">
-                    <p className="text-xs text-gray-400">{ret.date}</p>
+                    <p className="text-xs text-gray-500">{ret.date}</p>
                     {ret.original_sale_id && (
                       <>
                         <span className="text-xs text-gray-300">·</span>

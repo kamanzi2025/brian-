@@ -16,7 +16,7 @@ export function SalesByCategory({ from, to }) {
   }
 
   if (data.rows.length === 0) {
-    return <p className="text-center text-gray-400 py-10">No sales data for this period.</p>
+    return <p className="text-center text-gray-500 py-10">No sales data for this period.</p>
   }
 
   return (
@@ -34,8 +34,8 @@ export function SalesByCategory({ from, to }) {
       </div>
 
       {/* Category bars */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+      <div className="glass-dense overflow-hidden">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
           By Category
         </p>
         {data.rows.map((row) => {
@@ -58,11 +58,11 @@ export function SalesByCategory({ from, to }) {
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <span className="text-xs text-gray-400 w-8 text-right shrink-0">
+                <span className="text-xs text-gray-500 w-8 text-right shrink-0">
                   {pct.toFixed(0)}%
                 </span>
               </div>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1">
                 {row.qty_sold} units · {row.product_count} product{row.product_count !== 1 ? 's' : ''}
               </p>
             </div>

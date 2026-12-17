@@ -19,7 +19,7 @@ const CATEGORIES = [
 ]
 
 const inputCls =
-  'w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+  'glass-input px-4 py-3 text-base'
 
 function Field({ label, required, children }) {
   return (

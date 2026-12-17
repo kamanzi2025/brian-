@@ -7,7 +7,7 @@ import { Layout } from '../components/Layout'
 import { fmt, nowIso } from '../utils/format'
 
 const inputCls =
-  'w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white'
+  'glass-input px-4 py-3 text-base'
 
 const METHOD_LABELS = {
   cash: 'Cash',
@@ -53,14 +53,14 @@ export function SupplierDetail() {
   if (supplier === undefined) {
     return (
       <Layout title="Supplier" showBack>
-        <p className="text-center text-gray-400 py-10">Loading…</p>
+        <p className="text-center text-gray-500 py-10">Loading…</p>
       </Layout>
     )
   }
   if (!supplier) {
     return (
       <Layout title="Supplier" showBack>
-        <p className="text-center text-gray-400 py-10">Supplier not found.</p>
+        <p className="text-center text-gray-500 py-10">Supplier not found.</p>
       </Layout>
     )
   }
@@ -115,7 +115,7 @@ export function SupplierDetail() {
             className={`flex-1 py-2 text-sm font-medium transition-colors ${
               activeTab === t
                 ? 'bg-blue-700 text-white'
-                : 'bg-white text-gray-500 hover:bg-gray-50'
+                : 'bg-white/70 text-gray-700 hover:bg-gray-50'
             }`}
           >
             {tabLabel[t]}
@@ -126,7 +126,7 @@ export function SupplierDetail() {
       {/* ── OVERVIEW ── */}
       {activeTab === 'overview' && (
         <div className="space-y-3">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-50">
+          <div className="glass-card divide-y divide-gray-50">
             {[
               ['Phone', supplier.phone],
               ['Email', supplier.email],
@@ -137,7 +137,7 @@ export function SupplierDetail() {
               .filter(([, v]) => v)
               .map(([label, value]) => (
                 <div key={label} className="flex justify-between px-4 py-3 text-sm">
-                  <span className="text-gray-400">{label}</span>
+                  <span className="text-gray-500">{label}</span>
                   <span className="text-gray-800 font-medium text-right max-w-[60%]">{value}</span>
                 </div>
               ))}
@@ -145,12 +145,12 @@ export function SupplierDetail() {
 
           {/* Quick stats */}
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
-              <p className="text-xs text-gray-400">Total Purchases</p>
+            <div className="glass-card px-4 py-3">
+              <p className="text-xs text-gray-500">Total Purchases</p>
               <p className="text-xl font-bold text-gray-800">{(purchases ?? []).length}</p>
             </div>
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3">
-              <p className="text-xs text-gray-400">Total Paid</p>
+            <div className="glass-card px-4 py-3">
+              <p className="text-xs text-gray-500">Total Paid</p>
               <p className="text-xl font-bold text-gray-800">
                 {fmt(
                   (payments ?? [])
@@ -184,7 +184,7 @@ export function SupplierDetail() {
           )}
 
           {(tabs ?? []).length === 0 && (
-            <p className="text-center text-gray-400 py-6 text-sm">No purchase tabs yet.</p>
+            <p className="text-center text-gray-500 py-6 text-sm">No purchase tabs yet.</p>
           )}
 
           {(tabs ?? []).map((tab) => {
@@ -194,7 +194,7 @@ export function SupplierDetail() {
             return (
               <div
                 key={tab.id}
-                className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                className="glass-card overflow-hidden"
               >
                 <div className="flex items-center justify-between px-4 py-3 border-b border-gray-50">
                   <div>
@@ -205,12 +205,12 @@ export function SupplierDetail() {
                       <Badge color={isOpen ? 'blue' : 'gray'}>{isOpen ? 'Open' : 'Closed'}</Badge>
                     </div>
                     {tab.closed_date && (
-                      <p className="text-xs text-gray-400">Closed {tab.closed_date}</p>
+                      <p className="text-xs text-gray-500">Closed {tab.closed_date}</p>
                     )}
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-bold text-gray-800">{fmt(tabTotal)}</p>
-                    <p className="text-xs text-gray-400">{tabPurchases.length} purchase{tabPurchases.length !== 1 ? 's' : ''}</p>
+                    <p className="text-xs text-gray-500">{tabPurchases.length} purchase{tabPurchases.length !== 1 ? 's' : ''}</p>
                   </div>
                 </div>
 
@@ -225,7 +225,7 @@ export function SupplierDetail() {
                         <div className="flex justify-between items-center">
                           <div>
                             <p className="text-sm text-gray-700">{p.date}</p>
-                            <p className="text-xs text-gray-400 capitalize">{p.payment_status}</p>
+                            <p className="text-xs text-gray-500 capitalize">{p.payment_status}</p>
                           </div>
                           <p className="text-sm font-semibold text-gray-800">{fmt(p.total ?? 0)}</p>
                         </div>
@@ -254,13 +254,13 @@ export function SupplierDetail() {
       {activeTab === 'payments' && (
         <div className="space-y-3">
           {(payments ?? []).length === 0 && (
-            <p className="text-center text-gray-400 py-6 text-sm">No payments recorded yet.</p>
+            <p className="text-center text-gray-500 py-6 text-sm">No payments recorded yet.</p>
           )}
 
           {(payments ?? []).map((p) => (
             <div
               key={p.id}
-              className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+              className="glass-card overflow-hidden"
             >
               <div className="px-4 py-3">
                 <div className="flex items-start justify-between gap-2">
@@ -271,18 +271,18 @@ export function SupplierDetail() {
                         {p.direction === 'in' ? 'Received' : 'Paid out'}
                       </Badge>
                     </div>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-xs text-gray-500 mt-0.5">
                       {p.date} · {METHOD_LABELS[p.method] ?? p.method}
                     </p>
                     {p.recipient_name && (
                       <p className="text-xs text-gray-500 mt-0.5">To: {p.recipient_name}</p>
                     )}
                     {p.rmb_amount > 0 && (
-                      <p className="text-xs text-gray-400">
+                      <p className="text-xs text-gray-500">
                         ¥{p.rmb_amount?.toLocaleString()} @ {p.exchange_rate}
                       </p>
                     )}
-                    {p.note && <p className="text-xs text-gray-400 mt-0.5">{p.note}</p>}
+                    {p.note && <p className="text-xs text-gray-500 mt-0.5">{p.note}</p>}
                   </div>
                   {p.proof_image && (
                     <button

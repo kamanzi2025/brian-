@@ -30,7 +30,7 @@ export function PurchaseDetail() {
   if (purchase === undefined || items === undefined) {
     return (
       <Layout title="Purchase" showBack>
-        <p className="text-center text-gray-400 py-10">Loading…</p>
+        <p className="text-center text-gray-500 py-10">Loading…</p>
       </Layout>
     )
   }
@@ -38,7 +38,7 @@ export function PurchaseDetail() {
   if (!purchase) {
     return (
       <Layout title="Purchase" showBack>
-        <p className="text-center text-gray-400 py-10">Purchase not found.</p>
+        <p className="text-center text-gray-500 py-10">Purchase not found.</p>
       </Layout>
     )
   }
@@ -47,13 +47,13 @@ export function PurchaseDetail() {
     <Layout title="Purchase Detail" showBack>
       <div className="space-y-4 pb-4">
         {/* Header card */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-2">
+        <div className="glass-card p-4 space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-semibold text-gray-800 text-lg">
                 {supplier?.name ?? 'Unknown supplier'}
               </p>
-              <p className="text-sm text-gray-400 mt-0.5">{purchase.date}</p>
+              <p className="text-sm text-gray-500 mt-0.5">{purchase.date}</p>
             </div>
             <span
               className={`text-xs font-medium px-2.5 py-1 rounded-full ${
@@ -63,16 +63,16 @@ export function PurchaseDetail() {
               {STATUS_LABELS[purchase.payment_status] ?? purchase.payment_status}
             </span>
           </div>
-          <p className="text-xs text-gray-400 font-mono">{purchase.id}</p>
+          <p className="text-xs text-gray-500 font-mono">{purchase.id}</p>
         </div>
 
         {/* Items */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-4 pt-4 pb-2">
+        <div className="glass-card overflow-hidden">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-4 pt-4 pb-2">
             Items Received
           </p>
           {items.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-6 px-4">No items recorded.</p>
+            <p className="text-gray-500 text-sm text-center py-6 px-4">No items recorded.</p>
           ) : (
             items.map((item) => {
               const product = productMap[item.product_id]
@@ -86,7 +86,7 @@ export function PurchaseDetail() {
                       {product?.name ?? 'Unknown product'}
                     </p>
                     {product?.sku && (
-                      <p className="text-xs text-gray-400">SKU: {product.sku}</p>
+                      <p className="text-xs text-gray-500">SKU: {product.sku}</p>
                     )}
                   </div>
                   <div className="text-right shrink-0">
@@ -104,7 +104,7 @@ export function PurchaseDetail() {
         </div>
 
         {/* Total */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 flex items-center justify-between">
+        <div className="glass-card p-4 flex items-center justify-between">
           <p className="font-semibold text-gray-700">Total</p>
           <p className="text-2xl font-bold text-gray-900">{fmt(purchase.total)}</p>
         </div>
