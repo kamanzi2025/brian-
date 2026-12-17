@@ -235,7 +235,7 @@ export function Home() {
                   highlight ? 'glass-hero' : 'glass-card text-gray-800'
                 }`}
               >
-                <Icon className={`w-6 h-6 shrink-0 ${highlight ? 'text-white' : 'text-[var(--hero-to)]'}`} />
+                <Icon className={`w-6 h-6 shrink-0 ${highlight ? 'text-white' : 'text-[var(--brand)]'}`} />
                 <span className="font-semibold text-sm">{label}</span>
               </button>
             ))}
@@ -256,7 +256,7 @@ export function Home() {
               className="glass-card lift p-3 text-center disabled:cursor-default"
             >
               <Icon className="w-4 h-4 mx-auto text-gray-500" />
-              <p className="text-xl font-bold text-gray-900 tabular-nums mt-1">{value}</p>
+              <p className="text-xl font-bold text-[#0f1e3d] tabular-nums mt-1">{value}</p>
               <p className="text-xs text-gray-500 mt-0.5">{label}</p>
             </button>
           ))}

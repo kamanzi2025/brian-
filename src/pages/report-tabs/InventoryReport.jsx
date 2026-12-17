@@ -67,9 +67,9 @@ export function InventoryReport() {
             <p className="text-xs font-semibold text-blue-500 uppercase">Store</p>
             <p className="whitespace-nowrap text-xs min-[400px]:text-sm font-bold text-blue-700">{fmtWhole(data.totalStoreValue)}</p>
           </div>
-          <div className="bg-amber-50 rounded-xl px-2.5 min-[400px]:px-4 py-2.5 flex items-center justify-between gap-1 border border-amber-100">
-            <p className="text-xs font-semibold text-amber-500 uppercase">Warehouse</p>
-            <p className="whitespace-nowrap text-xs min-[400px]:text-sm font-bold text-amber-700">{fmtWhole(data.totalWarehouseValue)}</p>
+          <div className="bg-blue-50 rounded-xl px-2.5 min-[400px]:px-4 py-2.5 flex items-center justify-between gap-1 border border-blue-100">
+            <p className="text-xs font-semibold text-blue-500 uppercase">Warehouse</p>
+            <p className="whitespace-nowrap text-xs min-[400px]:text-sm font-bold text-blue-700">{fmtWhole(data.totalWarehouseValue)}</p>
           </div>
         </div>
 
@@ -159,10 +159,10 @@ export function InventoryReport() {
                   <p className="text-sm font-bold text-blue-700">{p.qty_store ?? 0} units</p>
                   <p className="text-xs text-blue-400">{fmt(p.storeValue)} cost</p>
                 </div>
-                <div className="bg-amber-50 rounded-lg px-3 py-1.5">
-                  <p className="text-xs text-amber-500 font-medium">Warehouse</p>
-                  <p className="text-sm font-bold text-amber-700">{p.qty_warehouse ?? 0} units</p>
-                  <p className="text-xs text-amber-400">{fmt(p.warehouseValue)} cost</p>
+                <div className="bg-blue-50 rounded-lg px-3 py-1.5">
+                  <p className="text-xs text-blue-500 font-medium">Warehouse</p>
+                  <p className="text-sm font-bold text-blue-700">{p.qty_warehouse ?? 0} units</p>
+                  <p className="text-xs text-blue-400">{fmt(p.warehouseValue)} cost</p>
                 </div>
               </div>
 

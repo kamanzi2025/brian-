@@ -3,18 +3,21 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    GLASS DESIGN TOKENS — change the whole look from here.
    Readability first: card glass is fairly opaque so money amounts, part
-   numbers and stock counts keep strong contrast on the warm background.
+   numbers and stock counts keep strong contrast on the blue background.
    ───────────────────────────────────────────────────────────────────────────── */
 :root {
   --glass-bg: rgb(255 255 255 / 0.62);         /* regular glass cards        */
   --glass-bg-dense: rgb(255 255 255 / 0.86);   /* dense screens & long lists */
   --glass-bg-shell: rgb(255 255 255 / 0.55);   /* header, sidebar, bottom nav */
   --glass-border: rgb(255 255 255 / 0.7);
-  --glass-shadow: 0 8px 28px -12px rgb(120 53 15 / 0.22), 0 1px 2px rgb(0 0 0 / 0.04);
+  --glass-shadow: 0 8px 28px -12px rgb(37 99 235 / 0.18), 0 1px 2px rgb(0 0 0 / 0.04);
   --glass-blur: 14px;
-  --hero-from: #ff7a59;                        /* coral hero gradient */
-  --hero-to: #e5484d;
-  --app-bg-base: #fbefe7;
+  --hero-from: #2563eb;                        /* blue hero gradient */
+  --hero-to: #1e40af;
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --ink: #0f1e3d;
+  --app-bg-base: #eaf1fd;
 }
 
 /* Reset body margin so Tailwind layout fills the viewport cleanly */
@@ -22,14 +25,14 @@ body {
   margin: 0;
   -webkit-font-smoothing: antialiased;
   background-color: var(--app-bg-base);
-  color: #1f2937;
+  color: #0f1e3d;
 }
 
 #root {
   min-height: 100svh;
 }
 
-/* Warm, soft background the glass sits on. Radial gradients are already soft,
+/* Soft blue background the glass sits on. Radial gradients are already soft,
    so no filter: blur() is needed here (cheap to paint, fixed = no repaint on scroll). */
 .app-bg {
   position: fixed;
@@ -37,10 +40,10 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(40rem 30rem at 0% 0%, rgb(255 159 122 / 0.55), transparent 60%),
-    radial-gradient(36rem 28rem at 100% 10%, rgb(253 186 116 / 0.45), transparent 60%),
-    radial-gradient(44rem 34rem at 70% 100%, rgb(244 114 182 / 0.28), transparent 60%),
-    radial-gradient(30rem 24rem at 10% 90%, rgb(252 211 77 / 0.3), transparent 60%),
+    radial-gradient(40rem 30rem at 0% 0%, rgb(158 197 255 / 0.65), transparent 60%),
+    radial-gradient(36rem 28rem at 100% 10%, rgb(199 216 255 / 0.7), transparent 60%),
+    radial-gradient(44rem 34rem at 70% 100%, rgb(169 220 255 / 0.55), transparent 60%),
+    radial-gradient(30rem 24rem at 10% 90%, rgb(158 197 255 / 0.4), transparent 60%),
     var(--app-bg-base);
 }
 
@@ -70,13 +73,13 @@ body {
     backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
     border-color: var(--glass-border);
   }
-  /* Coral hero card for the single most important number on a screen. */
+  /* Blue hero card for the single most important number on a screen. */
   .glass-hero {
     background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
     color: #fff;
     border: 1px solid rgb(255 255 255 / 0.35);
     border-radius: 1.25rem;
-    box-shadow: 0 16px 36px -14px rgb(229 72 77 / 0.6);
+    box-shadow: 0 16px 36px -14px rgb(37 99 235 / 0.45);
   }
   .glass-btn {
     display: inline-flex;
@@ -102,17 +105,17 @@ body {
   .glass-input:focus {
     outline: none;
     border-color: transparent;
-    box-shadow: 0 0 0 2px rgb(59 130 246 / 0.6);
+    box-shadow: 0 0 0 2px rgb(37 99 235 / 0.6);
   }
   /* Modal / bottom sheet surface. Near-opaque and NOT blurred: modals hold
      long scrolling lists (product picker), where blur hurts phone performance. */
   .glass-modal {
-    background: rgb(255 253 251 / 0.96);
+    background: rgb(250 252 255 / 0.96);
     border: 1px solid var(--glass-border);
     box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.35);
   }
   .glass-overlay {
-    background: rgb(68 30 20 / 0.35);
+    background: rgb(15 30 61 / 0.4);
   }
 
   /* Motion: short and subtle. */
@@ -122,7 +125,7 @@ body {
   @media (hover: hover) {
     .lift:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 32px -14px rgb(120 53 15 / 0.3);
+      box-shadow: 0 14px 32px -14px rgb(37 99 235 / 0.28);
     }
   }
   .fade-in {

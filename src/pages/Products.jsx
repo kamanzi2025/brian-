@@ -253,10 +253,10 @@ export function Products() {
                     <p className="text-lg font-bold text-blue-700 leading-tight">{product.qty_store ?? 0}</p>
                     <p className="text-xs text-blue-400">units</p>
                   </div>
-                  <div className="bg-amber-50 rounded-lg px-3 py-2">
-                    <p className="text-xs font-medium text-amber-500 uppercase tracking-wide">Warehouse</p>
-                    <p className="text-lg font-bold text-amber-700 leading-tight">{product.qty_warehouse ?? 0}</p>
-                    <p className="text-xs text-amber-400">units</p>
+                  <div className="bg-blue-50 rounded-lg px-3 py-2">
+                    <p className="text-xs font-medium text-blue-500 uppercase tracking-wide">Warehouse</p>
+                    <p className="text-lg font-bold text-blue-700 leading-tight">{product.qty_warehouse ?? 0}</p>
+                    <p className="text-xs text-blue-400">units</p>
                   </div>
                 </div>
 

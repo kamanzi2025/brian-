@@ -20,7 +20,7 @@ export function BottomNav() {
           end={exact}
           className={({ isActive }) =>
             `flex-1 flex flex-col items-center justify-center py-2 gap-0.5 text-[11px] font-medium transition-colors ${
-              !primary && isActive ? 'text-[var(--hero-to)]' : 'text-gray-600'
+              !primary && isActive ? 'text-[var(--brand)]' : 'text-gray-600'
             }`
           }
         >

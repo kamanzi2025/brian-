@@ -341,7 +341,7 @@ export function NewSale() {
                         onChange={(e) => updatePrice(idx, e.target.value)}
                         className={`w-full border rounded-lg px-3 py-1.5 text-sm font-semibold text-right focus:outline-none focus:ring-2 focus:ring-blue-400 ${
                           isEdited
-                            ? 'border-amber-400 bg-amber-50 text-amber-800'
+                            ? 'border-blue-400 bg-blue-50 text-blue-800'
                             : 'border-gray-300 bg-white text-gray-800'
                         }`}
                       />
@@ -355,7 +355,7 @@ export function NewSale() {
                   {isEdited && (
                     <button
                       onClick={() => resetPrice(idx)}
-                      className="text-xs text-amber-600 underline"
+                      className="text-xs text-blue-600 underline"
                     >
                       Reset to {priceMode} price ({fmt(modeDefault)})
                     </button>

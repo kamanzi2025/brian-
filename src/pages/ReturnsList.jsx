@@ -33,11 +33,11 @@ export function ReturnsList() {
         </section>
 
         {(returns ?? []).length > 0 && (
-          <div className="bg-orange-50 rounded-xl border border-orange-100 px-4 py-3 flex items-center justify-between">
-            <p className="text-sm text-orange-700 font-medium">
+          <div className="bg-blue-50 rounded-xl border border-blue-100 px-4 py-3 flex items-center justify-between">
+            <p className="text-sm text-blue-700 font-medium">
               {returns.length} return{returns.length !== 1 ? 's' : ''}
             </p>
-            <p className="font-bold text-orange-900">{fmt(totalReturned)}</p>
+            <p className="font-bold text-blue-900">{fmt(totalReturned)}</p>
           </div>
         )}
 
@@ -71,7 +71,7 @@ export function ReturnsList() {
                     )}
                   </div>
                 </div>
-                <p className="font-bold text-orange-700 shrink-0">{fmt(ret.total)}</p>
+                <p className="font-bold text-blue-700 shrink-0">{fmt(ret.total)}</p>
               </div>
             </div>
           ))

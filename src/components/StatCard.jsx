@@ -12,10 +12,10 @@ export function StatCard({ label, value, format = (n) => Math.round(n).toLocaleS
   const animated = useCountUp(numeric ? value : 0)
   const Tag = onClick ? 'button' : 'div'
   const tones = {
-    default: 'text-gray-900',
-    blue: 'text-blue-800',
-    amber: 'text-amber-800',
-    orange: 'text-orange-800',
+    default: 'text-[#0f1e3d]',
+    blue: 'text-blue-700',
+    amber: 'text-blue-700',
+    orange: 'text-[#0f1e3d]',
   }
 
   return (

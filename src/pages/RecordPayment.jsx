@@ -245,8 +245,8 @@ export function RecordPayment() {
             </button>
             {showRmbConverter && (
               <div className="mt-3 space-y-3">
-                <div className="bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">
-                  <p className="text-xs text-amber-700">
+                <div className="bg-blue-50 border border-blue-100 rounded-xl px-3 py-2">
+                  <p className="text-xs text-blue-700">
                     Enter amount in RMB to auto-calculate local equivalent.
                     Adjust the exchange rate as needed.
                   </p>

@@ -243,10 +243,10 @@ export function NewPurchase() {
                   className="glass-input px-3 py-2 text-sm"
                 />
               </div>
-              <div className="bg-amber-50 border border-amber-100 rounded-xl px-3 py-2 flex items-center">
+              <div className="bg-blue-50 border border-blue-100 rounded-xl px-3 py-2 flex items-center">
                 <div>
-                  <p className="text-xs text-amber-600 font-medium">Rate used for all items</p>
-                  <p className="text-sm font-bold text-amber-800">1 ¥ = {fmtRate(parseFloat(exchangeRate) || 0)}</p>
+                  <p className="text-xs text-blue-600 font-medium">Rate used for all items</p>
+                  <p className="text-sm font-bold text-blue-800">1 ¥ = {fmtRate(parseFloat(exchangeRate) || 0)}</p>
                 </div>
               </div>
             </div>
@@ -286,14 +286,14 @@ export function NewPurchase() {
                     <div className="flex-1">
                       {useRmb ? (
                         <div className="relative">
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-amber-600 font-bold text-xs">¥</span>
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-600 font-bold text-xs">¥</span>
                           <input
                             type="number"
                             min="0"
                             step="0.01"
                             value={item.rmb_unit_cost}
                             onChange={(e) => updateItem(idx, 'rmb_unit_cost', e.target.value)}
-                            className="w-full border border-amber-300 rounded-lg pl-7 pr-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                            className="w-full border border-blue-300 rounded-lg pl-7 pr-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
                             placeholder="RMB price"
                           />
                         </div>

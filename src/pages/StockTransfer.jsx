@@ -91,9 +91,9 @@ export function StockTransfer() {
                 </button>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-amber-50 rounded-xl border border-amber-100 px-3 py-2">
-                  <p className="text-xs text-amber-600 font-semibold">Warehouse</p>
-                  <p className="text-xl font-bold text-amber-800">{displayed.qty_warehouse ?? 0}</p>
+                <div className="bg-blue-50 rounded-xl border border-blue-100 px-3 py-2">
+                  <p className="text-xs text-blue-600 font-semibold">Warehouse</p>
+                  <p className="text-xl font-bold text-blue-800">{displayed.qty_warehouse ?? 0}</p>
                 </div>
                 <div className="bg-blue-50 rounded-xl border border-blue-100 px-3 py-2">
                   <p className="text-xs text-blue-600 font-semibold">Store</p>
@@ -199,7 +199,7 @@ export function StockTransfer() {
               {p.sku && <p className="text-xs text-gray-500">SKU: {p.sku}</p>}
             </div>
             <div className="text-right shrink-0">
-              <p className="text-sm font-bold text-amber-700">{p.qty_warehouse ?? 0} wh.</p>
+              <p className="text-sm font-bold text-blue-700">{p.qty_warehouse ?? 0} wh.</p>
               <p className="text-xs text-gray-500">{p.qty_store ?? 0} store</p>
             </div>
           </div>

@@ -71,7 +71,7 @@ export function GlassSidebar() {
                   >
                     {({ isActive }) => (
                       <>
-                        <Icon className={`w-4.5 h-4.5 shrink-0 ${isActive ? 'text-[var(--hero-to)]' : 'text-gray-500'}`} />
+                        <Icon className={`w-4.5 h-4.5 shrink-0 ${isActive ? 'text-[var(--brand)]' : 'text-gray-500'}`} />
                         {label}
                       </>
                     )}
