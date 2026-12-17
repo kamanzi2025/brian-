@@ -5,6 +5,7 @@ import { db } from '../db/db'
 import { transferStock } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
+import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
 import { fmt } from '../utils/format'
 
 export function StockTransfer() {
@@ -188,7 +189,7 @@ export function StockTransfer() {
         title="Select Product"
         placeholder="Search name or SKU…"
         items={(allProducts ?? []).filter((p) => (p.qty_warehouse ?? 0) > 0)}
-        searchKeys={['name', 'sku']}
+        searchKeys={PRODUCT_SEARCH_KEYS}
         onSelect={handleSelectProduct}
         emptyMessage="No products with warehouse stock found."
         renderItem={(p) => (

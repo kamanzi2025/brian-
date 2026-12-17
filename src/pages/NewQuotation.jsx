@@ -5,6 +5,7 @@ import { db } from '../db/db'
 import { saveQuotation } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
+import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
 import { fmt, today, nowIso, newId } from '../utils/format'
 
 const VAT_RATE = 0.18
@@ -267,7 +268,7 @@ export function NewQuotation() {
         title="Select Product"
         placeholder="Search name or SKU…"
         items={allProducts ?? []}
-        searchKeys={['name', 'sku']}
+        searchKeys={PRODUCT_SEARCH_KEYS}
         onSelect={addProduct}
         emptyMessage="No products found."
         renderItem={(p) => (
