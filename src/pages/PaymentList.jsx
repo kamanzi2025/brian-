@@ -50,11 +50,11 @@ export function PaymentList() {
         {/* Direction summary cards */}
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-green-50 rounded-xl border border-green-100 p-3">
-            <p className="text-xs font-semibold text-green-600 uppercase tracking-wide">Received</p>
+            <p className="text-xs font-semibold text-green-700 uppercase tracking-wide">Received</p>
             <p className="text-lg font-bold text-green-800 mt-0.5">{fmt(totalIn)}</p>
           </div>
           <div className="bg-red-50 rounded-xl border border-red-100 p-3">
-            <p className="text-xs font-semibold text-red-600 uppercase tracking-wide">Paid Out</p>
+            <p className="text-xs font-semibold text-red-700 uppercase tracking-wide">Paid Out</p>
             <p className="text-lg font-bold text-red-800 mt-0.5">{fmt(totalOut)}</p>
           </div>
         </div>

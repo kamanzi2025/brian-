@@ -166,7 +166,7 @@ export function QuotationDetail() {
         )}
 
         {error && (
-          <p className="text-red-600 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
+          <p className="text-red-700 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
         )}
 
         {/* Actions */}

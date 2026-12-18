@@ -24,11 +24,11 @@ export function SalesByCategory({ from, to }) {
       {/* Summary */}
       <div className="grid grid-cols-2 gap-2">
         <div className="bg-blue-50 rounded-xl p-3">
-          <p className="text-xs font-medium text-blue-600 opacity-70">Total Revenue</p>
+          <p className="text-xs font-medium text-blue-700">Total Revenue</p>
           <p className="whitespace-nowrap text-base font-bold text-blue-800 tabular-nums mt-0.5">{fmt(data.totalRevenue)}</p>
         </div>
         <div className="bg-green-50 rounded-xl p-3">
-          <p className="text-xs font-medium text-green-600 opacity-70">Total Profit</p>
+          <p className="text-xs font-medium text-green-700">Total Profit</p>
           <p className="whitespace-nowrap text-base font-bold text-green-800 tabular-nums mt-0.5">{fmt(data.totalProfit)}</p>
         </div>
       </div>
@@ -46,7 +46,7 @@ export function SalesByCategory({ from, to }) {
                 <p className="text-sm font-medium text-gray-800">{row.category}</p>
                 <div className="text-right">
                   <p className="text-sm font-bold text-gray-800 tabular-nums">{fmt(row.revenue)}</p>
-                  <p className={`text-xs tabular-nums ${row.gross_profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <p className={`text-xs tabular-nums ${row.gross_profit >= 0 ? 'text-green-700' : 'text-red-700'}`}>
                     {fmt(row.gross_profit)} profit
                   </p>
                 </div>

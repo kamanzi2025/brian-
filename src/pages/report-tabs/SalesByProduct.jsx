@@ -24,15 +24,15 @@ export function SalesByProduct({ from, to }) {
       {/* Summary */}
       <div className="grid grid-cols-3 gap-2">
         <div className="bg-blue-50 rounded-xl p-3">
-          <p className="text-xs font-medium text-blue-600 opacity-70">Revenue</p>
+          <p className="text-xs font-medium text-blue-700">Revenue</p>
           <p className="whitespace-nowrap text-sm min-[400px]:text-base font-bold text-blue-800 tabular-nums mt-0.5">{fmtWhole(data.totalRevenue)}</p>
         </div>
         <div className="bg-blue-50 rounded-xl p-3">
-          <p className="text-xs font-medium text-blue-600 opacity-70">COGS</p>
+          <p className="text-xs font-medium text-blue-700">COGS</p>
           <p className="whitespace-nowrap text-sm min-[400px]:text-base font-bold text-blue-800 tabular-nums mt-0.5">{fmtWhole(data.totalCogs)}</p>
         </div>
         <div className="bg-green-50 rounded-xl p-3">
-          <p className="text-xs font-medium text-green-600 opacity-70">Gross Profit</p>
+          <p className="text-xs font-medium text-green-700">Gross Profit</p>
           <p className="whitespace-nowrap text-sm min-[400px]:text-base font-bold text-green-800 tabular-nums mt-0.5">{fmtWhole(data.totalProfit)}</p>
         </div>
       </div>
@@ -63,7 +63,7 @@ export function SalesByProduct({ from, to }) {
             <div className="col-span-3 text-right">
               <span
                 className={`text-sm font-semibold tabular-nums ${
-                  row.gross_profit >= 0 ? 'text-green-700' : 'text-red-600'
+                  row.gross_profit >= 0 ? 'text-green-700' : 'text-red-700'
                 }`}
               >
                 {fmt(row.gross_profit)}

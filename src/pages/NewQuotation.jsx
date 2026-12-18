@@ -184,7 +184,7 @@ export function NewQuotation() {
                   <p className="font-semibold text-gray-800 truncate flex-1">{item.product.name}</p>
                   <button
                     onClick={() => removeItem(idx)}
-                    className="text-gray-300 hover:text-red-400 text-lg shrink-0 leading-none"
+                    className="text-gray-500 hover:text-red-400 text-lg shrink-0 leading-none"
                   >
                     ×
                   </button>
@@ -248,7 +248,7 @@ export function NewQuotation() {
         </div>
 
         {error && (
-          <p className="text-red-600 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
+          <p className="text-red-700 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
         )}
 
         <button

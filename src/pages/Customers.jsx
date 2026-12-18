@@ -93,7 +93,7 @@ export function Customers() {
                 <span className="text-sm font-bold text-blue-600">Owes {fmt(c.balance_owed)}</span>
               )}
               {c.balance_owed < 0 && (
-                <span className="text-sm font-bold text-green-600">Credit {fmt(-c.balance_owed)}</span>
+                <span className="text-sm font-bold text-green-700">Credit {fmt(-c.balance_owed)}</span>
               )}
             </div>
           </button>
@@ -102,7 +102,7 @@ export function Customers() {
           <p className="text-center text-gray-500 py-10 text-sm">No customers yet. Tap + Add.</p>
         )}
         {(customers ?? []).length > 0 && shown.length === 0 && (
-          <p className="text-center text-gray-400 py-10 text-sm">No customers match your search.</p>
+          <p className="text-center text-gray-500 py-10 text-sm">No customers match your search.</p>
         )}
       </div>
     </Layout>

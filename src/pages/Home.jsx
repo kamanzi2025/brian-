@@ -223,7 +223,7 @@ export function Home() {
               </p>
             ))}
             {lowStockItems.length > 3 && (
-              <p className="text-xs text-yellow-600 mt-0.5">
+              <p className="text-xs text-yellow-700 mt-0.5">
                 +{lowStockItems.length - 3} more — tap to view
               </p>
             )}

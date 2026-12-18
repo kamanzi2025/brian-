@@ -104,7 +104,7 @@ export function ExpenseList() {
                     <p className="text-xs text-gray-500">{expense.date}</p>
                     {expense.category && (
                       <>
-                        <span className="text-xs text-gray-300">·</span>
+                        <span className="text-xs text-gray-500">·</span>
                         <span className="text-xs text-gray-500">{expense.category}</span>
                       </>
                     )}

@@ -131,7 +131,7 @@ export function ProductImportModal({ products, onClose }) {
             </div>
           )}
 
-          {error && <p className="text-red-600 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>}
+          {error && <p className="text-red-700 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>}
 
           {/* Preview */}
           {plan && (

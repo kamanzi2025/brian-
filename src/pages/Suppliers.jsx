@@ -174,7 +174,7 @@ export function Suppliers() {
                       Owe {fmt(s.balance_owed)}
                     </span>
                   )}
-                  <svg className="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
@@ -187,7 +187,7 @@ export function Suppliers() {
           <p className="text-center text-gray-500 py-10 text-sm">No suppliers yet. Tap + Add.</p>
         )}
         {(suppliers ?? []).length > 0 && shown.length === 0 && (
-          <p className="text-center text-gray-400 py-10 text-sm">No suppliers match your search.</p>
+          <p className="text-center text-gray-500 py-10 text-sm">No suppliers match your search.</p>
         )}
       </div>
     </Layout>

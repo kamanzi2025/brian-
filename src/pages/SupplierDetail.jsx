@@ -94,7 +94,7 @@ export function SupplierDetail() {
         }`}
       >
         <div>
-          <p className={`text-xs font-semibold ${paidInFull ? 'text-green-600' : 'text-blue-600'}`}>
+          <p className={`text-xs font-semibold ${paidInFull ? 'text-green-700' : 'text-blue-600'}`}>
             Balance Owed
           </p>
           <p className={`text-2xl font-bold ${paidInFull ? 'text-green-700' : 'text-blue-700'}`}>
@@ -180,7 +180,7 @@ export function SupplierDetail() {
             + Open New Purchase Tab
           </button>
           {tabError && (
-            <p className="text-red-600 bg-red-50 rounded-xl px-4 py-3 text-sm">{tabError}</p>
+            <p className="text-red-700 bg-red-50 rounded-xl px-4 py-3 text-sm">{tabError}</p>
           )}
 
           {(tabs ?? []).length === 0 && (
@@ -238,7 +238,7 @@ export function SupplierDetail() {
                   <div className="px-4 py-3 border-t border-gray-50">
                     <button
                       onClick={() => handleCloseTab(tab.id)}
-                      className="text-sm text-red-500 font-medium hover:underline"
+                      className="text-sm text-red-700 font-medium hover:underline"
                     >
                       Close this tab
                     </button>

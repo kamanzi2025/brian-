@@ -32,11 +32,11 @@ export function CashFlow({ from, to }) {
       {/* ── Summary cards ──────────────────────────────── */}
       <div className="grid grid-cols-3 gap-2">
         <div className="bg-green-50 rounded-xl p-2 min-[400px]:p-3">
-          <p className="text-xs font-medium text-green-600">Cash In</p>
+          <p className="text-xs font-medium text-green-700">Cash In</p>
           <p className="whitespace-nowrap text-sm min-[400px]:text-lg font-bold text-green-700 tabular-nums mt-0.5">{fmtWhole(data.totalIn)}</p>
         </div>
         <div className="bg-red-50 rounded-xl p-2 min-[400px]:p-3">
-          <p className="text-xs font-medium text-red-600">Cash Out</p>
+          <p className="text-xs font-medium text-red-700">Cash Out</p>
           <p className="whitespace-nowrap text-sm min-[400px]:text-lg font-bold text-red-700 tabular-nums mt-0.5">{fmtWhole(data.totalOut)}</p>
         </div>
         <div
@@ -99,7 +99,7 @@ export function CashFlow({ from, to }) {
             </div>
             <span
               className={`text-sm font-semibold tabular-nums shrink-0 ${
-                row.direction === 'in' ? 'text-green-700' : 'text-red-600'
+                row.direction === 'in' ? 'text-green-700' : 'text-red-700'
               }`}
             >
               {row.direction === 'in' ? '+' : '−'}{fmt(row.amount)}

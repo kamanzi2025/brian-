@@ -34,7 +34,7 @@ export function StatCard({ label, value, format = (n) => Math.round(n).toLocaleS
         {change != null && isFinite(change) && (
           <span
             className={`inline-flex items-center gap-0.5 text-xs font-semibold ${
-              change >= 0 ? 'text-green-700' : 'text-red-600'
+              change >= 0 ? 'text-green-700' : 'text-red-700'
             }`}
           >
             {change >= 0 ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}

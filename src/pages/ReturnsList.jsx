@@ -66,7 +66,7 @@ export function ReturnsList() {
                     <p className="text-xs text-gray-500">{ret.date}</p>
                     {ret.original_sale_id && (
                       <>
-                        <span className="text-xs text-gray-300">·</span>
+                        <span className="text-xs text-gray-500">·</span>
                         <button
                           onClick={() => navigate(`/sales/${ret.original_sale_id}`)}
                           className="text-xs text-blue-600 underline"

@@ -224,7 +224,7 @@ export function NewSale() {
           </div>
           <div>
             <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
-              Delivery Address <span className="text-gray-300 normal-case font-normal">(if delivery required)</span>
+              Delivery Address <span className="text-gray-500 normal-case font-normal">(if delivery required)</span>
             </label>
             <input
               type="text"
@@ -321,7 +321,7 @@ export function NewSale() {
                     </div>
                     <button
                       onClick={() => removeItem(idx)}
-                      className="text-gray-300 hover:text-red-400 text-lg shrink-0 leading-none"
+                      className="text-gray-500 hover:text-red-400 text-lg shrink-0 leading-none"
                     >
                       ×
                     </button>
@@ -358,7 +358,7 @@ export function NewSale() {
                   )}
 
                   {overStock ? (
-                    <p className="text-xs text-red-600 mt-1 font-medium">
+                    <p className="text-xs text-red-700 mt-1 font-medium">
                       Only {storeQty} in store — transfer from warehouse first
                     </p>
                   ) : (
@@ -403,11 +403,11 @@ export function NewSale() {
             ))}
           </div>
           {paymentMethod === 'credit' && !customer && (
-            <p className="text-xs text-yellow-600 mt-2">⚠ Select a customer above for a credit sale.</p>
+            <p className="text-xs text-yellow-700 mt-2">⚠ Select a customer above for a credit sale.</p>
           )}
           {paymentMethod === 'credit' && customer && customer.credit_limit > 0 &&
             (+(customer.balance_owed ?? 0) + total) > customer.credit_limit && (
-            <p className="text-xs text-red-600 mt-2 font-medium">
+            <p className="text-xs text-red-700 mt-2 font-medium">
               ⚠ This sale would exceed {customer.name}'s credit limit of {
                 fmt(customer.credit_limit)
               } (current balance: {fmt(customer.balance_owed ?? 0)}).
@@ -434,13 +434,13 @@ export function NewSale() {
         </div>
 
         {hasStockError && (
-          <p className="text-red-600 bg-red-50 rounded-xl px-4 py-3 text-sm font-medium">
+          <p className="text-red-700 bg-red-50 rounded-xl px-4 py-3 text-sm font-medium">
             Some items exceed store stock. Go to More → Stock Transfer to move units from warehouse to store.
           </p>
         )}
 
         {error && (
-          <p className="text-red-600 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
+          <p className="text-red-700 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
         )}
 
         <button

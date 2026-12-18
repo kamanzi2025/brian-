@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Slightly darker secondary text so small labels keep at least 4.5:1 on the
+   glass surfaces as well as on white (Tailwind's gray-500 is 4.4:1 on glass). */
+@theme {
+  --color-gray-500: #566070;
+}
+
 /* ─────────────────────────────────────────────────────────────────────────────
    GLASS DESIGN TOKENS — change the whole look from here.
    Readability first: card glass is fairly opaque so money amounts, part
@@ -223,6 +229,13 @@ body {
   :root[data-theme="classic"] [class*="border-white"] { border-color: #e5e7eb; }
   :root[data-theme="classic"] [class*="ring-white"] { --tw-ring-color: #e5e7eb; }
   :root[data-theme="classic"] [class*="bg-gradient-to"] { background-image: none; background-color: #1d4ed8; }
+  /* Header text and icons: white on the solid blue header (beats text-gray-900 utilities) */
+  :root[data-theme="classic"] header.glass-shell,
+  :root[data-theme="classic"] header.glass-shell > h1,
+  :root[data-theme="classic"] header.glass-shell > a,
+  :root[data-theme="classic"] header.glass-shell > button { color: #fff; }
+  /* On-screen invoice labels (print output is untouched: this is screen only) */
+  #invoice-print-root .text-gray-400 { color: #566070; }
   :root[data-theme="classic"] #invoice-print-root {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

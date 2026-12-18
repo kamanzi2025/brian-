@@ -15,7 +15,7 @@ export function Layout({ children, title, showBack = false, action }) {
       <GlassSidebar />
 
       {/* Top bar */}
-      <header className="glass-shell border-b text-gray-900 px-4 py-3 flex items-center gap-3 sticky top-0 z-30 print:hidden">
+      <header className="glass-shell border-b text-gray-900 px-3 min-[400px]:px-4 py-3 flex items-center gap-2 min-[400px]:gap-3 sticky top-0 z-30 print:hidden">
         {showBack && (
           <button
             onClick={() => navigate(-1)}
@@ -26,7 +26,7 @@ export function Layout({ children, title, showBack = false, action }) {
           </button>
         )}
 
-        <h1 className="flex-1 font-bold text-lg tracking-tight truncate">
+        <h1 className="flex-1 font-bold text-base min-[400px]:text-lg tracking-tight truncate">
           {title ?? 'AutoParts Store Manager'}
         </h1>
 

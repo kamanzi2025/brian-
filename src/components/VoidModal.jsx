@@ -49,7 +49,7 @@ export function VoidModal({ saleId, onConfirm, onClose }) {
 
         <div>
           <label className="block text-xs font-medium text-gray-600 mb-1">
-            Reason <span className="text-red-500">*</span>
+            Reason <span className="text-red-700">*</span>
           </label>
           <textarea
             value={reason}
@@ -59,12 +59,12 @@ export function VoidModal({ saleId, onConfirm, onClose }) {
             className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-red-400"
           />
           {reason.trim().length > 0 && reason.trim().length < 3 && (
-            <p className="text-xs text-red-500 mt-1">Reason must be at least 3 characters.</p>
+            <p className="text-xs text-red-700 mt-1">Reason must be at least 3 characters.</p>
           )}
         </div>
 
         {error && (
-          <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+          <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
             {error}
           </p>
         )}

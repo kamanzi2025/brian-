@@ -52,23 +52,23 @@ export function InventoryReport() {
           <div className="bg-blue-50 rounded-xl p-3 border border-blue-100">
             <p className="text-xs font-medium text-blue-600">Wholesale</p>
             <p className="text-sm min-[400px]:text-base font-bold text-blue-700 tabular-nums mt-0.5 leading-tight whitespace-nowrap">{fmtWhole(data.totalWholesaleValue)}</p>
-            <p className="text-xs text-blue-400 mt-0.5">at wholesale</p>
+            <p className="text-xs text-blue-700 mt-0.5">at wholesale</p>
           </div>
           <div className="bg-green-50 rounded-xl p-3 border border-green-100">
-            <p className="text-xs font-medium text-green-600">Retail Value</p>
+            <p className="text-xs font-medium text-green-700">Retail Value</p>
             <p className="text-sm min-[400px]:text-base font-bold text-green-700 tabular-nums mt-0.5 leading-tight whitespace-nowrap">{fmtWhole(data.totalRetailValue)}</p>
-            <p className="text-xs text-green-400 mt-0.5">if sold retail</p>
+            <p className="text-xs text-green-700 mt-0.5">if sold retail</p>
           </div>
         </div>
 
         {/* Store / Warehouse split */}
         <div className="grid grid-cols-2 gap-2">
           <div className="bg-blue-50 rounded-xl px-2.5 min-[400px]:px-4 py-2.5 flex items-center justify-between gap-1 border border-blue-100">
-            <p className="text-xs font-semibold text-blue-500 uppercase">Store</p>
+            <p className="text-xs font-semibold text-blue-700 uppercase">Store</p>
             <p className="whitespace-nowrap text-xs min-[400px]:text-sm font-bold text-blue-700">{fmtWhole(data.totalStoreValue)}</p>
           </div>
           <div className="bg-blue-50 rounded-xl px-2.5 min-[400px]:px-4 py-2.5 flex items-center justify-between gap-1 border border-blue-100">
-            <p className="text-xs font-semibold text-blue-500 uppercase">Warehouse</p>
+            <p className="text-xs font-semibold text-blue-700 uppercase">Warehouse</p>
             <p className="whitespace-nowrap text-xs min-[400px]:text-sm font-bold text-blue-700">{fmtWhole(data.totalWarehouseValue)}</p>
           </div>
         </div>
@@ -147,7 +147,7 @@ export function InventoryReport() {
                   <p className="text-sm font-bold text-gray-700">{fmt(p.wholesale_price ?? 0)}</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg px-2 py-1.5">
-                  <p className="text-xs text-blue-500">Retail</p>
+                  <p className="text-xs text-blue-700">Retail</p>
                   <p className="text-sm font-bold text-blue-700">{fmt(p.selling_price ?? 0)}</p>
                 </div>
               </div>
@@ -155,14 +155,14 @@ export function InventoryReport() {
               {/* Store / Warehouse units */}
               <div className="grid grid-cols-2 gap-1.5 mb-2">
                 <div className="bg-blue-50 rounded-lg px-3 py-1.5">
-                  <p className="text-xs text-blue-500 font-medium">Store</p>
+                  <p className="text-xs text-blue-700 font-medium">Store</p>
                   <p className="text-sm font-bold text-blue-700">{p.qty_store ?? 0} units</p>
-                  <p className="text-xs text-blue-400">{fmt(p.storeValue)} cost</p>
+                  <p className="text-xs text-blue-700">{fmt(p.storeValue)} cost</p>
                 </div>
                 <div className="bg-blue-50 rounded-lg px-3 py-1.5">
-                  <p className="text-xs text-blue-500 font-medium">Warehouse</p>
+                  <p className="text-xs text-blue-700 font-medium">Warehouse</p>
                   <p className="text-sm font-bold text-blue-700">{p.qty_warehouse ?? 0} units</p>
-                  <p className="text-xs text-blue-400">{fmt(p.warehouseValue)} cost</p>
+                  <p className="text-xs text-blue-700">{fmt(p.warehouseValue)} cost</p>
                 </div>
               </div>
 
@@ -178,7 +178,7 @@ export function InventoryReport() {
                     <p className="text-xs font-semibold text-gray-700">{fmt(p.wholesaleValue)}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-blue-400">Retail value</p>
+                    <p className="text-xs text-blue-700">Retail value</p>
                     <p className="text-xs font-semibold text-green-700">{fmt(p.retailValue)}</p>
                   </div>
                 </div>
@@ -200,7 +200,7 @@ export function InventoryReport() {
               <p className="whitespace-nowrap text-sm font-bold text-gray-700">{fmtWhole(filteredCostValue)}</p>
             </div>
             <div>
-              <p className="text-xs text-green-500">Retail value</p>
+              <p className="text-xs text-green-700">Retail value</p>
               <p className="whitespace-nowrap text-sm font-bold text-green-700">{fmtWhole(filteredRetailValue)}</p>
             </div>
           </div>

@@ -26,7 +26,7 @@ function Field({ label, required, children }) {
   return (
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-1">
-        {label} {required && <span className="text-red-500">*</span>}
+        {label} {required && <span className="text-red-700">*</span>}
       </label>
       {children}
     </div>
@@ -124,7 +124,7 @@ export function AddExpense() {
         </Field>
 
         {error && (
-          <p className="text-red-600 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
+          <p className="text-red-700 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
         )}
 
         <button

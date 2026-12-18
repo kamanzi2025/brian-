@@ -21,7 +21,7 @@ function PLRow({ label, value, negative, bold, indent, highlight, separator }) {
         className={`text-sm tabular-nums ${
           highlight
             ? isLoss
-              ? 'text-red-600 font-bold'
+              ? 'text-red-700 font-bold'
               : 'text-green-700 font-bold'
             : bold
             ? 'text-gray-800'
@@ -36,7 +36,7 @@ function PLRow({ label, value, negative, bold, indent, highlight, separator }) {
 
 function Pct({ value }) {
   if (!isFinite(value)) return null
-  const color = value >= 0 ? 'text-green-600' : 'text-red-500'
+  const color = value >= 0 ? 'text-green-700' : 'text-red-700'
   return <span className={`text-xs ${color} font-medium`}>{value.toFixed(1)}%</span>
 }
 
@@ -84,7 +84,7 @@ export function PLReport({ from, to }) {
             <Pct value={data.netMargin} />
             <span
               className={`font-bold text-base tabular-nums ${
-                data.netProfit >= 0 ? 'text-green-700' : 'text-red-600'
+                data.netProfit >= 0 ? 'text-green-700' : 'text-red-700'
               }`}
             >
               {data.netProfit < 0 ? `(${fmt(Math.abs(data.netProfit))})` : fmt(data.netProfit)}

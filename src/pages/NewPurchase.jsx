@@ -274,7 +274,7 @@ export function NewPurchase() {
                     <p className="font-semibold text-gray-800 truncate flex-1">{item.product.name}</p>
                     <button
                       onClick={() => removeItem(idx)}
-                      className="text-gray-300 hover:text-red-400 text-lg shrink-0 leading-none"
+                      className="text-gray-500 hover:text-red-400 text-lg shrink-0 leading-none"
                     >
                       ×
                     </button>
@@ -415,7 +415,7 @@ export function NewPurchase() {
             ))}
           </div>
           {paymentStatus === 'unpaid' && supplier && (
-            <p className="text-xs text-yellow-600 mt-2">
+            <p className="text-xs text-yellow-700 mt-2">
               ⚠ Total will be added to {supplier.name}'s balance.
             </p>
           )}
@@ -434,7 +434,7 @@ export function NewPurchase() {
             </div>
           )}
           {depositPaid && parseFloat(depositPaid) > 0 && (
-            <div className="flex items-center justify-between text-sm text-green-600">
+            <div className="flex items-center justify-between text-sm text-green-700">
               <span>Deposit paid</span>
               <span>− {fmt(parseFloat(depositPaid))}</span>
             </div>
@@ -447,7 +447,7 @@ export function NewPurchase() {
         </div>
 
         {error && (
-          <p className="text-red-600 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
+          <p className="text-red-700 bg-red-50 rounded-xl px-4 py-3 text-sm">{error}</p>
         )}
 
         <button

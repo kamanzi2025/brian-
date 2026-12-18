@@ -137,7 +137,7 @@ export function Loans() {
                   </p>
                 </div>
                 <button onClick={() => startEdit(l)} className="text-sm text-blue-700 font-medium">Edit</button>
-                <button onClick={() => handleDelete(l)} className="text-sm text-red-600 font-medium">Remove</button>
+                <button onClick={() => handleDelete(l)} className="text-sm text-red-700 font-medium">Remove</button>
               </div>
             )
           })}
@@ -166,7 +166,7 @@ export function Loans() {
           </div>
           <input className={inputCls} placeholder="Note (optional)" value={form.note}
             onChange={(e) => set('note', e.target.value)} />
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-red-700">{error}</p>}
           <div className="flex gap-3">
             <button onClick={handleSave} className="flex-1 bg-blue-700 text-white font-bold rounded-xl py-3.5 text-base">
               {editingId ? 'Save changes' : 'Add loan'}

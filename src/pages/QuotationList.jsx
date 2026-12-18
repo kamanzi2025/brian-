@@ -82,7 +82,7 @@ export function QuotationList() {
                     <p className="text-xs text-gray-500">{q.date}</p>
                     {q.expiry_date && (
                       <>
-                        <span className="text-xs text-gray-300">·</span>
+                        <span className="text-xs text-gray-500">·</span>
                         <p className="text-xs text-gray-500">Expires {q.expiry_date}</p>
                       </>
                     )}

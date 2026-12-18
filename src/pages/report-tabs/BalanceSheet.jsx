@@ -42,12 +42,12 @@ export function BalanceSheet() {
           equity >= 0 ? 'bg-green-50 border border-green-100' : 'bg-red-50 border border-red-100'
         }`}
       >
-        <p className={`text-xs font-semibold uppercase tracking-wide ${equity >= 0 ? 'text-green-600' : 'text-red-500'}`}>
+        <p className={`text-xs font-semibold uppercase tracking-wide ${equity >= 0 ? 'text-green-700' : 'text-red-700'}`}>
           Owner's Equity
         </p>
         <p
           className={`text-3xl font-bold mt-1 tabular-nums ${
-            equity >= 0 ? 'text-green-700' : 'text-red-600'
+            equity >= 0 ? 'text-green-700' : 'text-red-700'
           }`}
         >
           {fmt(equity)}

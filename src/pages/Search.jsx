@@ -83,10 +83,10 @@ export function Search() {
                           </span>
                         )}
                       </p>
-                      {r.subtitle && <p className="text-xs text-gray-400 truncate">{r.subtitle}</p>}
+                      {r.subtitle && <p className="text-xs text-gray-500 truncate">{r.subtitle}</p>}
                     </div>
                     {r.right && (
-                      <p className={`font-bold shrink-0 ${r.voided ? 'text-gray-400 line-through' : 'text-gray-800'}`}>
+                      <p className={`font-bold shrink-0 ${r.voided ? 'text-gray-500 line-through' : 'text-gray-800'}`}>
                         {r.right}
                       </p>
                     )}

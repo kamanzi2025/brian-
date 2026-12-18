@@ -261,7 +261,7 @@ export function Products() {
                     <p className="text-sm font-bold text-gray-700">{fmt(product.wholesale_price ?? 0)}</p>
                   </div>
                   <div className="bg-blue-50 rounded-lg px-2 py-1.5">
-                    <p className="text-xs text-blue-500">Retail</p>
+                    <p className="text-xs text-blue-700">Retail</p>
                     <p className="text-sm font-bold text-blue-700">{fmt(product.selling_price ?? 0)}</p>
                   </div>
                 </div>
@@ -269,14 +269,14 @@ export function Products() {
                 {/* Stock locations */}
                 <div className="grid grid-cols-2 gap-1.5 mb-2">
                   <div className="bg-blue-50 rounded-lg px-3 py-2">
-                    <p className="text-xs font-medium text-blue-500 uppercase tracking-wide">Store</p>
+                    <p className="text-xs font-medium text-blue-700 uppercase tracking-wide">Store</p>
                     <p className="text-lg font-bold text-blue-700 leading-tight">{product.qty_store ?? 0}</p>
-                    <p className="text-xs text-blue-400">units</p>
+                    <p className="text-xs text-blue-700">units</p>
                   </div>
                   <div className="bg-blue-50 rounded-lg px-3 py-2">
-                    <p className="text-xs font-medium text-blue-500 uppercase tracking-wide">Warehouse</p>
+                    <p className="text-xs font-medium text-blue-700 uppercase tracking-wide">Warehouse</p>
                     <p className="text-lg font-bold text-blue-700 leading-tight">{product.qty_warehouse ?? 0}</p>
-                    <p className="text-xs text-blue-400">units</p>
+                    <p className="text-xs text-blue-700">units</p>
                   </div>
                 </div>
 

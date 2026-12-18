@@ -60,7 +60,7 @@ export function SyncStatus({ status, lastSyncedAt, error, onRetry }) {
       {status === 'error' && (
         <button
           onClick={onRetry}
-          className="text-xs underline text-red-600 hover:text-red-800"
+          className="text-xs underline text-red-700 hover:text-red-800"
         >
           Retry
         </button>

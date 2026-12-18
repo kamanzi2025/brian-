@@ -122,7 +122,7 @@ export function SalesList() {
                     </p>
                     <div className="flex gap-2 mt-0.5">
                       <p className="text-xs text-gray-500">{sale.date}</p>
-                      <span className="text-xs text-gray-300">·</span>
+                      <span className="text-xs text-gray-500">·</span>
                       <p className="text-xs text-gray-500">
                         {METHOD_LABELS[sale.payment_method] ?? sale.payment_method}
                       </p>

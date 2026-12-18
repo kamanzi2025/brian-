@@ -74,10 +74,10 @@ export function SaleDetail() {
           <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-center">
             <p className="text-red-700 font-bold tracking-widest text-sm">VOIDED</p>
             {sale.void_reason && (
-              <p className="text-red-600 text-xs mt-0.5">Reason: {sale.void_reason}</p>
+              <p className="text-red-700 text-xs mt-0.5">Reason: {sale.void_reason}</p>
             )}
             {sale.voided_at && (
-              <p className="text-red-400 text-xs">{sale.voided_at.slice(0, 10)}</p>
+              <p className="text-red-700 text-xs">{sale.voided_at.slice(0, 10)}</p>
             )}
           </div>
         ) : null}
@@ -102,7 +102,7 @@ export function SaleDetail() {
             <span className="text-gray-500">Status</span>
             <span
               className={`font-semibold ${
-                sale.voided ? 'text-red-600' : sale.status === 'completed' ? 'text-green-600' : 'text-blue-600'
+                sale.voided ? 'text-red-700' : sale.status === 'completed' ? 'text-green-700' : 'text-blue-600'
               }`}
             >
               {sale.voided ? 'Voided' : sale.status}
@@ -164,13 +164,13 @@ export function SaleDetail() {
             onClick={() => setShowPrint(true)}
             className="flex-1 flex items-center justify-center gap-2 border border-blue-300 text-blue-700 font-semibold rounded-xl py-3 text-sm hover:bg-blue-50"
           >
-            Print / Share
+            View invoice
           </button>
 
           {!sale.voided && (
             <button
               onClick={() => setShowVoidModal(true)}
-              className="flex-1 flex items-center justify-center gap-2 border border-red-300 text-red-600 font-semibold rounded-xl py-3 text-sm hover:bg-red-50"
+              className="flex-1 flex items-center justify-center gap-2 border border-red-300 text-red-700 font-semibold rounded-xl py-3 text-sm hover:bg-red-50"
             >
               Void Sale
             </button>
