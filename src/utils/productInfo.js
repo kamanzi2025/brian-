@@ -34,3 +34,13 @@ export function productTextLabel(p, fallbackName = 'Unknown product') {
 
 // Fields the product pickers search on.
 export const PRODUCT_SEARCH_KEYS = ['name', 'sku', 'oem_number', 'description']
+
+/**
+ * Is this product on sale? The flag is 1/0 on this device but true/false once a row
+ * has come back from the server (Postgres boolean), so BOTH forms count. Only an
+ * explicit 0 or false means inactive; old rows without the field are active.
+ */
+export const isProductActive = (p) => p?.active !== 0 && p?.active !== false
+
+/** Only the products that may be sold or bought (pickers, search). Keeps order. */
+export const activeProducts = (list) => (list ?? []).filter(isProductActive)

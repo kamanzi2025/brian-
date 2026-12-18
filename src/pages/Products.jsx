@@ -6,6 +6,7 @@ import { Layout } from '../components/Layout'
 import { fmt } from '../utils/format'
 import { ProductImportModal } from '../components/ProductImportModal'
 import { ProductInfo } from '../components/ProductInfo'
+import { isProductActive } from '../utils/productInfo'
 
 function totalQty(p) {
   return (p.qty_warehouse ?? 0) + (p.qty_store ?? 0)
@@ -27,19 +28,26 @@ export function Products() {
   const [filter, setFilter] = useState('all')
   const [viewMode, setViewMode] = useState('cards') // 'cards' | 'table'
   const [showImport, setShowImport] = useState(false)
+  const [showInactive, setShowInactive] = useState(false)
 
   const allProducts = useLiveQuery(() => db.products.orderBy('name').toArray(), [])
+  // Removed (inactive) products are hidden unless "Show inactive" is on, so they can be opened and re-activated.
+  const inactiveCount = (allProducts ?? []).filter((p) => !isProductActive(p)).length
+  const listed = useMemo(
+    () => (showInactive ? allProducts ?? [] : (allProducts ?? []).filter(isProductActive)),
+    [allProducts, showInactive]
+  )
 
   const lowCount = useMemo(
     () =>
-      (allProducts ?? []).filter(
+      listed.filter(
         (p) => (p.reorder_level ?? 0) > 0 && totalQty(p) <= (p.reorder_level ?? 0)
       ).length,
-    [allProducts]
+    [listed]
   )
 
   const visible = useMemo(() => {
-    let list = allProducts ?? []
+    let list = listed
     if (query) {
       const q = query.toLowerCase()
       list = list.filter(
@@ -57,7 +65,7 @@ export function Products() {
       )
     }
     return list
-  }, [allProducts, query, filter])
+  }, [listed, query, filter])
 
   // Totals for table footer
   const totals = useMemo(() => ({
@@ -103,7 +111,7 @@ export function Products() {
         {/* Filter tabs + view toggle */}
         <div className="flex gap-2 items-center flex-wrap">
           {[
-            { key: 'all', label: `All (${allProducts?.length ?? 0})` },
+            { key: 'all', label: `All (${listed.length})` },
             { key: 'low', label: `Low / Out (${lowCount})` },
           ].map(({ key, label }) => (
             <button
@@ -118,6 +126,17 @@ export function Products() {
               {label}
             </button>
           ))}
+          {inactiveCount > 0 && (
+            <button
+              onClick={() => setShowInactive((v) => !v)}
+              aria-pressed={showInactive}
+              className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+                showInactive ? 'bg-gray-700 text-white border-gray-700' : 'bg-white text-gray-600 border-gray-200'
+              }`}
+            >
+              {showInactive ? 'Hide' : 'Show'} inactive ({inactiveCount})
+            </button>
+          )}
           {/* View mode toggle */}
           <div className="ml-auto flex rounded-lg overflow-hidden border border-gray-200">
             <button
@@ -174,7 +193,7 @@ export function Products() {
                       >
                         <td className="px-3 py-2.5 text-gray-400 text-xs whitespace-nowrap">{date}</td>
                         <td className="px-3 py-2.5">
-                          <p className="font-semibold text-gray-800 truncate max-w-[140px]">{product.name}</p>
+                          <p className="font-semibold text-gray-800 truncate max-w-[140px]">{product.name}{!isProductActive(product) ? ' (inactive)' : ''}</p>
                           {product.category && <p className="text-xs text-gray-400">{product.category}</p>}
                           <p className="text-xs text-gray-400">Qty: {qty}</p>
                         </td>
@@ -227,7 +246,12 @@ export function Products() {
                     <ProductInfo product={product} />
                     {product.category && <p className="text-xs text-gray-400">{product.category}</p>}
                   </div>
-                  <div className="shrink-0">{stockBadge(product)}</div>
+                  <div className="shrink-0 flex flex-col items-end gap-1">
+                    {!isProductActive(product) && (
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">Inactive</span>
+                    )}
+                    {stockBadge(product)}
+                  </div>
                 </div>
 
                 {/* 3 price points */}

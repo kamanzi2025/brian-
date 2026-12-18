@@ -3,6 +3,7 @@
 
 import { db } from '../db/db'
 import { fmt } from './format'
+import { isProductActive } from './productInfo'
 
 export const MIN_QUERY_LENGTH = 2
 
@@ -160,6 +161,7 @@ export async function searchAll(query, { database = db } = {}) {
 
   const productsOut = products
     .filter(live)
+    .filter(isProductActive) // removed (inactive) products are hidden; open them from Stock > Show inactive
     .filter((p) =>
       matchesAll(tokens, low(`${p.name} ${p.sku} ${p.oem_number} ${p.description} ${p.barcode} ${p.category} ${p.vehicle_makes} ${p.vehicle_models}`))
     )

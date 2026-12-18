@@ -6,7 +6,7 @@ import { saveSale } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
 import { ProductInfo } from '../components/ProductInfo'
-import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
+import { PRODUCT_SEARCH_KEYS, activeProducts } from '../utils/productInfo'
 import { MoneyInput } from '../components/MoneyInput'
 import { fmt, today, nowIso, newId } from '../utils/format'
 
@@ -459,7 +459,7 @@ export function NewSale() {
         onClose={() => setShowProductPicker(false)}
         title="Select Product"
         placeholder="Search name, part number or description…"
-        items={allProducts ?? []}
+        items={activeProducts(allProducts)}
         searchKeys={PRODUCT_SEARCH_KEYS}
         onSelect={addProduct}
         emptyMessage="No products found. Add some from the Inventory page."

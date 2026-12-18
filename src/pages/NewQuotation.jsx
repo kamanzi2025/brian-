@@ -5,7 +5,7 @@ import { db } from '../db/db'
 import { saveQuotation } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
-import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
+import { PRODUCT_SEARCH_KEYS, activeProducts } from '../utils/productInfo'
 import { MoneyInput } from '../components/MoneyInput'
 import { fmt, today, nowIso, newId } from '../utils/format'
 
@@ -265,7 +265,7 @@ export function NewQuotation() {
         onClose={() => setShowProductPicker(false)}
         title="Select Product"
         placeholder="Search name or SKU…"
-        items={allProducts ?? []}
+        items={activeProducts(allProducts)}
         searchKeys={PRODUCT_SEARCH_KEYS}
         onSelect={addProduct}
         emptyMessage="No products found."
