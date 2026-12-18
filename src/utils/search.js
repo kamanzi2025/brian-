@@ -10,27 +10,29 @@ export const MIN_QUERY_LENGTH = 2
 // upper-cased (same rule as InvoicePrint).
 export const invoiceNumber = (sale) => String(sale?.id ?? '').slice(0, 8).toUpperCase()
 
-// App pages that can be found by name. Same names as the More menu / bottom nav.
+// App pages that can be found by name OR by what people call them.
+// ONE list, easy to edit: add or remove words in `aliases` and the search follows.
+// Order matters little: pages whose name/alias matches best are shown first.
 export const SEARCH_PAGES = [
-  { name: 'Home', path: '/', words: 'dashboard' },
-  { name: 'Stock / Products', path: '/products', words: 'inventory stock products parts' },
-  { name: 'New Sale', path: '/sales/new', words: 'sell invoice' },
-  { name: 'New Purchase', path: '/purchases/new', words: 'buy supplier order' },
-  { name: 'More', path: '/more', words: 'menu settings' },
-  { name: 'Add Expense', path: '/expenses/new', words: 'record rent salaries utilities' },
-  { name: 'Record Payment', path: '/payments/new', words: 'log customer supplier' },
-  { name: 'Sales History', path: '/sales', words: 'invoices browse' },
-  { name: 'Purchase History', path: '/purchases', words: 'purchases supplier' },
-  { name: 'Expense History', path: '/expenses', words: 'expenses categories' },
-  { name: 'Payment History', path: '/payments', words: 'payments incoming outgoing' },
-  { name: 'Quotations', path: '/quotations', words: 'quotes quote' },
-  { name: 'Returns', path: '/returns', words: 'refund restock' },
-  { name: 'Stock Transfer', path: '/stock/transfer', words: 'move store warehouse' },
-  { name: 'Financial Reports', path: '/reports', words: 'reports profit loss balance sheet cash flow inventory aging' },
-  { name: 'Customers', path: '/customers', words: 'accounts credit' },
-  { name: 'Suppliers', path: '/suppliers', words: 'balances' },
-  { name: 'Fixed Monthly Expenses', path: '/fixed-expenses', words: 'recurring rent salaries utilities' },
-  { name: 'Loans', path: '/loans', words: 'loan monthly' },
+  { name: 'Home', path: '/', aliases: ['home', 'dashboard', 'overview', 'today'] },
+  { name: 'Stock / Products', path: '/products', aliases: ['stock', 'inventory', 'parts', 'part', 'products', 'product', 'items', 'item', 'spare', 'import', 'csv', 'excel', 'catalog'] },
+  { name: 'New Sale', path: '/sales/new', aliases: ['new sale', 'sell', 'make sale', 'checkout', 'cart'] },
+  { name: 'New Purchase', path: '/purchases/new', aliases: ['new purchase', 'buy', 'buying', 'order', 'restock'] },
+  { name: 'More', path: '/more', aliases: ['menu', 'settings', 'backup', 'export', 'restore'] },
+  { name: 'Add Expense', path: '/expenses/new', aliases: ['new expense', 'add expense', 'record expense', 'spend'] },
+  { name: 'Record Payment', path: '/payments/new', aliases: ['new payment', 'pay', 'paying', 'receive payment', 'collect'] },
+  { name: 'Sales History', path: '/sales', aliases: ['sales', 'sale', 'invoice', 'invoices', 'receipt', 'receipts', 'sold', 'history', 'bills'] },
+  { name: 'Purchase History', path: '/purchases', aliases: ['purchases', 'purchase', 'buy', 'bought', 'history', 'orders'] },
+  { name: 'Expense History', path: '/expenses', aliases: ['expenses', 'expense', 'cost', 'costs', 'rent', 'salary', 'salaries', 'spending', 'history'] },
+  { name: 'Payment History', path: '/payments', aliases: ['payments', 'payment', 'paid', 'received', 'history'] },
+  { name: 'Quotations', path: '/quotations', aliases: ['quote', 'quotes', 'quotation', 'quotations', 'estimate', 'proforma'] },
+  { name: 'Returns', path: '/returns', aliases: ['return', 'returns', 'refund', 'refunds', 'restock', 'exchange'] },
+  { name: 'Stock Transfer', path: '/stock/transfer', aliases: ['transfer', 'move', 'warehouse', 'store'] },
+  { name: 'Financial Reports', path: '/reports', aliases: ['report', 'reports', 'profit', 'loss', 'p&l', 'pl', 'cash flow', 'balance sheet', 'aging', 'financial', 'income'] },
+  { name: 'Customers', path: '/customers', aliases: ['customer', 'customers', 'debt', 'debts', 'debtor', 'owe', 'owed', 'credit', 'receivables', 'clients'] },
+  { name: 'Suppliers', path: '/suppliers', aliases: ['supplier', 'suppliers', 'vendor', 'vendors', 'payables'] },
+  { name: 'Fixed Monthly Expenses', path: '/fixed-expenses', aliases: ['fixed', 'monthly', 'recurring', 'rent', 'salaries', 'salary', 'utilities', 'electricity', 'water'] },
+  { name: 'Loans', path: '/loans', aliases: ['loan', 'loans', 'bank', 'borrow', 'lender', 'installment'] },
 ]
 
 const low = (v) => (v == null ? '' : String(v).toLowerCase())
@@ -63,14 +65,45 @@ function matchesAll(tokens, haystack, amounts = []) {
 
 const live = (r) => r && !r.deleted
 
+// Words a page can be found by: each word of its name plus each alias (aliases may be
+// several words, e.g. "cash flow"). A typed word matches when it starts a word/alias,
+// is contained in it, or an alias is contained in the typed word (receipts -> receipt).
+const pageTerms = (p) => [...low(p.name).split(/[\s/]+/).filter(Boolean), ...p.aliases.map(low)]
+const termScore = (t, term) => {
+  if (term === t) return 3
+  if (term.startsWith(t) || (term.length >= 4 && t.startsWith(term))) return 2
+  if (term.includes(t)) return 1
+  return 0
+}
+
 export function searchPages(query) {
   const tokens = tokenize(query)
   if (tokens.length === 0) return []
-  return SEARCH_PAGES.filter((p) => matchesAll(tokens, low(`${p.name} ${p.words}`))).map((p) => ({
-    id: p.path,
-    title: p.name,
-    to: p.path,
-  }))
+  return SEARCH_PAGES.map((p, i) => {
+    const terms = pageTerms(p)
+    const nameText = low(p.name)
+    let score = 0
+    for (const t of tokens) {
+      const best = Math.max(0, ...terms.map((term) => termScore(t, term)), nameText.includes(t) ? 1 : 0)
+      if (best === 0) return null // every typed word must match
+      score += best
+    }
+    return { p, score, i }
+  })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .map(({ p }) => ({ id: p.path, title: p.name, to: p.path }))
+}
+
+/**
+ * For the in-page search boxes on list screens. True when EVERY typed word is found in
+ * `text` (case-insensitive, partial) or equals one of `amounts` (29000 == 29,000).
+ * An empty query matches everything.
+ */
+export function matchesQuery(query, text, amounts = []) {
+  const tokens = tokenize(query)
+  if (tokens.length === 0) return true
+  return matchesAll(tokens, low(text), amounts)
 }
 
 /**
@@ -168,10 +201,42 @@ export async function searchAll(query, { database = db } = {}) {
 }
 
 export const GROUPS = [
+  { key: 'pages', label: 'Pages' },
   { key: 'sales', label: 'Invoices / Sales' },
   { key: 'products', label: 'Products' },
   { key: 'customers', label: 'Customers' },
   { key: 'suppliers', label: 'Suppliers' },
   { key: 'expenses', label: 'Expenses' },
-  { key: 'pages', label: 'Pages' },
 ]
+
+// ── Row matchers for the in-page list search boxes ────────────────────────────
+const j = (...parts) => parts.filter((v) => v != null && v !== false).join(' ')
+// Each returns true when the row matches the typed text (see matchesQuery).
+
+export const saleMatches = (query, sale, customerName, itemText = '') =>
+  matchesQuery(query, j(invoiceNumber(sale), customerName, sale.date, sale.payment_method, itemText), [sale.total])
+
+export const personMatches = (query, p) =>
+  matchesQuery(query, j(p.name, p.phone, p.email, p.address, p.payment_terms), [p.balance_owed, p.credit_limit])
+
+export const expenseMatches = (query, e) =>
+  matchesQuery(query, j(e.category, e.description, e.note, e.date), [e.amount])
+
+export const purchaseMatches = (query, p, supplierName) =>
+  matchesQuery(query, j(supplierName, p.date, p.payment_status, String(p.id ?? '').slice(0, 8)), [p.total])
+
+export const quotationMatches = (query, q, customerName) =>
+  matchesQuery(query, j(customerName, q.date, q.expiry_date, q.status, String(q.id ?? '').slice(0, 8)), [q.total])
+
+export const returnMatches = (query, r) =>
+  matchesQuery(
+    query,
+    j(r.reason, r.date, r.original_sale_id && String(r.original_sale_id).slice(0, 8)),
+    [r.total]
+  )
+
+export const paymentMatches = (query, p) =>
+  matchesQuery(query, j(p.note, p.method, p.date, p.direction === 'in' ? 'received in' : 'paid out'), [p.amount])
+
+export const loanMatches = (query, l) =>
+  matchesQuery(query, j(l.name, l.lender, l.note), [l.monthly_amount])

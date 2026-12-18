@@ -7,6 +7,7 @@ import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
 import { ProductInfo } from '../components/ProductInfo'
 import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
+import { MoneyInput } from '../components/MoneyInput'
 import { fmt, today, nowIso, newId } from '../utils/format'
 
 const PAYMENT_METHODS = [
@@ -333,16 +334,11 @@ export function NewSale() {
                     </div>
                     <span className="text-gray-500 text-sm shrink-0">×</span>
                     <div className="flex-1 min-w-0 relative">
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
+                      <MoneyInput
                         value={item.unit_price}
-                        onChange={(e) => updatePrice(idx, e.target.value)}
-                        className={`w-full border rounded-lg px-3 py-1.5 text-sm font-semibold text-right focus:outline-none focus:ring-2 focus:ring-blue-400 ${
-                          isEdited
-                            ? 'border-blue-400 bg-blue-50 text-blue-800'
-                            : 'border-gray-300 bg-white text-gray-800'
+                        onChange={(v) => updatePrice(idx, v)}
+                        className={`glass-input !rounded-lg px-3 py-1.5 text-sm font-semibold text-right ${
+                          isEdited ? '!border-blue-400 !bg-blue-50 !text-blue-800' : ''
                         }`}
                       />
                     </div>

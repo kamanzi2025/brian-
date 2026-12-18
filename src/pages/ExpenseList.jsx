@@ -5,6 +5,8 @@ import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { DateRangeFilter } from '../components/DateRangeFilter'
 import { fmt, today } from '../utils/format'
+import { ListSearch } from '../components/ListSearch'
+import { expenseMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
 
 export function ExpenseList() {
@@ -12,6 +14,7 @@ export function ExpenseList() {
   const defaultFrom = addDays(today(), -29)
   const [range, setRange] = useState({ from: defaultFrom, to: today() })
   const [categoryFilter, setCategoryFilter] = useState('')
+  const [search, setSearch] = useState('')
 
   const expenses = useLiveQuery(
     () =>
@@ -29,10 +32,9 @@ export function ExpenseList() {
     []
   )
 
-  const filtered =
-    categoryFilter
-      ? (expenses ?? []).filter((e) => e.category === categoryFilter)
-      : (expenses ?? [])
+  const filtered = (expenses ?? [])
+    .filter((e) => !categoryFilter || e.category === categoryFilter)
+    .filter((e) => expenseMatches(search, e))
 
   const total = filtered.reduce((s, e) => s + (e.amount ?? 0), 0)
 
@@ -42,6 +44,8 @@ export function ExpenseList() {
         <section className="glass-card p-4">
           <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />
         </section>
+
+        <ListSearch value={search} onChange={setSearch} placeholder="Search description, category, date, amount…" />
 
         {/* Category filter pills */}
         {(allCategories ?? []).length > 0 && (
@@ -84,7 +88,7 @@ export function ExpenseList() {
         {expenses === undefined ? (
           <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-gray-500 py-10">No expenses in this period.</p>
+          <p className="text-center text-gray-500 py-10">{search.trim() ? 'No expenses match your search.' : 'No expenses in this period.'}</p>
         ) : (
           filtered.map((expense) => (
             <div

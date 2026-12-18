@@ -4,6 +4,8 @@ import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { DateRangeFilter } from '../components/DateRangeFilter'
 import { fmt, today } from '../utils/format'
+import { ListSearch } from '../components/ListSearch'
+import { paymentMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
 
 const METHOD_LABELS = {
@@ -17,6 +19,7 @@ export function PaymentList() {
   const defaultFrom = addDays(today(), -29)
   const [range, setRange] = useState({ from: defaultFrom, to: today() })
   const [dirFilter, setDirFilter] = useState('all')
+  const [search, setSearch] = useState('')
 
   const payments = useLiveQuery(
     () =>
@@ -30,10 +33,9 @@ export function PaymentList() {
     [range.from, range.to]
   )
 
-  const filtered =
-    dirFilter === 'all'
-      ? (payments ?? [])
-      : (payments ?? []).filter((p) => p.direction === dirFilter)
+  const filtered = (payments ?? [])
+    .filter((p) => dirFilter === 'all' || p.direction === dirFilter)
+    .filter((p) => paymentMatches(search, p))
 
   const totalIn = (payments ?? []).filter((p) => p.direction === 'in').reduce((s, p) => s + (p.amount ?? 0), 0)
   const totalOut = (payments ?? []).filter((p) => p.direction === 'out').reduce((s, p) => s + (p.amount ?? 0), 0)
@@ -56,6 +58,8 @@ export function PaymentList() {
             <p className="text-lg font-bold text-red-800 mt-0.5">{fmt(totalOut)}</p>
           </div>
         </div>
+
+        <ListSearch value={search} onChange={setSearch} placeholder="Search note, method, date, amount…" />
 
         {/* Direction filter */}
         <div className="flex gap-2">
@@ -82,7 +86,7 @@ export function PaymentList() {
         {payments === undefined ? (
           <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-gray-500 py-10">No payments in this period.</p>
+          <p className="text-center text-gray-500 py-10">{search.trim() ? 'No payments match your search.' : 'No payments in this period.'}</p>
         ) : (
           filtered.map((payment) => (
             <div

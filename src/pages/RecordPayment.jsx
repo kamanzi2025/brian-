@@ -5,6 +5,8 @@ import { db } from '../db/db'
 import { savePayment } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
+import { MoneyInput } from '../components/MoneyInput'
+import { rmbToRwf } from '../utils/moneyInput'
 import { fmt, today, nowIso, newId } from '../utils/format'
 
 const METHODS = [
@@ -69,7 +71,7 @@ export function RecordPayment() {
     const rmb = parseFloat(val)
     const rate = parseFloat(exchangeRate)
     if (!isNaN(rmb) && !isNaN(rate) && rate > 0) {
-      setAmount(String((rmb * rate).toFixed(2)))
+      setAmount(rmbToRwf(rmb, rate))
     }
   }
 
@@ -78,7 +80,7 @@ export function RecordPayment() {
     const rmb = parseFloat(rmbAmount)
     const rate = parseFloat(val)
     if (!isNaN(rmb) && !isNaN(rate) && rate > 0) {
-      setAmount(String((rmb * rate).toFixed(2)))
+      setAmount(rmbToRwf(rmb, rate))
     }
   }
 
@@ -295,14 +297,11 @@ export function RecordPayment() {
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Amount <span className="text-red-500">*</span>
             </label>
-            <input
-              type="number"
-              min="0"
-              step="0.01"
+            <MoneyInput
               className={inputCls}
               value={amount}
-              onChange={(e) => handleAmountChange(e.target.value)}
-              placeholder="0.00"
+              onChange={(v) => handleAmountChange(v)}
+              placeholder="0"
               autoFocus
             />
             {entity && entity.balance_owed > 0 && (

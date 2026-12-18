@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
+import { MoneyInput } from '../components/MoneyInput'
+import { ListSearch } from '../components/ListSearch'
+import { personMatches } from '../utils/search'
 import { fmt, newId, nowIso } from '../utils/format'
 
 const inputCls =
@@ -33,7 +36,7 @@ function CustomerForm({ initial, onSave, onCancel }) {
       <p className="font-semibold text-gray-700">{initial ? 'Edit Customer' : 'New Customer'}</p>
       <input className={inputCls} placeholder="Name *" value={form.name} onChange={(e) => set('name', e.target.value)} autoFocus />
       <input className={inputCls} placeholder="Phone" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
-      <input type="number" min="0" className={inputCls} placeholder="Credit limit" value={form.credit_limit} onChange={(e) => set('credit_limit', e.target.value)} />
+      <MoneyInput className={inputCls} placeholder="Credit limit" value={form.credit_limit} onChange={(v) => set('credit_limit', v)} />
       <div className="flex gap-2">
         <button onClick={handleSave} className="flex-1 bg-blue-700 text-white font-bold rounded-xl py-3">Save</button>
         <button onClick={onCancel} className="flex-1 border border-gray-200 text-gray-600 rounded-xl py-3">Cancel</button>
@@ -46,6 +49,8 @@ export function Customers() {
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState(null)
   const customers = useLiveQuery(() => db.customers.orderBy('name').toArray(), [])
+  const [search, setSearch] = useState('')
+  const shown = (customers ?? []).filter((c) => personMatches(search, c))
 
   async function saveCustomer(data) {
     await db.customers.put(data)
@@ -72,7 +77,8 @@ export function Customers() {
             onCancel={() => { setShowForm(false); setEditing(null) }}
           />
         )}
-        {(customers ?? []).map((c) => (
+        <ListSearch value={search} onChange={setSearch} placeholder="Search name, phone, amount…" />
+        {shown.map((c) => (
           <button
             key={c.id}
             onClick={() => { setEditing(c); setShowForm(true) }}
@@ -94,6 +100,9 @@ export function Customers() {
         ))}
         {(customers ?? []).length === 0 && !showForm && (
           <p className="text-center text-gray-500 py-10 text-sm">No customers yet. Tap + Add.</p>
+        )}
+        {(customers ?? []).length > 0 && shown.length === 0 && (
+          <p className="text-center text-gray-400 py-10 text-sm">No customers match your search.</p>
         )}
       </div>
     </Layout>

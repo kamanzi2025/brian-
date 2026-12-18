@@ -6,6 +6,7 @@ import { savePurchase } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
 import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
+import { MoneyInput } from '../components/MoneyInput'
 import { fmt, fmtRate, today, nowIso, newId } from '../utils/format'
 
 function QtyControl({ value, onChange }) {
@@ -298,13 +299,10 @@ export function NewPurchase() {
                           />
                         </div>
                       ) : (
-                        <input
-                          type="number"
-                          min="0"
-                          step="0.01"
+                        <MoneyInput
                           value={item.unit_cost}
-                          onChange={(e) => updateItem(idx, 'unit_cost', e.target.value)}
-                          className="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                          onChange={(v) => updateItem(idx, 'unit_cost', v)}
+                          className="glass-input !rounded-lg px-3 py-1.5 text-sm"
                           placeholder="Unit cost"
                         />
                       )}
@@ -315,26 +313,20 @@ export function NewPurchase() {
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <label className="text-xs text-gray-500 mb-0.5 block">Freight / item</label>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
+                      <MoneyInput
                         value={item.freight_cost}
-                        onChange={(e) => updateItem(idx, 'freight_cost', e.target.value)}
-                        className="w-full border border-gray-200 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        placeholder="0.00"
+                        onChange={(v) => updateItem(idx, 'freight_cost', v)}
+                        className="glass-input !rounded-lg px-2 py-1.5 text-sm"
+                        placeholder="0"
                       />
                     </div>
                     <div>
                       <label className="text-xs text-gray-500 mb-0.5 block">Tax / item</label>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
+                      <MoneyInput
                         value={item.tax_per_item}
-                        onChange={(e) => updateItem(idx, 'tax_per_item', e.target.value)}
-                        className="w-full border border-gray-200 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        placeholder="0.00"
+                        onChange={(v) => updateItem(idx, 'tax_per_item', v)}
+                        className="glass-input !rounded-lg px-2 py-1.5 text-sm"
+                        placeholder="0"
                       />
                     </div>
                   </div>
@@ -372,13 +364,10 @@ export function NewPurchase() {
           <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             Sea Freight / Shipping (overall)
           </label>
-          <input
-            type="number"
-            min="0"
-            step="0.01"
+          <MoneyInput
             value={freightCost}
-            onChange={(e) => setFreightCost(e.target.value)}
-            placeholder="0.00"
+            onChange={(v) => setFreightCost(v)}
+            placeholder="0"
             className="glass-input px-4 py-3 text-base"
           />
           <p className="text-xs text-gray-500 mt-1">Added on top of per-item freight.</p>
@@ -389,13 +378,10 @@ export function NewPurchase() {
           <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
             Deposit / Advance Paid
           </label>
-          <input
-            type="number"
-            min="0"
-            step="0.01"
+          <MoneyInput
             value={depositPaid}
-            onChange={(e) => setDepositPaid(e.target.value)}
-            placeholder="0.00"
+            onChange={(v) => setDepositPaid(v)}
+            placeholder="0"
             className="glass-input px-4 py-3 text-base"
           />
           {depositPaid && parseFloat(depositPaid) > 0 && (

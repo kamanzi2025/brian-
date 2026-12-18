@@ -6,6 +6,9 @@ import { Layout } from '../components/Layout'
 import { newId, nowIso } from '../utils/format'
 import { todayKigali, lastDayOfMonth, formatCalendarDate } from '../utils/dates'
 import { pickFixedConfig } from '../db/fixedConfig'
+import { MoneyInput } from '../components/MoneyInput'
+import { ListSearch } from '../components/ListSearch'
+import { loanMatches } from '../utils/search'
 import { findLoanLikeItems } from '../reports/loans'
 
 const inputCls = 'glass-input px-4 py-3 text-base'
@@ -27,7 +30,9 @@ export function Loans() {
   const [error, setError] = useState('')
   const set = (k, v) => setForm((p) => ({ ...p, [k]: v }))
 
-  const live = (loans ?? []).filter((l) => !l.deleted)
+  const [search, setSearch] = useState('')
+  const allLive = (loans ?? []).filter((l) => !l.deleted)
+  const live = allLive.filter((l) => loanMatches(search, l))
     .sort((a, b) => a.start_date.localeCompare(b.start_date))
   const today = todayKigali()
 
@@ -109,10 +114,17 @@ export function Loans() {
           </div>
         )}
 
+        {allLive.length > 0 && (
+          <ListSearch value={search} onChange={setSearch} placeholder="Search name, lender, amount…" />
+        )}
+
         <div className="glass-card divide-y divide-gray-50">
           {loans === undefined && <p className="px-4 py-6 text-sm text-gray-400 text-center">Loading…</p>}
-          {loans && live.length === 0 && (
+          {loans && allLive.length === 0 && (
             <p className="px-4 py-6 text-sm text-gray-400 text-center">No loans yet. Add one below.</p>
+          )}
+          {loans && allLive.length > 0 && live.length === 0 && (
+            <p className="px-4 py-6 text-sm text-gray-400 text-center">No loans match your search.</p>
           )}
           {live.map((l) => {
             const ended = l.end_date && l.end_date < today
@@ -139,9 +151,9 @@ export function Loans() {
             onChange={(e) => set('name', e.target.value)} />
           <input className={inputCls} placeholder="Lender (optional)" value={form.lender}
             onChange={(e) => set('lender', e.target.value)} />
-          <input className={inputCls} type="number" min="0" step="any" inputMode="decimal"
+          <MoneyInput className={inputCls}
             placeholder="Amount per month" value={form.monthly_amount}
-            onChange={(e) => set('monthly_amount', e.target.value)} />
+            onChange={(v) => set('monthly_amount', v)} />
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Start month</label>

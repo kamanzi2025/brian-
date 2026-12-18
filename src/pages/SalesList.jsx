@@ -5,6 +5,8 @@ import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { DateRangeFilter } from '../components/DateRangeFilter'
 import { fmt, today } from '../utils/format'
+import { ListSearch } from '../components/ListSearch'
+import { saleMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
 
 const METHOD_LABELS = {
@@ -34,6 +36,19 @@ export function SalesList() {
   const customers = useLiveQuery(() => db.customers.toArray(), [])
   const customerMap = Object.fromEntries((customers ?? []).map((c) => [c.id, c]))
 
+  // Item names / part numbers per sale, so "brake" or a part number finds the invoice.
+  const saleItems = useLiveQuery(() => db.sale_items.toArray(), [])
+  const products = useLiveQuery(() => db.products.toArray(), [])
+  const itemTextBySale = {}
+  if (search.trim() && saleItems && products) {
+    const productMap = Object.fromEntries(products.map((p) => [p.id, p]))
+    for (const it of saleItems) {
+      const p = productMap[it.product_id]
+      if (!p) continue
+      itemTextBySale[it.sale_id] = `${itemTextBySale[it.sale_id] ?? ''} ${p.name} ${p.sku ?? ''} ${p.oem_number ?? ''}`
+    }
+  }
+
   const filtered = (sales ?? []).filter((sale) => {
     if (sale.voided) return false
     if (methodFilter !== 'all' && sale.payment_method !== methodFilter) return false
@@ -41,7 +56,7 @@ export function SalesList() {
       const name = sale.customer_id && customerMap[sale.customer_id]
         ? customerMap[sale.customer_id].name
         : 'Walk-in customer'
-      if (!name.toLowerCase().includes(search.toLowerCase())) return false
+      if (!saleMatches(search, sale, name, itemTextBySale[sale.id] ?? '')) return false
     }
     return true
   })
@@ -57,12 +72,7 @@ export function SalesList() {
         </section>
 
         {/* Search */}
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search customer name…"
-          className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+        <ListSearch value={search} onChange={setSearch} placeholder="Search invoice no., customer, date, amount, item…" />
 
         {/* Payment method filter */}
         <div className="flex gap-2 overflow-x-auto pb-1">
