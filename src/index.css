@@ -150,6 +150,86 @@ body {
   .glass-shell { background: rgb(255 255 255 / 0.94); }
 }
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   CLASSIC THEME: <html data-theme="classic">. Screen only (printing never
+   depends on the theme). Every glass class falls back to the plain look from
+   before the glass design: white cards, thin gray borders, no blur, no blobs,
+   blue-700 / blue-800 for header, buttons and active items.
+   Inside @layer components so utilities (rounded-*, bg-*!, etc.) still win.
+   ───────────────────────────────────────────────────────────────────────────── */
+@media screen {
+  :root[data-theme="classic"] {
+    --glass-bg: #fff;
+    --glass-bg-dense: #fff;
+    --glass-bg-shell: #fff;
+    --glass-border: #e5e7eb;
+    --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+    --hero-from: #1d4ed8;
+    --hero-to: #1d4ed8;
+    --brand: #1d4ed8;
+    --brand-dark: #1e40af;
+    --app-bg-base: #f9fafb;
+  }
+  :root[data-theme="classic"] body { color: #111827; }
+  :root[data-theme="classic"] .app-bg { display: none; }
+  :root[data-theme="classic"] .fade-in { animation: none; }
+
+  @layer components {
+    [data-theme="classic"] .glass-card,
+    [data-theme="classic"] .glass-dense { border-radius: 0.75rem; }
+    [data-theme="classic"] .glass-blur,
+    [data-theme="classic"] .glass-shell {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    [data-theme="classic"] .glass-hero {
+      background: #1d4ed8;
+      border-color: transparent;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 10px -2px rgb(29 78 216 / 0.35);
+    }
+    [data-theme="classic"] .glass-btn { background: #fff; border-color: #e5e7eb; }
+    [data-theme="classic"] .glass-btn:hover { background: #f9fafb; }
+    [data-theme="classic"] .glass-input { background: #fff; border-color: #d1d5db; border-radius: 0.5rem; }
+    [data-theme="classic"] .glass-input:focus { box-shadow: 0 0 0 2px #1d4ed8; }
+    [data-theme="classic"] .glass-modal { background: #fff; border-color: #e5e7eb; }
+    [data-theme="classic"] .glass-overlay { background: rgb(0 0 0 / 0.4); }
+    [data-theme="classic"] .lift:hover { transform: none; box-shadow: var(--glass-shadow); }
+
+    /* Header: solid blue-800 with white text, like the original top bar */
+    [data-theme="classic"] header.glass-shell {
+      background: #1e40af;
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+    }
+    [data-theme="classic"] header.glass-shell > a,
+    [data-theme="classic"] header.glass-shell > button { color: rgb(255 255 255 / 0.85); }
+    [data-theme="classic"] header.glass-shell > a:hover,
+    [data-theme="classic"] header.glass-shell > button:hover { color: #fff; background: rgb(255 255 255 / 0.15); }
+
+    /* Bottom nav and sidebar: plain white, thin gray border */
+    [data-theme="classic"] nav.glass-shell,
+    [data-theme="classic"] aside.glass-shell { background: #fff; border-color: #e5e7eb; }
+    [data-theme="classic"] aside.glass-shell a[aria-current="page"] {
+      background: #1d4ed8;
+      color: #fff;
+      box-shadow: none;
+    }
+    [data-theme="classic"] aside.glass-shell a[aria-current="page"] svg { color: #fff; }
+  }
+
+  /* Faint white-glass tints on tabs and borders: make them plain */
+  :root[data-theme="classic"] [class*="border-white"] { border-color: #e5e7eb; }
+  :root[data-theme="classic"] [class*="ring-white"] { --tw-ring-color: #e5e7eb; }
+  :root[data-theme="classic"] [class*="bg-gradient-to"] { background-image: none; background-color: #1d4ed8; }
+  :root[data-theme="classic"] #invoice-print-root {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(0 0 0 / 0.4);
+  }
+}
+
 /* Print: no glass, no background, no shadows — plain paper. */
 @media print {
   body { background: #fff !important; }

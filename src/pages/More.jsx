@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { todayKigali } from '../utils/dates'
+import { getSavedTheme, setTheme } from '../utils/theme'
 
 const ALL_TABLES = [
   'products', 'customers', 'suppliers',
@@ -66,6 +67,7 @@ function ActionCard({ emoji, label, description, onClick }) {
 
 export function More() {
   const navigate = useNavigate()
+  const [theme, setThemeState] = useState(getSavedTheme)
   const fileInputRef = useRef(null)
   const [importStatus, setImportStatus] = useState(null) // null | 'loading' | {ok, msg}
 
@@ -88,6 +90,33 @@ export function More() {
   return (
     <Layout title="More">
       <div className="space-y-6">
+
+        {/* Appearance: saved on this device only */}
+        <section>
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
+            Appearance
+          </p>
+          <div className="glass-card p-3">
+            <div className="flex gap-2">
+              {[
+                { key: 'classic', label: 'Classic' },
+                { key: 'glass', label: 'Glass' },
+              ].map(({ key, label }) => (
+                <button
+                  key={key}
+                  onClick={() => setThemeState(setTheme(key))}
+                  aria-pressed={theme === key}
+                  className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border transition-colors ${
+                    theme === key ? 'bg-blue-700 text-white border-blue-700' : 'bg-white/70 text-gray-700 border-gray-200'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-gray-500 mt-2">Applies at once. Saved on this device only.</p>
+          </div>
+        </section>
 
         {/* Quick actions */}
         <section>

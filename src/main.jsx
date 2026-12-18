@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.jsx'
+import { initTheme } from './utils/theme.js'
+
+// Apply the saved look before the first render so there is no flash of the wrong one.
+initTheme()
 
 let refreshing = false
 function doReload() {
