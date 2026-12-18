@@ -9,6 +9,7 @@ import { InvoicePrint } from '../components/InvoicePrint'
 import { ProductInfo } from '../components/ProductInfo'
 import { partNumber, description, fitment } from '../utils/productInfo'
 import { fmt } from '../utils/format'
+import { kigaliDateOfTimestamp } from '../utils/dates'
 
 const METHOD_LABELS = {
   cash: 'Cash',
@@ -77,7 +78,7 @@ export function SaleDetail() {
               <p className="text-red-700 text-xs mt-0.5">Reason: {sale.void_reason}</p>
             )}
             {sale.voided_at && (
-              <p className="text-red-700 text-xs">{sale.voided_at.slice(0, 10)}</p>
+              <p className="text-red-700 text-xs">{kigaliDateOfTimestamp(sale.voided_at) || sale.voided_at}</p>
             )}
           </div>
         ) : null}

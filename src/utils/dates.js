@@ -35,6 +35,16 @@ export function kigaliDate(now = new Date()) {
   return new Date(now.getTime() + KIGALI_OFFSET_MS).toISOString().slice(0, 10)
 }
 
+/**
+ * The Kigali calendar date of a stored timestamp (ISO string or Date), for
+ * DISPLAY only — the stored value stays UTC. '' if missing or not a date.
+ */
+export function kigaliDateOfTimestamp(ts) {
+  if (!ts) return ''
+  const d = ts instanceof Date ? ts : new Date(ts)
+  return Number.isNaN(d.getTime()) ? '' : kigaliDate(d)
+}
+
 /** Today's date in Kigali, 'YYYY-MM-DD'. */
 export const todayKigali = () => kigaliDate()
 

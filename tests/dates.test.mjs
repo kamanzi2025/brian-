@@ -77,3 +77,35 @@ describe('report presets', () => {
     }
   })
 })
+
+import { kigaliDateOfTimestamp } from '../src/utils/dates.js'
+
+describe('Kigali date of a stored timestamp (void banner, "last updated")', () => {
+  it('22:30 UTC on 18 Dec shows as the NEXT Kigali day, 2026-12-19', () => {
+    assert.equal(kigaliDateOfTimestamp('2026-12-18T22:30:00.000Z'), '2026-12-19')
+  })
+  it('21:59 UTC on 18 Dec is still 2026-12-18 in Kigali', () => {
+    assert.equal(kigaliDateOfTimestamp('2026-12-18T21:59:59.999Z'), '2026-12-18')
+  })
+  it('flips exactly at 22:00 UTC', () => {
+    assert.equal(kigaliDateOfTimestamp('2026-12-18T22:00:00Z'), '2026-12-19')
+  })
+  it('accepts Date objects and ignores empty or junk values', () => {
+    assert.equal(kigaliDateOfTimestamp(new Date('2026-12-31T23:00:00Z')), '2027-01-01')
+    assert.equal(kigaliDateOfTimestamp(null), '')
+    assert.equal(kigaliDateOfTimestamp('not a date'), '')
+  })
+  it('does not depend on the device timezone', () => {
+    const original = process.env.TZ
+    try {
+      for (const tz of ['UTC', 'America/Los_Angeles', 'Pacific/Kiritimati']) {
+        process.env.TZ = tz
+        assert.equal(kigaliDateOfTimestamp('2026-12-18T22:30:00Z'), '2026-12-19', tz)
+        assert.equal(kigaliDateOfTimestamp('2026-12-18T21:59:00Z'), '2026-12-18', tz)
+      }
+    } finally {
+      if (original === undefined) delete process.env.TZ
+      else process.env.TZ = original
+    }
+  })
+})

@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { fmt } from '../utils/format'
+import { kigaliDateOfTimestamp } from '../utils/dates'
 import { ProductImportModal } from '../components/ProductImportModal'
 import { ProductInfo } from '../components/ProductInfo'
 import { ListSearch } from '../components/ListSearch'
@@ -180,7 +181,7 @@ export function Products() {
                     const qty = totalQty(product)
                     const wholesaleVal = qty * (product.wholesale_price ?? 0)
                     const partNo = product.sku || product.oem_number || '—'
-                    const date = product.updated_at ? product.updated_at.slice(0, 10) : '—'
+                    const date = kigaliDateOfTimestamp(product.updated_at) || '—'
                     return (
                       <tr
                         key={product.id}
