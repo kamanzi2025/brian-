@@ -4,6 +4,7 @@ import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { MoneyInput } from '../components/MoneyInput'
 import { today, nowIso, newId } from '../utils/format'
+import { expenseError } from '../utils/formErrors'
 
 const CATEGORIES = [
   'Rent',
@@ -49,12 +50,9 @@ export function AddExpense() {
   }
 
   async function handleSave() {
-    if (!form.amount || +form.amount <= 0) {
-      setError('Enter a valid amount.')
-      return
-    }
-    if (!form.category) {
-      setError('Select a category.')
+    const problem = expenseError({ category: form.category, amount: form.amount })
+    if (problem) {
+      setError(problem)
       return
     }
     setSaving(true)

@@ -18,6 +18,7 @@ import { fixedExpensesForRange, localIsoDate } from './fixedExpenses'
 import { loansForRange, loanActiveMonths, mergeRecurring, withoutLoanDuplicates } from './loans'
 import { pickFixedConfig } from '../db/fixedConfig'
 import { todayKigali, addDays, startOfWeek, daysBetween, monthLabel, formatCalendarDate } from '../utils/dates'
+import { paymentMethodLabel } from '../utils/labels'
 
 // ─── PROFIT & LOSS ────────────────────────────────────────────────────────────
 
@@ -293,13 +294,13 @@ export async function computeCashFlow({ from, to }) {
         date: s.date,
         direction: 'in',
         amount: s.total ?? 0,
-        label: `Sale · ${s.payment_method}`,
+        label: `Sale · ${paymentMethodLabel(s.payment_method)}`,
       })),
     ...payments.map((p) => ({
       date: p.date,
       direction: p.direction,
       amount: p.amount ?? 0,
-      label: p.direction === 'in' ? `Credit collected · ${p.method}` : `Paid to supplier · ${p.method}`,
+      label: p.direction === 'in' ? `Credit collected · ${paymentMethodLabel(p.method)}` : `Paid to supplier · ${paymentMethodLabel(p.method)}`,
     })),
     ...expenses.map((e) => ({
       date: e.date,

@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { computeInventory } from '../../reports/compute'
 import { fmt, fmtWhole } from '../../utils/format'
 import { displayDate } from '../../reports/dateHelpers'
+import { NO_PART_NUMBER } from '../../utils/productInfo'
 
 const FILTERS = [
   { key: 'all', label: 'All' },
@@ -128,7 +129,9 @@ export function InventoryReport() {
                     {!p.isOutOfStock && p.isLowStock && <span className="text-xs px-1.5 py-0.5 bg-yellow-100 text-yellow-700 rounded-full font-medium">Low</span>}
                     {p.isSlowMover && !p.isOutOfStock && <span className="text-xs px-1.5 py-0.5 bg-orange-100 text-orange-700 rounded-full font-medium">Slow</span>}
                   </div>
-                  {p.sku && <p className="text-xs text-gray-500 mt-0.5">SKU: {p.sku}{p.category ? ` · ${p.category}` : ''}</p>}
+                  {p.sku?.trim()
+                    ? <p className="text-xs text-gray-500 mt-0.5">SKU: {p.sku}{p.category ? ` · ${p.category}` : ''}</p>
+                    : <p className="text-xs text-gray-500 mt-0.5"><span className="italic text-gray-400">{NO_PART_NUMBER}</span>{p.category ? ` · ${p.category}` : ''}</p>}
                   <p className="text-xs text-gray-500">Last sold: {p.lastSoldDate ? displayDate(p.lastSoldDate) : 'Never'}</p>
                 </div>
                 <div className="text-right shrink-0">

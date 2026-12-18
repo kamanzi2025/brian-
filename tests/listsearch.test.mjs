@@ -68,3 +68,40 @@ describe('list matchers', () => {
     assert.ok(!loanMatches('zzz', { name: 'Equity Bank loan', monthly_amount: 5 }))
   })
 })
+
+describe('sales list search: words match from the start of a word', () => {
+  const S = (id, date, total, pm) => ({ id, date, total, payment_method: pm })
+  const one = S('7acbd123-0000-4000-9000-000000000001', '2026-12-16', 29000, 'cash')
+  const money = S('b0b0b0b0-0000-4000-9000-000000000002', '2026-12-10', 5000, 'mobile_money')
+  const sales = [
+    [one, 'TEST Customer One'],
+    [money, 'Walk-in customer'],
+    [S('c1c1c1c1-0000-4000-9000-000000000003', '2026-11-02', 700, 'credit'), 'TEST Customer Two'],
+  ]
+  const find = (q, items = {}) => sales.filter(([s, c]) => saleMatches(q, s, c, items[s.id] ?? '')).map(([s]) => s.id.slice(0, 2))
+
+  it('"customer one" finds only Customer One, not "one" inside "money"', () => {
+    assert.deepEqual(find('customer one'), ['7a'])
+    assert.ok(!saleMatches('one', money, 'Walk-in customer'))
+    assert.ok(saleMatches('money', money, 'Walk-in customer'))
+    assert.ok(saleMatches('mobile money', money, 'x'))
+  })
+  it('partial part numbers: each hyphen or space starts a new word', () => {
+    assert.ok(saleMatches('1001', one, 'x', 'Brake Pad BP-1001'))
+    assert.ok(saleMatches('bp-1001', one, 'x', 'Brake Pad BP-1001'))
+    assert.ok(saleMatches('BP-10', one, 'x', 'Brake Pad BP-1001'))
+    assert.ok(saleMatches('pad', one, 'x', 'Brake Pad BP-1001'))
+    assert.ok(!saleMatches('rake', one, 'x', 'Brake Pad BP-1001'))
+  })
+  it('amounts with or without commas, dates, partial dates, invoice numbers (any case)', () => {
+    assert.ok(saleMatches('29000', one, 'x') && saleMatches('29,000', one, 'x'))
+    assert.ok(!saleMatches('30000', one, 'x'))
+    assert.ok(saleMatches('2026-12-16', one, 'x') && saleMatches('2026-12', one, 'x'))
+    assert.ok(saleMatches('7ACBD123', one, 'x') && saleMatches('7acbd123', one, 'x') && saleMatches('7acb', one, 'x'))
+  })
+  it('two-word AND matching and empty query', () => {
+    assert.ok(saleMatches('jean cash', one, 'Jean Claude'))
+    assert.ok(!saleMatches('jean credit', one, 'Jean Claude'))
+    assert.ok(saleMatches('', one, 'x'))
+  })
+})

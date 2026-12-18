@@ -7,6 +7,7 @@ import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
 import { PRODUCT_SEARCH_KEYS, activeProducts } from '../utils/productInfo'
 import { fmt, today, nowIso, newId } from '../utils/format'
+import { normalizeSaleLookup, findSaleByLookup } from '../utils/saleLookup'
 
 const VAT_RATE = 0.18
 
@@ -69,17 +70,12 @@ export function NewReturn() {
   const total = subtotal + vatAmount
 
   async function handleLookupSale() {
-    const trimmed = saleLookup.trim()
+    const trimmed = normalizeSaleLookup(saleLookup)
     if (!trimmed) return
     setLookupError(null)
     try {
       // Accept full UUID or first 8 chars prefix
-      let sale = await db.sales.get(trimmed)
-      if (!sale) {
-        // Try prefix search
-        const all = await db.sales.toArray()
-        sale = all.find((s) => s.id.startsWith(trimmed)) ?? null
-      }
+      const sale = findSaleByLookup(await db.sales.toArray(), trimmed)
       if (!sale) {
         setLookupError('Sale not found. Check the ID and try again.')
         return

@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useRef, useEffect } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { savePayment } from '../db/operations'
@@ -8,6 +8,8 @@ import { SearchModal } from '../components/SearchModal'
 import { MoneyInput } from '../components/MoneyInput'
 import { rmbToRwf } from '../utils/moneyInput'
 import { fmt, today, nowIso, newId } from '../utils/format'
+import { initialPayment } from '../utils/paymentRoute'
+import { paymentError } from '../utils/formErrors'
 
 const METHODS = [
   { key: 'cash', label: 'Cash' },
@@ -21,9 +23,12 @@ const inputCls =
 
 export function RecordPayment() {
   const navigate = useNavigate()
+  const location = useLocation()
   const fileInputRef = useRef(null)
+  // Opened from a purchase or a supplier: "Paid to Supplier" with that supplier chosen.
+  const start = initialPayment(location.state)
 
-  const [direction, setDirection] = useState('in')
+  const [direction, setDirection] = useState(start.direction)
   const [customer, setCustomer] = useState(null)
   const [supplier, setSupplier] = useState(null)
   const [amount, setAmount] = useState('')
@@ -45,6 +50,14 @@ export function RecordPayment() {
 
   const allCustomers = useLiveQuery(() => db.customers.orderBy('name').toArray(), [])
   const allSuppliers = useLiveQuery(() => db.suppliers.orderBy('name').toArray(), [])
+
+  // Fill in the supplier we were opened for, once, when it is available.
+  const presetDone = useRef(false)
+  useEffect(() => {
+    if (presetDone.current || !start.supplierId) return
+    presetDone.current = true
+    db.suppliers.get(start.supplierId).then((sup) => { if (sup && !sup.deleted) setSupplier(sup) })
+  }, [start.supplierId])
 
   function setDir(dir) {
     setDirection(dir)
@@ -107,16 +120,9 @@ export function RecordPayment() {
   }
 
   async function handleSave() {
-    if (!amount || +amount <= 0) {
-      setError('Enter a valid amount.')
-      return
-    }
-    if (direction === 'in' && !customer) {
-      setError('Select a customer.')
-      return
-    }
-    if (direction === 'out' && !supplier) {
-      setError('Select a supplier.')
+    const problem = paymentError({ direction, customer, supplier, amount })
+    if (problem) {
+      setError(problem)
       return
     }
     setSaving(true)

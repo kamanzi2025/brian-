@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { fmt } from '../utils/format'
+import { supplierPaymentTarget } from '../utils/paymentRoute'
 
 const STATUS_LABELS = { paid: 'Paid', unpaid: 'Unpaid', partial: 'Partial' }
 const STATUS_COLORS = {
@@ -122,7 +123,10 @@ export function PurchaseDetail() {
         {/* Record payment shortcut */}
         {purchase.payment_status !== 'paid' && (
           <button
-            onClick={() => navigate('/payments/new')}
+            onClick={() => {
+              const t = supplierPaymentTarget(purchase.supplier_id)
+              navigate(t.to, t.options)
+            }}
             className="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl py-3 text-sm"
           >
             Record Payment to Supplier

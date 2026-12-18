@@ -2,9 +2,8 @@ import { useState, useEffect } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
-import { nowIso } from '../utils/format'
-import { lastDayOfMonth } from '../utils/dates'
-import { FIXED_CONFIG_ID, pickFixedConfig, isBlankConfig } from '../db/fixedConfig'
+import { pickFixedConfig } from '../db/fixedConfig'
+import { saveFixedConfig } from '../db/fixedConfigSave'
 import { MoneyInput } from '../components/MoneyInput'
 import { Link } from 'react-router-dom'
 
@@ -29,6 +28,8 @@ export function FixedExpenses() {
     start_month: '', end_month: '',
   })
   const [saved, setSaved] = useState(false)
+  // True once the saved configuration has been read and put into the form.
+  const [loaded, setLoaded] = useState(false)
 
   // Populate form when the DB record loads
   useEffect(() => {
@@ -47,6 +48,7 @@ export function FixedExpenses() {
         end_month: rec.end_date ? rec.end_date.slice(0, 7) : '',
       })
     }
+    setLoaded(true)
   }, [existing])
 
   const set = (k, v) => setForm((p) => ({ ...p, [k]: v }))
@@ -54,34 +56,12 @@ export function FixedExpenses() {
   const monthly = FIELDS.reduce((s, f) => s + (parseFloat(form[f.key]) || 0), 0)
 
   async function handleSave() {
-    const existing0 = pickFixedConfig(await db.fixed_expense_config.toArray())
-    const record = {
-      // One shared row for the whole shop, so every device edits the same
-      // record instead of creating its own.
-      id:          FIXED_CONFIG_ID,
-      rent:        parseFloat(form.rent) || 0,
-      salaries:    parseFloat(form.salaries) || 0,
-      electricity: parseFloat(form.electricity) || 0,
-      water:       parseFloat(form.water) || 0,
-      fuel:        parseFloat(form.fuel) || 0,
-      bank_loan:   parseFloat(form.bank_loan) || 0,
-      other_fixed: parseFloat(form.other_fixed) || 0,
-      // Reports charge these only from the start month up to the end month
-      // (or the current month). Stored as full dates: first / last day.
-      start_date:  form.start_month ? `${form.start_month}-01` : null,
-      end_date:    form.end_month ? lastDayOfMonth(form.end_month) : null,
-      updated_at:  nowIso(),
-      synced:      0,
+    // Ignored until the saved configuration is in the form (see saveFixedConfig).
+    if (!loaded) return
+    if (await saveFixedConfig(form, loaded)) {
+      setSaved(true)
+      setTimeout(() => setSaved(false), 2500)
     }
-    // A blank form on a device that has no configuration yet must not create
-    // (and upload) an empty record — it could replace real amounts that
-    // another device has saved and this one has not downloaded yet.
-    if (!existing0 && isBlankConfig(record)) return
-    // Drop any older local row (different id) so only the shared one remains.
-    await db.fixed_expense_config.where('id').notEqual(FIXED_CONFIG_ID).delete()
-    await db.fixed_expense_config.put(record)
-    setSaved(true)
-    setTimeout(() => setSaved(false), 2500)
   }
 
   const fmt = (n) =>
@@ -170,9 +150,10 @@ export function FixedExpenses() {
 
         <button
           onClick={handleSave}
-          className="w-full bg-blue-700 text-white font-bold rounded-xl py-3.5 text-base"
+          disabled={!loaded}
+          className="w-full bg-blue-700 text-white font-bold rounded-xl py-3.5 text-base disabled:opacity-50"
         >
-          Save Configuration
+          {loaded ? 'Save Configuration' : 'Loading…'}
         </button>
       </div>
     </Layout>

@@ -192,7 +192,7 @@ export function More() {
           <ActionCard
             emoji="📊"
             label="Financial Reports"
-            description="P&L, Balance Sheet, Cash Flow, Inventory, AR/AP Aging, By Part, By Category"
+            description="P&L, Balance Sheet, Cash Flow, Inventory"
             onClick={() => navigate('/reports')}
           />
         </section>

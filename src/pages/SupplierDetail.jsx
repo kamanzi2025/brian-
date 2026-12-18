@@ -5,6 +5,7 @@ import { db } from '../db/db'
 import { openSupplierTab, closeSupplierTab } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { fmt, nowIso } from '../utils/format'
+import { supplierPaymentTarget } from '../utils/paymentRoute'
 
 const inputCls =
   'glass-input px-4 py-3 text-base'
@@ -162,7 +163,10 @@ export function SupplierDetail() {
           </div>
 
           <button
-            onClick={() => navigate('/payments/new', { state: { supplierId: id } })}
+            onClick={() => {
+              const t = supplierPaymentTarget(id)
+              navigate(t.to, t.options)
+            }}
             className="w-full bg-blue-700 text-white font-bold rounded-xl py-3"
           >
             Record Payment to Supplier

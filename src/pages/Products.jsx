@@ -159,7 +159,11 @@ export function Products() {
           <p className="text-center text-gray-500 py-10">Loading…</p>
         ) : visible.length === 0 ? (
           <p className="text-center text-gray-500 py-10">
-            {query ? 'No products match your search.' : 'No products yet. Tap Add to create one.'}
+            {query
+              ? 'No products match your search.'
+              : listed.length > 0 && filter === 'low'
+                ? 'No products are low or out of stock.'
+                : 'No products yet. Tap Add to create one.'}
           </p>
         ) : viewMode === 'table' ? (
           /* ── TABLE VIEW ─────────────────────────────── */

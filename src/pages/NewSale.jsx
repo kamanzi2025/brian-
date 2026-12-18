@@ -435,7 +435,7 @@ export function NewSale() {
 
         {hasStockError && (
           <p className="text-red-700 bg-red-50 rounded-xl px-4 py-3 text-sm font-medium">
-            Some items exceed store stock. Go to More → Stock Transfer to move units from warehouse to store.
+            Some items exceed store stock. Go to Inventory → Transfer to move units from warehouse to store.
           </p>
         )}
 

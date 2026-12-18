@@ -4,6 +4,7 @@
 import { db } from '../db/db'
 import { fmt } from './format'
 import { isProductActive } from './productInfo'
+import { paymentMethodLabel } from './labels'
 
 export const MIN_QUERY_LENGTH = 2
 
@@ -215,8 +216,31 @@ export const GROUPS = [
 const j = (...parts) => parts.filter((v) => v != null && v !== false).join(' ')
 // Each returns true when the row matches the typed text (see matchesQuery).
 
-export const saleMatches = (query, sale, customerName, itemText = '') =>
-  matchesQuery(query, j(invoiceNumber(sale), customerName, sale.date, sale.payment_method, itemText), [sale.total])
+// Does `token` start a word of `text`? A word starts at the beginning or right after any
+// character that is not a letter or digit (space, hyphen, underscore, slash...), so
+// "1001" finds "BP-1001" and "bp-1001" works, but "one" does NOT match inside "money".
+export function startsAWord(text, token) {
+  let from = 0
+  for (;;) {
+    const i = text.indexOf(token, from)
+    if (i === -1) return false
+    if (i === 0 || !/[a-z0-9]/.test(text[i - 1])) return true
+    from = i + 1
+  }
+}
+
+// Sales list search: invoice number and date match anywhere (typed as partial digits),
+// text fields (customer, payment method, items, part numbers) match from the start of a
+// word, amounts match as numbers. Every typed word must match (AND).
+export function saleMatches(query, sale, customerName, itemText = '') {
+  const tokens = tokenize(query)
+  if (tokens.length === 0) return true
+  const exact = low(j(invoiceNumber(sale), sale.date))
+  const words = low(j(customerName, paymentMethodLabel(sale.payment_method), sale.payment_method, itemText))
+  return tokens.every(
+    (t) => exact.includes(t) || startsAWord(words, t) || amountMatches(t, sale.total)
+  )
+}
 
 export const personMatches = (query, p) =>
   matchesQuery(query, j(p.name, p.phone, p.email, p.address, p.payment_terms), [p.balance_owed, p.credit_limit])
