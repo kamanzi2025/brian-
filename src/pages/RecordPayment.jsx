@@ -6,6 +6,7 @@ import { savePayment } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
 import { MoneyInput } from '../components/MoneyInput'
+import { rmbToRwf } from '../utils/moneyInput'
 import { fmt, today, nowIso, newId } from '../utils/format'
 
 const METHODS = [
@@ -70,7 +71,7 @@ export function RecordPayment() {
     const rmb = parseFloat(val)
     const rate = parseFloat(exchangeRate)
     if (!isNaN(rmb) && !isNaN(rate) && rate > 0) {
-      setAmount(String((rmb * rate).toFixed(2)))
+      setAmount(rmbToRwf(rmb, rate))
     }
   }
 
@@ -79,7 +80,7 @@ export function RecordPayment() {
     const rmb = parseFloat(rmbAmount)
     const rate = parseFloat(val)
     if (!isNaN(rmb) && !isNaN(rate) && rate > 0) {
-      setAmount(String((rmb * rate).toFixed(2)))
+      setAmount(rmbToRwf(rmb, rate))
     }
   }
 

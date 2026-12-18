@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { parseMoney, formatMoneyInput, digitsBefore, caretAfterDigits } from '../src/utils/moneyInput.js'
+import { rmbToRwf, parseMoney, formatMoneyInput, digitsBefore, caretAfterDigits } from '../src/utils/moneyInput.js'
 
 describe('parseMoney', () => {
   it('typed and pasted whole numbers', () => {
@@ -59,5 +59,14 @@ describe('caret helpers', () => {
     // caret after the first digit stays before the comma
     assert.equal(caretAfterDigits('1,000', 1), 1)
     assert.equal(caretAfterDigits('1,000', 0), 0)
+  })
+})
+
+describe('rmbToRwf', () => {
+  it('rounds the converted amount to a whole franc', () => {
+    assert.equal(rmbToRwf(100, 195.4567), 19546)
+    assert.equal(rmbToRwf(33.33, 190), 6333)
+    assert.equal(rmbToRwf(10, 0.5), 5)
+    assert.equal(Number.isInteger(rmbToRwf(12.34, 56.789)), true)
   })
 })

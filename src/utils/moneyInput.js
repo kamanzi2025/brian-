@@ -41,3 +41,6 @@ export function caretAfterDigits(formatted, count) {
   }
   return formatted.length
 }
+
+/** Yuan x rate → whole francs (rounded when filled, so the box shows exactly what is saved). */
+export const rmbToRwf = (rmb, rate) => Math.round(Number(rmb) * Number(rate))
