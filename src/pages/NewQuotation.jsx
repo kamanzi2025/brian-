@@ -6,6 +6,7 @@ import { saveQuotation } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
 import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
+import { MoneyInput } from '../components/MoneyInput'
 import { fmt, today, nowIso, newId } from '../utils/format'
 
 const VAT_RATE = 0.18
@@ -192,12 +193,9 @@ export function NewQuotation() {
                   <QtyControl value={item.quantity} onChange={(qty) => updateQty(idx, qty)} />
                   <span className="text-gray-400 text-sm">×</span>
                   <div className="flex-1">
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
+                    <MoneyInput
                       value={item.unit_price}
-                      onChange={(e) => updatePrice(idx, e.target.value)}
+                      onChange={(v) => updatePrice(idx, v)}
                       className="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
                       placeholder="Unit price"
                     />

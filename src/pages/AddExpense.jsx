@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
+import { MoneyInput } from '../components/MoneyInput'
 import { today, nowIso, newId } from '../utils/format'
 
 const CATEGORIES = [
@@ -103,14 +104,11 @@ export function AddExpense() {
         </div>
 
         <Field label="Amount" required>
-          <input
-            type="number"
-            min="0"
-            step="0.01"
+          <MoneyInput
             className={inputCls}
             value={form.amount}
-            onChange={(e) => set('amount', e.target.value)}
-            placeholder="0.00"
+            onChange={(v) => set('amount', v)}
+            placeholder="0"
             autoFocus
           />
         </Field>

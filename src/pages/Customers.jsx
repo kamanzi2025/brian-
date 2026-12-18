@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
+import { MoneyInput } from '../components/MoneyInput'
 import { fmt, newId, nowIso } from '../utils/format'
 
 const inputCls =
@@ -33,7 +34,7 @@ function CustomerForm({ initial, onSave, onCancel }) {
       <p className="font-semibold text-gray-700">{initial ? 'Edit Customer' : 'New Customer'}</p>
       <input className={inputCls} placeholder="Name *" value={form.name} onChange={(e) => set('name', e.target.value)} autoFocus />
       <input className={inputCls} placeholder="Phone" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
-      <input type="number" min="0" className={inputCls} placeholder="Credit limit" value={form.credit_limit} onChange={(e) => set('credit_limit', e.target.value)} />
+      <MoneyInput className={inputCls} placeholder="Credit limit" value={form.credit_limit} onChange={(v) => set('credit_limit', v)} />
       <div className="flex gap-2">
         <button onClick={handleSave} className="flex-1 bg-blue-700 text-white font-bold rounded-xl py-3">Save</button>
         <button onClick={onCancel} className="flex-1 border border-gray-200 text-gray-600 rounded-xl py-3">Cancel</button>

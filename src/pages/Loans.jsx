@@ -6,6 +6,7 @@ import { Layout } from '../components/Layout'
 import { newId, nowIso } from '../utils/format'
 import { todayKigali, lastDayOfMonth, formatCalendarDate } from '../utils/dates'
 import { pickFixedConfig } from '../db/fixedConfig'
+import { MoneyInput } from '../components/MoneyInput'
 import { findLoanLikeItems } from '../reports/loans'
 
 const inputCls =
@@ -140,9 +141,9 @@ export function Loans() {
             onChange={(e) => set('name', e.target.value)} />
           <input className={inputCls} placeholder="Lender (optional)" value={form.lender}
             onChange={(e) => set('lender', e.target.value)} />
-          <input className={inputCls} type="number" min="0" step="any" inputMode="decimal"
+          <MoneyInput className={inputCls}
             placeholder="Amount per month" value={form.monthly_amount}
-            onChange={(e) => set('monthly_amount', e.target.value)} />
+            onChange={(v) => set('monthly_amount', v)} />
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Start month</label>

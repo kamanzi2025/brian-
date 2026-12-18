@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
+import { MoneyInput } from '../components/MoneyInput'
 import { newId, nowIso } from '../utils/format'
 
 const CATEGORIES = [
@@ -231,30 +232,27 @@ export function ProductForm() {
         <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Pricing</p>
         <div className="grid grid-cols-3 gap-3">
           <Field label="Cost Price">
-            <input
-              type="number" min="0" step="0.01"
+            <MoneyInput
               className={inputCls}
               value={form.cost_price}
-              onChange={(e) => set('cost_price', e.target.value)}
-              placeholder="0.00"
+              onChange={(v) => set('cost_price', v)}
+              placeholder="0"
             />
           </Field>
           <Field label="Retail Price">
-            <input
-              type="number" min="0" step="0.01"
+            <MoneyInput
               className={inputCls}
               value={form.selling_price}
-              onChange={(e) => set('selling_price', e.target.value)}
-              placeholder="0.00"
+              onChange={(v) => set('selling_price', v)}
+              placeholder="0"
             />
           </Field>
           <Field label="Wholesale">
-            <input
-              type="number" min="0" step="0.01"
+            <MoneyInput
               className={inputCls}
               value={form.wholesale_price}
-              onChange={(e) => set('wholesale_price', e.target.value)}
-              placeholder="0.00"
+              onChange={(v) => set('wholesale_price', v)}
+              placeholder="0"
             />
           </Field>
         </div>

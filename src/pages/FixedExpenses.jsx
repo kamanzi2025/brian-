@@ -5,6 +5,7 @@ import { Layout } from '../components/Layout'
 import { nowIso } from '../utils/format'
 import { lastDayOfMonth } from '../utils/dates'
 import { FIXED_CONFIG_ID, pickFixedConfig, isBlankConfig } from '../db/fixedConfig'
+import { MoneyInput } from '../components/MoneyInput'
 import { Link } from 'react-router-dom'
 
 const inputCls =
@@ -115,14 +116,11 @@ export function FixedExpenses() {
             <div key={key} className="flex items-center gap-3 px-4 py-3">
               <span className="text-xl w-8 text-center shrink-0">{emoji}</span>
               <label className="text-sm font-medium text-gray-700 w-28 shrink-0">{label}</label>
-              <input
-                type="number"
-                min="0"
-                step="any"
+              <MoneyInput
                 className={`${inputCls} text-right`}
                 placeholder="0"
                 value={form[key]}
-                onChange={(e) => set(key, e.target.value)}
+                onChange={(v) => set(key, v)}
               />
             </div>
           ))}
