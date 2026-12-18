@@ -109,3 +109,15 @@ describe('global search', () => {
     assert.deepEqual(await db.sales.toArray(), before)
   })
 })
+
+describe('search aliases for importing', () => {
+  it('"import", "csv" and "upload" lead to the Stock page (product import is a pop-up there)', () => {
+    for (const q of ['import', 'csv', 'upload']) {
+      assert.ok(searchPages(q).some((p) => p.to === '/products'), q)
+    }
+  })
+  it('"import" and "upload" also find More (backup Import Data)', () => {
+    assert.ok(searchPages('import').some((p) => p.to === '/more'))
+    assert.ok(searchPages('upload').some((p) => p.to === '/more'))
+  })
+})

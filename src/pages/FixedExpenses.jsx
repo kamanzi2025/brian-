@@ -100,9 +100,9 @@ export function FixedExpenses() {
         </div>
 
         {+form.bank_loan > 0 && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 space-y-1">
-            <p className="text-sm font-semibold text-amber-800">Loans belong in Loans</p>
-            <p className="text-sm text-amber-700">
+          <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 space-y-1">
+            <p className="text-sm font-semibold text-blue-800">Loans belong in Loans</p>
+            <p className="text-sm text-blue-700">
               Track loans on the <Link to="/loans" className="underline font-medium">Loans page</Link>{' '}
               (amount, start and end month), then set Bank Loan here to 0. While a loan on
               the Loans page applies to a month, this Bank Loan amount is ignored for that

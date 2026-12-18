@@ -102,7 +102,7 @@ export function SaleDetail() {
             <span className="text-gray-500">Status</span>
             <span
               className={`font-semibold ${
-                sale.voided ? 'text-red-600' : sale.status === 'completed' ? 'text-green-600' : 'text-yellow-600'
+                sale.voided ? 'text-red-600' : sale.status === 'completed' ? 'text-green-600' : 'text-blue-600'
               }`}
             >
               {sale.voided ? 'Voided' : sale.status}

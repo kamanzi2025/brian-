@@ -5,7 +5,7 @@ import { db } from '../db/db'
 import { savePurchase } from '../db/operations'
 import { Layout } from '../components/Layout'
 import { SearchModal } from '../components/SearchModal'
-import { PRODUCT_SEARCH_KEYS } from '../utils/productInfo'
+import { PRODUCT_SEARCH_KEYS, activeProducts } from '../utils/productInfo'
 import { MoneyInput } from '../components/MoneyInput'
 import { fmt, fmtRate, today, nowIso, newId } from '../utils/format'
 
@@ -464,7 +464,7 @@ export function NewPurchase() {
         onClose={() => setShowProductPicker(false)}
         title="Select Product"
         placeholder="Search name or SKU…"
-        items={allProducts ?? []}
+        items={activeProducts(allProducts)}
         searchKeys={PRODUCT_SEARCH_KEYS}
         onSelect={addProduct}
         emptyMessage="No products found. Add them from Inventory first."
@@ -497,7 +497,7 @@ export function NewPurchase() {
             <div className="flex gap-4 text-xs text-gray-500 mt-0.5">
               {s.phone && <span>{s.phone}</span>}
               {s.balance_owed > 0 && (
-                <span className="text-yellow-600 font-medium">Balance: {fmt(s.balance_owed)}</span>
+                <span className="text-blue-600 font-medium">Balance: {fmt(s.balance_owed)}</span>
               )}
             </div>
           </div>

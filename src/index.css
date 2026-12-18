@@ -8,7 +8,7 @@
 :root {
   --glass-bg: rgb(255 255 255 / 0.62);         /* regular glass cards        */
   --glass-bg-dense: rgb(255 255 255 / 0.86);   /* dense screens & long lists */
-  --glass-bg-shell: rgb(255 255 255 / 0.55);   /* header, sidebar, bottom nav */
+  --glass-bg-shell: rgb(244 248 255 / 0.82);   /* header, sidebar, bottom nav */
   --glass-border: rgb(255 255 255 / 0.7);
   --glass-shadow: 0 8px 28px -12px rgb(37 99 235 / 0.18), 0 1px 2px rgb(0 0 0 / 0.04);
   --glass-blur: 14px;
@@ -64,13 +64,13 @@ body {
   }
   /* Real frosted blur — use sparingly (shell, modals, a few dashboard cards). */
   .glass-blur {
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
-    backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
   }
   .glass-shell {
     background: var(--glass-bg-shell);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
-    backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
     border-color: var(--glass-border);
   }
   /* Blue hero card for the single most important number on a screen. */

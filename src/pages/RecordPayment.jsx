@@ -207,7 +207,7 @@ export function RecordPayment() {
                     Credit: {fmt(-entity.balance_owed)}
                   </p>
                 ) : (
-                  <p className="text-sm text-yellow-600 font-medium">
+                  <p className="text-sm text-blue-600 font-medium">
                     Balance owed: {fmt(entity.balance_owed ?? 0)}
                   </p>
                 )}
@@ -446,7 +446,7 @@ export function RecordPayment() {
             <p className="font-semibold text-gray-800">{c.name}</p>
             <div className="flex gap-4 text-xs text-gray-500 mt-0.5">
               {c.phone && <span>{c.phone}</span>}
-              <span className={c.balance_owed > 0 ? 'text-yellow-600 font-medium' : c.balance_owed < 0 ? 'text-green-600 font-medium' : ''}>
+              <span className={c.balance_owed > 0 ? 'text-blue-600 font-medium' : c.balance_owed < 0 ? 'text-green-600 font-medium' : ''}>
                 {c.balance_owed < 0 ? `Credit: ${fmt(-c.balance_owed)}` : `Balance: ${fmt(c.balance_owed ?? 0)}`}
               </span>
             </div>
@@ -471,7 +471,7 @@ export function RecordPayment() {
             <p className="font-semibold text-gray-800">{s.name}</p>
             <div className="flex gap-4 text-xs text-gray-500 mt-0.5">
               {s.phone && <span>{s.phone}</span>}
-              <span className={s.balance_owed > 0 ? 'text-yellow-600 font-medium' : 'text-green-600 font-medium'}>
+              <span className={s.balance_owed > 0 ? 'text-blue-600 font-medium' : 'text-green-600 font-medium'}>
                 {s.balance_owed > 0 ? `Balance: ${fmt(s.balance_owed)}` : '✓ Paid in full'}
               </span>
             </div>

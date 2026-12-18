@@ -31,12 +31,12 @@ export function AgingView({ data, entityLabel, balanceLabel, dateLabel }) {
   return (
     <div className="space-y-4">
       {/* ── Total outstanding ──────────────────────────── */}
-      <div className="bg-yellow-50 border border-yellow-100 rounded-xl p-4 text-center">
-        <p className="text-xs font-semibold text-yellow-600 uppercase tracking-wide">
+      <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 text-center">
+        <p className="text-xs font-semibold text-blue-600 uppercase tracking-wide">
           Total Outstanding
         </p>
-        <p className="text-3xl font-bold text-yellow-700 tabular-nums mt-1">{fmt(total)}</p>
-        <p className="text-sm text-yellow-600 mt-0.5">{rows.length} {entityLabel.toLowerCase()}{rows.length !== 1 ? 's' : ''}</p>
+        <p className="text-3xl font-bold text-blue-700 tabular-nums mt-1">{fmt(total)}</p>
+        <p className="text-sm text-blue-600 mt-0.5">{rows.length} {entityLabel.toLowerCase()}{rows.length !== 1 ? 's' : ''}</p>
       </div>
 
       {/* ── Aging buckets ──────────────────────────────── */}

@@ -5,6 +5,8 @@ import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { MoneyInput } from '../components/MoneyInput'
 import { newId, nowIso } from '../utils/format'
+import { isProductActive } from '../utils/productInfo'
+import { removeProduct } from '../db/productOps'
 
 const CATEGORIES = [
   'Engine Parts', 'Filters', 'Brakes', 'Suspension', 'Electrical',
@@ -75,7 +77,7 @@ export function ProductForm() {
             vehicle_models: p.vehicle_models ?? '',
             year_from: p.year_from ? String(p.year_from) : '',
             year_to: p.year_to ? String(p.year_to) : '',
-            active: p.active !== 0,
+            active: isProductActive(p),
           })
         }
       })
@@ -131,9 +133,12 @@ export function ProductForm() {
     }
   }
 
-  async function handleDelete() {
-    if (!window.confirm('Delete this product? This cannot be undone.')) return
-    await db.products.delete(id)
+  // "Remove" never deletes the row: it marks the product inactive like any other
+  // edit (new updated_at, synced = 0) so the removal reaches every device and past
+  // sales, invoices and reports keep the product. Re-activate it with the Active switch.
+  async function handleRemove() {
+    if (!window.confirm('Remove this product?\n\nThis hides the product from the sales screens. Past sales and invoices keep it.')) return
+    await removeProduct(id)
     navigate('/products')
   }
 
@@ -365,12 +370,12 @@ export function ProductForm() {
           {saving ? 'Saving…' : isEditing ? 'Save Changes' : 'Add Product'}
         </button>
 
-        {isEditing && (
+        {isEditing && form.active && (
           <button
-            onClick={handleDelete}
-            className="w-full text-red-600 hover:text-red-800 text-sm underline py-2"
+            onClick={handleRemove}
+            className="glass-btn w-full justify-center py-3 !rounded-xl text-red-700 hover:!bg-red-50/80 text-sm"
           >
-            Delete this product
+            Remove product
           </button>
         )}
       </div>

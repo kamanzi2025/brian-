@@ -170,7 +170,7 @@ export function Suppliers() {
                       Paid in full
                     </span>
                   ) : (
-                    <span className="text-sm font-bold text-yellow-600">
+                    <span className="text-sm font-bold text-blue-600">
                       Owe {fmt(s.balance_owed)}
                     </span>
                   )}

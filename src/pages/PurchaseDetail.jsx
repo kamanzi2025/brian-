@@ -8,7 +8,7 @@ const STATUS_LABELS = { paid: 'Paid', unpaid: 'Unpaid', partial: 'Partial' }
 const STATUS_COLORS = {
   paid: 'bg-green-100 text-green-700',
   unpaid: 'bg-red-100 text-red-700',
-  partial: 'bg-yellow-100 text-yellow-700',
+  partial: 'bg-blue-100 text-blue-700',
 }
 
 export function PurchaseDetail() {
@@ -111,8 +111,8 @@ export function PurchaseDetail() {
 
         {/* Supplier balance */}
         {supplier && (
-          <div className="bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3">
-            <p className="text-xs text-yellow-700 font-medium">
+          <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3">
+            <p className="text-xs text-blue-700 font-medium">
               Current balance owed to {supplier.name}:{' '}
               <span className="font-bold">{fmt(supplier.balance_owed ?? 0)}</span>
             </p>

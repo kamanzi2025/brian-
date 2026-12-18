@@ -41,19 +41,19 @@ export function CashFlow({ from, to }) {
         </div>
         <div
           className={`rounded-xl p-2 min-[400px]:p-3 ${
-            data.netFlow >= 0 ? 'bg-blue-50' : 'bg-yellow-50'
+            data.netFlow >= 0 ? 'bg-blue-50' : 'bg-blue-50'
           }`}
         >
           <p
             className={`text-xs font-medium ${
-              data.netFlow >= 0 ? 'text-blue-600' : 'text-yellow-600'
+              data.netFlow >= 0 ? 'text-blue-600' : 'text-blue-600'
             }`}
           >
             Net Flow
           </p>
           <p
             className={`whitespace-nowrap text-sm min-[400px]:text-lg font-bold tabular-nums mt-0.5 ${
-              data.netFlow >= 0 ? 'text-blue-700' : 'text-yellow-700'
+              data.netFlow >= 0 ? 'text-blue-700' : 'text-blue-700'
             }`}
           >
             {data.netFlow < 0 ? `(${fmtWhole(Math.abs(data.netFlow))})` : fmtWhole(data.netFlow)}

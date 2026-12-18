@@ -90,7 +90,7 @@ export function Customers() {
                 {c.phone && <p className="text-xs text-gray-500">{c.phone}</p>}
               </div>
               {c.balance_owed > 0 && (
-                <span className="text-sm font-bold text-yellow-600">Owes {fmt(c.balance_owed)}</span>
+                <span className="text-sm font-bold text-blue-600">Owes {fmt(c.balance_owed)}</span>
               )}
               {c.balance_owed < 0 && (
                 <span className="text-sm font-bold text-green-600">Credit {fmt(-c.balance_owed)}</span>

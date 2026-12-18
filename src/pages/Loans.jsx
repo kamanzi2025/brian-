@@ -99,14 +99,14 @@ export function Loans() {
         </div>
 
         {elsewhere.length > 0 && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 space-y-1">
-            <p className="text-sm font-semibold text-amber-800">Loan amounts found outside Loans</p>
-            <ul className="text-sm text-amber-700 list-disc pl-5">
+          <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 space-y-1">
+            <p className="text-sm font-semibold text-blue-800">Loan amounts found outside Loans</p>
+            <ul className="text-sm text-blue-700 list-disc pl-5">
               {elsewhere.slice(0, 6).map((it, i) => (
                 <li key={i}>{it.label} — {fmt(it.amount)}</li>
               ))}
             </ul>
-            <p className="text-xs text-amber-700">
+            <p className="text-xs text-blue-700">
               In months where a loan below applies, these are ignored in reports so nothing is
               counted twice. In other months they still count. Add the loan here, then set the{' '}
               <Link to="/fixed-expenses" className="underline">fixed Bank Loan</Link> to 0.
@@ -114,17 +114,15 @@ export function Loans() {
           </div>
         )}
 
-        {allLive.length > 0 && (
-          <ListSearch value={search} onChange={setSearch} placeholder="Search name, lender, amount…" />
-        )}
+        <ListSearch value={search} onChange={setSearch} placeholder="Search name, lender, amount…" />
 
-        <div className="glass-card divide-y divide-gray-50">
-          {loans === undefined && <p className="px-4 py-6 text-sm text-gray-400 text-center">Loading…</p>}
-          {loans && allLive.length === 0 && (
-            <p className="px-4 py-6 text-sm text-gray-400 text-center">No loans yet. Add one below.</p>
+        <div className="glass-card divide-y divide-blue-100/60">
+          {loans === undefined && <p className="px-4 py-6 text-sm text-gray-500 text-center">Loading…</p>}
+          {loans && allLive.length === 0 && !search && (
+            <p className="px-4 py-6 text-sm text-gray-500 text-center">No loans yet. Add one below.</p>
           )}
-          {loans && allLive.length > 0 && live.length === 0 && (
-            <p className="px-4 py-6 text-sm text-gray-400 text-center">No loans match your search.</p>
+          {loans && live.length === 0 && (allLive.length > 0 || search) && (
+            <p className="px-4 py-6 text-sm text-gray-500 text-center">No loans match your search.</p>
           )}
           {live.map((l) => {
             const ended = l.end_date && l.end_date < today
