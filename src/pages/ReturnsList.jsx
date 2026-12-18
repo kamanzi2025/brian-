@@ -5,6 +5,8 @@ import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { DateRangeFilter } from '../components/DateRangeFilter'
 import { fmt, today } from '../utils/format'
+import { ListSearch } from '../components/ListSearch'
+import { returnMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
 
 export function ReturnsList() {
@@ -23,7 +25,9 @@ export function ReturnsList() {
     [range.from, range.to]
   )
 
-  const totalReturned = (returns ?? []).reduce((s, r) => s + (r.total ?? 0), 0)
+  const [search, setSearch] = useState('')
+  const shown = (returns ?? []).filter((r) => returnMatches(search, r))
+  const totalReturned = shown.reduce((s, r) => s + (r.total ?? 0), 0)
 
   return (
     <Layout title="Returns" showBack>
@@ -32,10 +36,12 @@ export function ReturnsList() {
           <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />
         </section>
 
-        {(returns ?? []).length > 0 && (
+        <ListSearch value={search} onChange={setSearch} placeholder="Search reason, sale no., date, amount…" />
+
+        {shown.length > 0 && (
           <div className="bg-orange-50 rounded-xl border border-orange-100 px-4 py-3 flex items-center justify-between">
             <p className="text-sm text-orange-700 font-medium">
-              {returns.length} return{returns.length !== 1 ? 's' : ''}
+              {shown.length} return{shown.length !== 1 ? 's' : ''}
             </p>
             <p className="font-bold text-orange-900">{fmt(totalReturned)}</p>
           </div>
@@ -43,10 +49,10 @@ export function ReturnsList() {
 
         {returns === undefined ? (
           <p className="text-center text-gray-400 py-10">Loading…</p>
-        ) : returns.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">No returns in this period.</p>
+        ) : shown.length === 0 ? (
+          <p className="text-center text-gray-400 py-10">{search.trim() ? 'No returns match your search.' : 'No returns in this period.'}</p>
         ) : (
-          returns.map((ret) => (
+          shown.map((ret) => (
             <div
               key={ret.id}
               className="bg-white rounded-xl border border-gray-100 shadow-sm p-4"

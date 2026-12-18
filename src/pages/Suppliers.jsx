@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
+import { ListSearch } from '../components/ListSearch'
+import { personMatches } from '../utils/search'
 import { fmt, newId, nowIso } from '../utils/format'
 
 const inputCls =
@@ -113,6 +115,8 @@ export function Suppliers() {
   const [editing, setEditing] = useState(null)
 
   const suppliers = useLiveQuery(() => db.suppliers.orderBy('name').toArray(), [])
+  const [search, setSearch] = useState('')
+  const shown = (suppliers ?? []).filter((s) => personMatches(search, s))
 
   async function saveSupplier(data) {
     await db.suppliers.put(data)
@@ -140,7 +144,9 @@ export function Suppliers() {
           />
         )}
 
-        {(suppliers ?? []).map((s) => {
+        <ListSearch value={search} onChange={setSearch} placeholder="Search name, phone, amount…" />
+
+        {shown.map((s) => {
           const paidInFull = (s.balance_owed ?? 0) === 0
           return (
             <button
@@ -179,6 +185,9 @@ export function Suppliers() {
 
         {(suppliers ?? []).length === 0 && !showForm && (
           <p className="text-center text-gray-400 py-10 text-sm">No suppliers yet. Tap + Add.</p>
+        )}
+        {(suppliers ?? []).length > 0 && shown.length === 0 && (
+          <p className="text-center text-gray-400 py-10 text-sm">No suppliers match your search.</p>
         )}
       </div>
     </Layout>

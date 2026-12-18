@@ -5,6 +5,8 @@ import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { DateRangeFilter } from '../components/DateRangeFilter'
 import { fmt, today } from '../utils/format'
+import { ListSearch } from '../components/ListSearch'
+import { purchaseMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
 
 const STATUS_LABELS = {
@@ -24,6 +26,7 @@ export function PurchaseList() {
   const defaultFrom = addDays(today(), -29)
   const [range, setRange] = useState({ from: defaultFrom, to: today() })
   const [statusFilter, setStatusFilter] = useState('all')
+  const [search, setSearch] = useState('')
 
   const purchases = useLiveQuery(
     () =>
@@ -39,10 +42,9 @@ export function PurchaseList() {
   const suppliers = useLiveQuery(() => db.suppliers.toArray(), [])
   const supplierMap = Object.fromEntries((suppliers ?? []).map((s) => [s.id, s.name]))
 
-  const filtered =
-    statusFilter === 'all'
-      ? (purchases ?? [])
-      : (purchases ?? []).filter((p) => p.payment_status === statusFilter)
+  const filtered = (purchases ?? [])
+    .filter((p) => statusFilter === 'all' || p.payment_status === statusFilter)
+    .filter((p) => purchaseMatches(search, p, supplierMap[p.supplier_id] ?? 'Unknown supplier'))
 
   const grandTotal = filtered.reduce((s, p) => s + (p.total ?? 0), 0)
 
@@ -52,6 +54,8 @@ export function PurchaseList() {
         <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
           <DateRangeFilter from={range.from} to={range.to} onChange={setRange} />
         </section>
+
+        <ListSearch value={search} onChange={setSearch} placeholder="Search supplier, date, amount…" />
 
         {/* Status filter pills */}
         <div className="flex gap-2 overflow-x-auto pb-1">
@@ -82,7 +86,7 @@ export function PurchaseList() {
         {purchases === undefined ? (
           <p className="text-center text-gray-400 py-10">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">No purchases in this period.</p>
+          <p className="text-center text-gray-400 py-10">{search.trim() ? 'No purchases match your search.' : 'No purchases in this period.'}</p>
         ) : (
           filtered.map((purchase) => (
             <button

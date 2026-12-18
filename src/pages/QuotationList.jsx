@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
+import { ListSearch } from '../components/ListSearch'
+import { quotationMatches } from '../utils/search'
 import { fmt } from '../utils/format'
 
 const STATUS_LABELS = {
@@ -22,6 +24,7 @@ const STATUS_COLORS = {
 export function QuotationList() {
   const navigate = useNavigate()
   const [statusFilter, setStatusFilter] = useState('all')
+  const [search, setSearch] = useState('')
 
   const quotations = useLiveQuery(
     () => db.quotations.orderBy('date').reverse().toArray(),
@@ -30,14 +33,15 @@ export function QuotationList() {
   const customers = useLiveQuery(() => db.customers.toArray(), [])
   const customerMap = Object.fromEntries((customers ?? []).map((c) => [c.id, c.name]))
 
-  const filtered =
-    statusFilter === 'all'
-      ? (quotations ?? [])
-      : (quotations ?? []).filter((q) => q.status === statusFilter)
+  const filtered = (quotations ?? [])
+    .filter((q) => statusFilter === 'all' || q.status === statusFilter)
+    .filter((q) => quotationMatches(search, q, customerMap[q.customer_id] ?? 'Walk-in'))
 
   return (
     <Layout title="Quotations" showBack>
       <div className="space-y-4 pb-4">
+        <ListSearch value={search} onChange={setSearch} placeholder="Search customer, date, amount…" />
+
         {/* Status filter */}
         <div className="flex gap-2 overflow-x-auto pb-1">
           {['all', 'draft', 'sent', 'converted', 'expired'].map((s) => (
@@ -59,7 +63,7 @@ export function QuotationList() {
         {quotations === undefined ? (
           <p className="text-center text-gray-400 py-10">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-gray-400 py-10">No quotations found.</p>
+          <p className="text-center text-gray-400 py-10">{search.trim() ? 'No quotations match your search.' : 'No quotations found.'}</p>
         ) : (
           filtered.map((q) => (
             <button

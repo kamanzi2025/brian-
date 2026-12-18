@@ -3,6 +3,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db/db'
 import { Layout } from '../components/Layout'
 import { MoneyInput } from '../components/MoneyInput'
+import { ListSearch } from '../components/ListSearch'
+import { personMatches } from '../utils/search'
 import { fmt, newId, nowIso } from '../utils/format'
 
 const inputCls =
@@ -47,6 +49,8 @@ export function Customers() {
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState(null)
   const customers = useLiveQuery(() => db.customers.orderBy('name').toArray(), [])
+  const [search, setSearch] = useState('')
+  const shown = (customers ?? []).filter((c) => personMatches(search, c))
 
   async function saveCustomer(data) {
     await db.customers.put(data)
@@ -73,7 +77,8 @@ export function Customers() {
             onCancel={() => { setShowForm(false); setEditing(null) }}
           />
         )}
-        {(customers ?? []).map((c) => (
+        <ListSearch value={search} onChange={setSearch} placeholder="Search name, phone, amount…" />
+        {shown.map((c) => (
           <button
             key={c.id}
             onClick={() => { setEditing(c); setShowForm(true) }}
@@ -95,6 +100,9 @@ export function Customers() {
         ))}
         {(customers ?? []).length === 0 && !showForm && (
           <p className="text-center text-gray-400 py-10 text-sm">No customers yet. Tap + Add.</p>
+        )}
+        {(customers ?? []).length > 0 && shown.length === 0 && (
+          <p className="text-center text-gray-400 py-10 text-sm">No customers match your search.</p>
         )}
       </div>
     </Layout>

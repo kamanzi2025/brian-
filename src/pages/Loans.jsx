@@ -7,6 +7,8 @@ import { newId, nowIso } from '../utils/format'
 import { todayKigali, lastDayOfMonth, formatCalendarDate } from '../utils/dates'
 import { pickFixedConfig } from '../db/fixedConfig'
 import { MoneyInput } from '../components/MoneyInput'
+import { ListSearch } from '../components/ListSearch'
+import { loanMatches } from '../utils/search'
 import { findLoanLikeItems } from '../reports/loans'
 
 const inputCls =
@@ -29,7 +31,9 @@ export function Loans() {
   const [error, setError] = useState('')
   const set = (k, v) => setForm((p) => ({ ...p, [k]: v }))
 
-  const live = (loans ?? []).filter((l) => !l.deleted)
+  const [search, setSearch] = useState('')
+  const allLive = (loans ?? []).filter((l) => !l.deleted)
+  const live = allLive.filter((l) => loanMatches(search, l))
     .sort((a, b) => a.start_date.localeCompare(b.start_date))
   const today = todayKigali()
 
@@ -111,10 +115,17 @@ export function Loans() {
           </div>
         )}
 
+        {allLive.length > 0 && (
+          <ListSearch value={search} onChange={setSearch} placeholder="Search name, lender, amount…" />
+        )}
+
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-50">
           {loans === undefined && <p className="px-4 py-6 text-sm text-gray-400 text-center">Loading…</p>}
-          {loans && live.length === 0 && (
+          {loans && allLive.length === 0 && (
             <p className="px-4 py-6 text-sm text-gray-400 text-center">No loans yet. Add one below.</p>
+          )}
+          {loans && allLive.length > 0 && live.length === 0 && (
+            <p className="px-4 py-6 text-sm text-gray-400 text-center">No loans match your search.</p>
           )}
           {live.map((l) => {
             const ended = l.end_date && l.end_date < today
