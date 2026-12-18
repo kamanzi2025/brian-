@@ -39,8 +39,8 @@ export function MoneyInput({ value, onChange, allowNegative = false, className =
     pasted.current = false
     dotAt.current = edit.dotAt
     if (edit.ignore) {
-      // A digit after the dot: drop it and put the caret back where it was.
-      caret.current = edit.dotAt
+      // A digit after the dot, or a letter/symbol: drop it and keep the previous value.
+      caret.current = edit.dotAt ?? shown.replace(/\D/g, '').length
       bump((n) => n + 1)
       return
     }

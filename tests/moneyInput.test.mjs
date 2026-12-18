@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { rmbToRwf, parseMoney, formatMoneyInput, digitsBefore, caretAfterDigits, applyMoneyEdit } from '../src/utils/moneyInput.js'
+import { rmbToRwf, parseMoney, formatMoneyInput, digitsBefore, caretAfterDigits, applyMoneyEdit, insertedText } from '../src/utils/moneyInput.js'
 
 describe('parseMoney', () => {
   it('typed and pasted whole numbers', () => {
@@ -155,5 +155,55 @@ describe('MoneyInput keystrokes (decimal part is dropped, never added)', () => {
   it('plain typing without any dot is unchanged', () => {
     assert.equal(box().type('15000').value, 15000)
     assert.equal(box().type('1234567').shown, '1,234,567')
+  })
+})
+
+describe('MoneyInput ignores invalid characters', () => {
+  // The user selects the whole value and types over it: the box reports just the new text.
+  it('insertedText finds what was added', () => {
+    assert.equal(insertedText('13,500', 'a'), 'a')
+    assert.equal(insertedText('13,500', '13,5x00'), 'x')
+    assert.equal(insertedText('13,500', '13,50'), '')
+    assert.equal(insertedText('13,500', ''), '')
+  })
+  it('selecting everything and typing a letter keeps the previous value', () => {
+    const b = box().type('13500')
+    const r = applyMoneyEdit({ text: 'a', shown: b.shown, caretDigits: 0, dotAt: null })
+    assert.equal(r.ignore, true)
+    assert.equal(r.value, 13500)
+  })
+  it('a symbol typed over the selection is ignored too', () => {
+    for (const ch of ['x', '#', ' ', '/', '+']) {
+      const r = applyMoneyEdit({ text: ch, shown: '13,500', caretDigits: 0, dotAt: null })
+      assert.equal(r.ignore, true, ch)
+      assert.equal(r.value, 13500)
+    }
+  })
+  it('a letter in the middle of the number is ignored', () => {
+    const r = applyMoneyEdit({ text: '13,5x00', shown: '13,500', caretDigits: 3, dotAt: null })
+    assert.equal(r.ignore, true)
+    assert.equal(r.value, 13500)
+  })
+  it('a pasted block of letters is ignored, but "12abc" keeps its digits', () => {
+    assert.equal(applyMoneyEdit({ text: 'abc', shown: '13,500', caretDigits: 0, pasted: true }).ignore, true)
+    const r = applyMoneyEdit({ text: '12abc', shown: '13,500', caretDigits: 5, pasted: true })
+    assert.equal(r.ignore, false)
+    assert.equal(r.value, 12)
+  })
+  it('a digit typed over the selection replaces the value; backspace still empties it', () => {
+    assert.equal(applyMoneyEdit({ text: '7', shown: '13,500', caretDigits: 1 }).value, 7)
+    const del = applyMoneyEdit({ text: '', shown: '13,500', caretDigits: 0 })
+    assert.equal(del.ignore, false)
+    assert.equal(del.value, '')
+  })
+  it('a minus sign is only valid when negatives are allowed', () => {
+    assert.equal(applyMoneyEdit({ text: '-', shown: '5', caretDigits: 0, allowNegative: false }).ignore, true)
+    assert.equal(applyMoneyEdit({ text: '-', shown: '5', caretDigits: 0, allowNegative: true }).ignore, false)
+  })
+  it('letters never change the amount while typing digits', () => {
+    const b = box().type('13')
+    b.type('a')
+    b.type('500')
+    assert.equal(b.value, 13500)
   })
 })

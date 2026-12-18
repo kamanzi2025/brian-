@@ -19,6 +19,16 @@ export function parseMoney(raw, { allowNegative = false } = {}) {
   return negative && n !== 0 ? -n : n
 }
 
+/** The text that was inserted when `before` became `after` (common start and end removed). */
+export function insertedText(before, after) {
+  let start = 0
+  const max = Math.min(before.length, after.length)
+  while (start < max && before[start] === after[start]) start++
+  let end = 0
+  while (end < max - start && before[before.length - 1 - end] === after[after.length - 1 - end]) end++
+  return after.slice(start, after.length - end)
+}
+
 /**
  * One edit of a money box, as a pure function (the component feeds it every change event).
  *
@@ -38,6 +48,14 @@ export function parseMoney(raw, { allowNegative = false } = {}) {
 export function applyMoneyEdit({ text, shown, caretDigits, dotAt = null, pasted = false, allowNegative = false }) {
   const parse = (t) => parseMoney(t, { allowNegative })
   const countDigits = (t) => t.replace(/\D/g, '').length
+  // Characters this edit INSERTED (what is new compared with what the box showed).
+  // Only letters/symbols that no money box accepts are rejected: the box keeps its value.
+  // Deleting (backspace, cut) inserts nothing, so it is never rejected.
+  const inserted = insertedText(shown, text)
+  const accepted = allowNegative ? /[\d.,-]/ : /[\d.,]/
+  if (inserted !== '' && !accepted.test(inserted)) {
+    return { value: parse(shown), dotAt, ignore: true }
+  }
   // Pasted (or any multi-character change): parse it whole; everything after a "." is dropped.
   if (pasted || Math.abs(text.length - shown.length) > 1) {
     return { value: parse(text), dotAt: null, ignore: false }

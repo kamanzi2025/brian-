@@ -16,10 +16,10 @@ export const invoiceNumber = (sale) => String(sale?.id ?? '').slice(0, 8).toUppe
 // Order matters little: pages whose name/alias matches best are shown first.
 export const SEARCH_PAGES = [
   { name: 'Home', path: '/', aliases: ['home', 'dashboard', 'overview', 'today'] },
-  { name: 'Stock / Products', path: '/products', aliases: ['stock', 'inventory', 'parts', 'part', 'products', 'product', 'items', 'item', 'spare', 'import', 'csv', 'excel', 'catalog'] },
+  { name: 'Stock / Products', path: '/products', aliases: ['stock', 'inventory', 'parts', 'part', 'products', 'product', 'items', 'item', 'spare', 'import', 'csv', 'excel', 'upload', 'catalog'] },
   { name: 'New Sale', path: '/sales/new', aliases: ['new sale', 'sell', 'make sale', 'checkout', 'cart'] },
   { name: 'New Purchase', path: '/purchases/new', aliases: ['new purchase', 'buy', 'buying', 'order', 'restock'] },
-  { name: 'More', path: '/more', aliases: ['menu', 'settings', 'backup', 'export', 'restore'] },
+  { name: 'More', path: '/more', aliases: ['menu', 'settings', 'backup', 'export', 'restore', 'import', 'upload'] },
   { name: 'Add Expense', path: '/expenses/new', aliases: ['new expense', 'add expense', 'record expense', 'spend'] },
   { name: 'Record Payment', path: '/payments/new', aliases: ['new payment', 'pay', 'paying', 'receive payment', 'collect'] },
   { name: 'Sales History', path: '/sales', aliases: ['sales', 'sale', 'invoice', 'invoices', 'receipt', 'receipts', 'sold', 'history', 'bills'] },

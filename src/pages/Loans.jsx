@@ -115,16 +115,14 @@ export function Loans() {
           </div>
         )}
 
-        {allLive.length > 0 && (
-          <ListSearch value={search} onChange={setSearch} placeholder="Search name, lender, amount…" />
-        )}
+        <ListSearch value={search} onChange={setSearch} placeholder="Search name, lender, amount…" />
 
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-50">
           {loans === undefined && <p className="px-4 py-6 text-sm text-gray-400 text-center">Loading…</p>}
-          {loans && allLive.length === 0 && (
+          {loans && allLive.length === 0 && !search && (
             <p className="px-4 py-6 text-sm text-gray-400 text-center">No loans yet. Add one below.</p>
           )}
-          {loans && allLive.length > 0 && live.length === 0 && (
+          {loans && live.length === 0 && (allLive.length > 0 || search) && (
             <p className="px-4 py-6 text-sm text-gray-400 text-center">No loans match your search.</p>
           )}
           {live.map((l) => {

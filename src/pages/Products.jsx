@@ -6,6 +6,7 @@ import { Layout } from '../components/Layout'
 import { fmt } from '../utils/format'
 import { ProductImportModal } from '../components/ProductImportModal'
 import { ProductInfo } from '../components/ProductInfo'
+import { ListSearch } from '../components/ListSearch'
 import { isProductActive } from '../utils/productInfo'
 
 function totalQty(p) {
@@ -101,12 +102,7 @@ export function Products() {
     <Layout title="Inventory" action={headerActions}>
       <div className="space-y-3">
         {/* Search */}
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search name, SKU, part number, category…"
-          className="w-full border border-gray-300 bg-white rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+        <ListSearch value={query} onChange={setQuery} placeholder="Search name, SKU, part number, category…" />
 
         {/* Filter tabs + view toggle */}
         <div className="flex gap-2 items-center flex-wrap">
