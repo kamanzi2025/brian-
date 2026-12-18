@@ -7,6 +7,7 @@ import { fmt, today } from '../utils/format'
 import { ListSearch } from '../components/ListSearch'
 import { paymentMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
+import { sortPaymentsNewestFirst } from '../utils/sortNewest'
 
 const METHOD_LABELS = {
   cash: 'Cash',
@@ -27,9 +28,8 @@ export function PaymentList() {
         .where('date')
         .between(range.from, range.to, true, true)
         .filter((p) => !p.deleted)
-        .reverse()
-        .sortBy('date')
-        .then((rows) => rows.reverse()),
+        .toArray()
+        .then(sortPaymentsNewestFirst),
     [range.from, range.to]
   )
 

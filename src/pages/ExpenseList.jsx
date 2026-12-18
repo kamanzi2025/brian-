@@ -8,6 +8,7 @@ import { fmt, today } from '../utils/format'
 import { ListSearch } from '../components/ListSearch'
 import { expenseMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
+import { sortExpensesNewestFirst } from '../utils/sortNewest'
 
 export function ExpenseList() {
   const navigate = useNavigate()
@@ -21,9 +22,8 @@ export function ExpenseList() {
       db.expenses
         .where('date')
         .between(range.from, range.to, true, true)
-        .reverse()
-        .sortBy('date')
-        .then((rows) => rows.reverse()),
+        .toArray()
+        .then(sortExpensesNewestFirst),
     [range.from, range.to]
   )
 

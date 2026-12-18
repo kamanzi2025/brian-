@@ -8,6 +8,7 @@ import { fmt, today } from '../utils/format'
 import { ListSearch } from '../components/ListSearch'
 import { returnMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
+import { sortReturnsNewestFirst } from '../utils/sortNewest'
 
 export function ReturnsList() {
   const navigate = useNavigate()
@@ -19,9 +20,8 @@ export function ReturnsList() {
       db.returns
         .where('date')
         .between(range.from, range.to, true, true)
-        .reverse()
-        .sortBy('date')
-        .then((rows) => rows.reverse()),
+        .toArray()
+        .then(sortReturnsNewestFirst),
     [range.from, range.to]
   )
 

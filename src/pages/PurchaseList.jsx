@@ -8,6 +8,7 @@ import { fmt, today } from '../utils/format'
 import { ListSearch } from '../components/ListSearch'
 import { purchaseMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
+import { sortPurchasesNewestFirst } from '../utils/sortNewest'
 
 const STATUS_LABELS = {
   paid: 'Paid',
@@ -33,9 +34,8 @@ export function PurchaseList() {
       db.purchases
         .where('date')
         .between(range.from, range.to, true, true)
-        .reverse()
-        .sortBy('date')
-        .then((rows) => rows.reverse()),
+        .toArray()
+        .then(sortPurchasesNewestFirst),
     [range.from, range.to]
   )
 
