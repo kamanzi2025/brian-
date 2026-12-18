@@ -8,6 +8,7 @@ import { fmt, today } from '../utils/format'
 import { ListSearch } from '../components/ListSearch'
 import { saleMatches } from '../utils/search'
 import { addDays } from '../utils/dates'
+import { sortSalesNewestFirst } from '../utils/sortSales'
 
 const METHOD_LABELS = {
   cash: 'Cash',
@@ -27,9 +28,8 @@ export function SalesList() {
       db.sales
         .where('date')
         .between(range.from, range.to, true, true)
-        .reverse()
-        .sortBy('date')
-        .then((rows) => rows.reverse()),
+        .toArray()
+        .then(sortSalesNewestFirst),
     [range.from, range.to]
   )
 
