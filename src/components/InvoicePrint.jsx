@@ -19,34 +19,16 @@ import { fmtExact as fmt } from '../utils/format'
 export function InvoicePrint({ sale, items, customer, onClose }) {
   const businessName = 'AutoParts Store Manager'
 
-  function buildText() {
-    const lines = []
-    lines.push(businessName)
-    lines.push('─'.repeat(36))
-    lines.push(`Invoice: ${sale.id.slice(0, 8).toUpperCase()}`)
-    lines.push(`Date:    ${sale.date}`)
-    if (customer) lines.push(`To:      ${customer.name}`)
-    if (sale.salesman_name) lines.push(`Sales:   ${sale.salesman_name}`)
-    if (sale.delivery_address) lines.push(`Deliver: ${sale.delivery_address}`)
-    lines.push('─'.repeat(36))
-    items.forEach((item) => {
-      lines.push(item.part_number ? `${item.product_name} [${item.part_number}]` : `${item.product_name}`)
-      if (item.description) lines.push(`  ${item.description}`)
-      lines.push(`  ${item.quantity} x ${fmt(item.unit_price)} = ${fmt(item.subtotal)}`)
-    })
-    lines.push('─'.repeat(36))
-    lines.push(`Subtotal:  ${fmt(sale.subtotal)}`)
-    if (sale.vat_amount > 0) lines.push(`VAT (18%): ${fmt(sale.vat_amount)}`)
-    lines.push(`TOTAL:     ${fmt(sale.total)}`)
-    lines.push('─'.repeat(36))
-    lines.push(`Payment:   ${sale.payment_method?.replace('_', ' ') ?? '—'}`)
-    if (sale.voided) lines.push('** VOID **')
-    return lines.join('\n')
-  }
-
-  const encodedText = encodeURIComponent(buildText())
-
+  // The print dialog proposes the page title as the PDF file name, so the title is the
+  // invoice number while the dialog is open ("Invoice D2E5A7C1") and is restored afterwards.
   function handlePrint() {
+    const originalTitle = document.title
+    const restoreTitle = () => {
+      document.title = originalTitle
+      window.removeEventListener('afterprint', restoreTitle)
+    }
+    document.title = `Invoice ${sale.id.slice(0, 8).toUpperCase()}`
+    window.addEventListener('afterprint', restoreTitle)
     window.print()
   }
 
@@ -201,31 +183,15 @@ export function InvoicePrint({ sale, items, customer, onClose }) {
               </p>
             </div>
 
-            {/* Action buttons */}
-            <div className="grid grid-cols-3 gap-2 no-print pt-1">
+            {/* Action button: the browser's print dialog also offers "Save as PDF" */}
+            <div className="no-print pt-1">
               <button
                 onClick={handlePrint}
-                className="flex flex-col items-center gap-1 py-3 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-xs font-medium"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 text-sm font-semibold"
               >
                 <span className="text-lg">🖨️</span>
-                Print A4
+                Print / Save as PDF
               </button>
-              <a
-                href={`https://wa.me/?text=${encodedText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-1 py-3 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-xs font-medium"
-              >
-                <span className="text-lg">💬</span>
-                WhatsApp
-              </a>
-              <a
-                href={`mailto:?subject=Invoice ${sale.id.slice(0, 8).toUpperCase()}&body=${encodedText}`}
-                className="flex flex-col items-center gap-1 py-3 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-xs font-medium"
-              >
-                <span className="text-lg">✉️</span>
-                Email
-              </a>
             </div>
           </div>
         </div>

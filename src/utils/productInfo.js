@@ -25,13 +25,6 @@ export function description(p) {
   return p?.description?.trim() || ''
 }
 
-// Single-line label for plain-text receipts (WhatsApp / email).
-export function productTextLabel(p, fallbackName = 'Unknown product') {
-  const name = p?.name ?? fallbackName
-  const pn = partNumber(p)
-  return pn ? `${name} [${pn}]` : name
-}
-
 // Fields the product pickers search on.
 export const PRODUCT_SEARCH_KEYS = ['name', 'sku', 'oem_number', 'description']
 
