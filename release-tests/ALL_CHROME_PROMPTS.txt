@@ -1,0 +1,1178 @@
+===== FILE: 01_home_and_navigation.md =====
+# 01. Home and navigation: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Home and navigation**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+## A. Home (Dashboard): every card, link and counter
+Open `localhost:5176/#/` (Home).
+
+| # | Control / step | Expected result |
+|---|---|---|
+| H1 | Hero card "Today's Sales" | Shows the total of today's non-voided sales (subtotals, VAT excluded). The seed has no sale today, so it shows **0**. |
+| H2 | "vs yesterday" line / % badge | Yesterday (17 Dec) has no sale, so there is no % badge (never "Infinity%" or "NaN%"). |
+| H3 | Card "Gross Margin" | **34.1%** (last 30 days: revenue 607,000, cost 400,000, so 207,000 / 607,000). It must not be "..." once loaded. |
+| H4 | Card "Receivables" | **0** (no customer owes anything). Click it: opens **Reports**. Go back. |
+| H5 | Card "Store Stock" | **77** (11 + 5 + 29 + 11 + 19 + 2). Click it: opens **Inventory**. Go back. |
+| H6 | Card "Warehouse" | **43** (10 + 5 + 20 + 6 + 0 + 2). Click it: opens **Inventory**. Go back. |
+| H7 | Search box "Search invoices, parts, customers…" | Click it: opens the **Search** page (title "Search"). Go back. |
+| H8 | Section "Quick Actions", button **New Sale** | Opens the New Sale screen. Go back (browser Back or the back arrow). |
+| H9 | Quick Actions, button **New Quotation** | Opens New Quotation. Go back. |
+| H10 | Quick Actions, button **New Purchase** | Opens New Purchase. Go back. |
+| H11 | Quick Actions, button **Add Expense** | Opens Add Expense. Go back. |
+| H12 | Counter **Products** | Shows **6**. Click: opens Inventory. Go back. |
+| H13 | Counter **Customers** | Shows **2**. Click: opens Customers. Go back. |
+| H14 | Counter **Sales** | Shows **14** (voided sales are counted too). Click: opens Sales. Go back. |
+| H15 | Yellow banner "N change(s) not yet synced" | NOT shown on a freshly reset, synced app. |
+| H16 | Yellow box "N products running low" | NOT shown (no seed product is at or below its reorder level). |
+| H17 | Button **Sign out** (top right) | Is visible. **DO NOT CLICK IT** (it would need a password to get back). Mark BY HAND. |
+| H18 | Loading state | Reload the page: counters may briefly show "…" and then the real numbers (never a flash of 0 that stays). |
+
+## B. Navigation: phone layout (window narrower than 1024 px)
+If you cannot make the window narrower than 1024 px, mark N1 to N8 as BY HAND.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| N1 | Bottom bar shows five items | **Home, Stock, New Sale (round button), Purchase, More**. |
+| N2 | Tap **Stock** | Opens **Inventory**; "Stock" is highlighted. |
+| N3 | Tap **New Sale** | Opens **New Sale**. |
+| N4 | Tap **Purchase** | Opens the **New Purchase** form (not the list). |
+| N5 | Tap **More** | Opens **More**; "More" highlighted. |
+| N6 | Tap **Home** | Opens Home; "Home" is highlighted only on Home. |
+| N7 | The bottom bar does not cover the last item or the Save button on any page you visit | No overlap. |
+| N8 | No horizontal page scroll on Home, Inventory, New Sale, More at about 360-390 px width | No sideways scrolling of the whole page. |
+
+## C. Navigation: laptop layout (window 1024 px or wider)
+If you cannot make the window that wide, mark N9 to N14 as BY HAND.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| N9 | A left sidebar titled "AutoParts / Store Manager" | Visible; the bottom bar is gone. |
+| N10 | Group **Sell**: Dashboard, New Sale, Sales, Quotations, Returns | Each opens its page; titles: Home, New Sale, Sales, Quotations, Returns. |
+| N11 | Group **Stock**: Inventory, Stock Transfer, Purchases, Suppliers | Each opens its page; titles: Inventory, Stock Transfer, Purchases, Suppliers. |
+| N12 | Group **Money**: Customers, Payments, Expenses, Fixed Expenses, Reports | Titles: Customers, Payments, Expenses, Fixed Monthly Expenses, Reports. |
+| N13 | Group **Settings**: More | Opens More. There is NO "Loans" entry in the sidebar (Loans is reached from More). |
+| N14 | The current page is highlighted; on **New Sale** the entry "Sales" is NOT highlighted | Correct highlight. |
+
+## D. Navigation: every screen
+| # | Control / step | Expected result |
+|---|---|---|
+| N15 | Header back arrow (label "Go back") on Inventory > Add (+ Add), Sale Detail, Loans, Fixed Monthly Expenses | Goes back to the previous screen. |
+| N16 | Header search icon (label "Search") on a list page | Opens the Search page. |
+| N17 | Open More, scroll down, click **Reports** | Reports opens **scrolled to the top** (the title and tabs are visible without scrolling). Repeat with **Loans** and **Fixed Monthly Expenses**. |
+| N18 | Type `localhost:5176/#/abc` in the address bar | Redirects to Home. |
+| N19 | Deep link `localhost:5176/#/sales` | Opens the Sales list (signed in). |
+| N20 | Browser Back and Forward buttons after visiting 3 screens | Move through the same screens; no blank page. |
+| N21 | Reload on `#/reports` | Reports reopens (not Home). |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 02_new_sale.md =====
+# 02. New Sale: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **New Sale**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file CREATES 3 sales and 1 customer. After it, the P&L baseline is no longer the seed baseline (run RESET_TEST_DB.sql before the next file).
+
+## Preparation
+Open **Customers > + Add**, enter Name `TEST Btn Customer`, Credit limit `20000`, press **Save**. It must appear in the list with no "Owes". (Needed for the credit sale below, so no seed customer is changed.)
+
+## A. Customer, salesman, delivery
+Open **New Sale** (`#/sales/new`, or the round New Sale button).
+
+| # | Control / step | Expected result |
+|---|---|---|
+| S1 | Customer line | Reads "Walk-in customer — tap to assign →". |
+| S2 | Click it | A picker "Select Customer" opens with the search box "Search name or phone…" focused. |
+| S3 | Type `customer two` | Only "TEST Customer Two" is listed (no "Owes" text). Clear the box: both seed customers and "TEST Btn Customer" are listed. |
+| S4 | Type `+250 700 000 001` (phone) | Finds "TEST Customer One". |
+| S5 | Click outside the picker, or its close button | Picker closes, customer still Walk-in. |
+| S6 | Open the picker again, choose **TEST Btn Customer** | Customer line shows the name (and phone if any) and a **Remove** link. |
+| S7 | Click **Remove** | Back to "Walk-in customer — tap to assign →". |
+| S8 | Field **Salesman Name** (placeholder "e.g. John") | Accepts text. Type `TEST Btn`. |
+| S9 | Field **Delivery Address** (placeholder "Leave blank if customer collects") | Accepts text; leave empty for now. |
+
+## B. Price type and VAT
+| # | Control / step | Expected result |
+|---|---|---|
+| S10 | **Selling Price Type**: buttons **Retail Price** and **Wholesale Price** | Retail is selected by default. |
+| S11 | **VAT**: buttons **Include VAT** and **No VAT** | "Include VAT" selected by default; text says 18% added. |
+
+## C. Adding products (picker and part numbers)
+| # | Control / step | Expected result |
+|---|---|---|
+| S12 | **Items** with "No items yet." then **+ Add Product** | Picker "Select Product" opens; search box placeholder "Search name, part number or description…". |
+| S13 | Type `brake` | **Two** rows named "Brake pads": one with part number `TEST-BP-1001` (retail 15,000), one with `TEST-BP-2002` (retail 14,000), each with its description ("front axle, ceramic (brand A)" / "semi-metallic (brand B)") and stock. |
+| S14 | Clear, type `TEST-BP-2002` | Only the second Brake pads row. |
+| S15 | Clear, type `bp-1001` (lower case) | Finds the first Brake pads row. |
+| S16 | Clear, type `semi-metallic` (description) | Finds the second Brake pads row. |
+| S17 | Clear, type `wiper` | "TEST Wiper blades" shows the italic text **No part number**. |
+| S18 | Type `zzzzzz` | Message "No products found. Add some from the Inventory page." |
+| S19 | Clear, click **TEST Wiper blades** | The picker closes; one line appears with name, "No part number", "Retail: 6,000 · Wholesale: 5,000", and "19 in store". |
+| S20 | **+ Add Product** again, click **TEST Wiper blades** again | Quantity of the SAME line goes to 2 (no second line). |
+
+## D. Quantity and price on a line (use the Wiper blades line)
+| # | Control / step | Expected result |
+|---|---|---|
+| S21 | Quantity buttons **+** and **-** | + raises, - lowers; - stops at 1. Set it back to 2. |
+| S22 | Type 0 in the quantity box | Becomes 1 (never 0). Set it back to 2. |
+| S23 | Line total | 2 x 6,000 = **12,000**. |
+| S24 | Edit the unit price to `5000` | The price box turns amber, line total **10,000**, and a link **Reset to retail price (6,000)** appears. |
+| S25 | Click the **Reset to retail price (6,000)** link | Price back to 6,000, amber style gone, total 12,000. |
+| S26 | Type a letter (for example `a`) into the price box while a number is shown | The letter is ignored; the value does not change. |
+| S27 | Totals area with **Include VAT** | Subtotal **12,000**, VAT (18%) **2,160**, **Total 14,160**. |
+| S28 | Click **No VAT** | VAT line disappears; Total **12,000**. Click **Include VAT** again: 14,160. |
+
+## E. Retail / wholesale switch
+| # | Control / step | Expected result |
+|---|---|---|
+| S29 | Add **TEST Oil filter** (search `oil`). Click **Wholesale Price** | The Oil filter line price becomes 3,500; Wiper blades becomes 5,000 (neither was hand-edited). |
+| S30 | Edit the Oil filter price by hand to `3600`, then click **Retail Price** | Wiper blades back to 6,000; the hand-edited Oil filter stays 3,600. |
+| S31 | Remove the Oil filter line with its **x** | Only the Wiper line remains; totals back to 12,000 / 2,160 / 14,160. |
+
+## F. Stock checks (do NOT save these)
+| # | Control / step | Expected result |
+|---|---|---|
+| S32 | Add **TEST Car battery 60Ah** (store stock 2). Set quantity 3 | The line turns red: "Only 2 in store — transfer from warehouse first". A red notice says some items exceed store stock. **Confirm Sale** is disabled. |
+| S33 | Set quantity 2 | Red state gone; Confirm Sale enabled again. |
+| S34 | Remove the battery line with its **x** | Only the Wiper line remains. |
+
+## G. Payment method, credit limit, saving
+| # | Control / step | Expected result |
+|---|---|---|
+| S35 | **Payment Method** buttons | **Cash** (default), **Mobile Money**, **On Credit**. |
+| S36 | Click **On Credit** with Walk-in | The customer picker opens by itself, or the text "⚠ Select a customer above for a credit sale." shows. Close the picker without choosing, click **Confirm Sale**: error "Select a customer for a credit sale." |
+| S37 | Click **Confirm Sale** with an EMPTY cart (remove all lines first, then re-add Wiper blades x2 afterwards) | Button disabled, or the error "Add at least one product." |
+| S38 | **SAVE SALE A:** Walk-in, Salesman `TEST Btn`, Retail, Include VAT, **Cash**, Wiper blades x2 (total 14,160). Click **Confirm Sale** | Shows "Saving…", then goes to Home. Home "Today's Sales" now **12,000**. |
+| S39 | **SAVE SALE B:** new sale, Salesman `TEST Btn`, **Wholesale Price**, **No VAT**, **Mobile Money**, 1 x TEST Oil filter (3,500) | Total 3,500, no VAT line; saved; Home "Today's Sales" now **15,500**. |
+| S40 | **SAVE SALE C (credit):** new sale, Salesman `TEST Btn`, **On Credit**, pick **TEST Btn Customer**, Include VAT, add 2 x TEST Spark plug set (12,000 each) | Total 28,320. A **red credit-limit warning** appears (limit 20,000, current balance 0). It only warns. |
+| S41 | In sale C reduce the quantity to 1 | Total 14,160; the red warning disappears. Click **Confirm Sale**: saved, goes to Home. Home "Today's Sales" now **27,500**. |
+| S42 | Customers > list | **TEST Btn Customer** shows "Owes 14,160". Home > Receivables = 14,160. |
+| S43 | Inventory (stock): Wiper blades, Oil filter, Spark plug set | Store stock now Wiper **17**, Oil filter **28**, Spark plug set **10**. |
+| S44 | Leave New Sale with items in the cart (type nothing else) by clicking the back arrow | The cart is lost (no draft is kept); no half-saved sale appears in Sales. |
+| S45 | Quantity above 1 typed as `2.5` | Becomes a whole number (2). |
+
+Do not test "double click on Confirm Sale" with Chrome (BY HAND): a double click must create only ONE sale.
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 03_sales_history_and_sale_detail.md =====
+# 03. Sales history and sale detail: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Sales history and sale detail**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file CREATES 1 sale ("TEST Btn") and voids it. Do not void anything else.
+
+## A. Sales list (`More > Sales History`, or the sidebar "Sales", or `#/sales`)
+Page title "Sales". All expectations assume today is 18 Dec 2026; if it is another day between 16 and 31 Dec, "This week" changes (work it out from the seed dates) but "This month" and "Last 30d" stay as written.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| L1 | Opens with the last 30 days; blue summary line | **14 sales**, total **682,240** (all totals include VAT). Newest first: sale of 16 Dec on top. |
+| L2 | Date preset pill **Today** | 0 sales, message "No sales match your filters." |
+| L3 | Pill **This week** (starts Monday) | Only sales from Monday 14 Dec on: **3 sales**, 145,300 (14, 15 and 16 Dec). |
+| L4 | Pill **This month** | **9 sales**, total **427,640** (all December). |
+| L5 | Pill **Last 30d** | **14 sales**, 682,240. The selected pill is highlighted. |
+| L6 | Manual **From** / **To** date boxes: From `2026-11-01`, To `2026-11-30` | **5 sales**, total **254,600**. The "To" box cannot be set earlier than "From". |
+| L7 | Method pills **All, Cash, Mobile Money, Credit** (use This month first) | Cash: 7 sales; Mobile Money: 2 sales (Dec 4 and Dec 11); Credit: 0 sales. All: 9. |
+| L8 | Search box "Search invoice no., customer, date, amount, item…" | Type `customer one`: only sales of TEST Customer One. |
+| L9 | Search `29000` (and `29,000`) | Finds the 16 Dec sale (total 29,000) both ways. |
+| L10 | Search `TEST-BAT-60` (a part number of a sold item) or `battery` | Finds the sales that contain the battery (28 Nov and 7 Dec and 15 Dec: 3 sales). |
+| L11 | Search `2026-12-16` | The 16 Dec sale. |
+| L12 | Clear button (x) inside the search box | Clears the text; the full list returns. |
+| L13 | Row content | Each row: customer name or "Walk-in", date, payment method, total, and "incl. VAT 7,560" style text when VAT > 0 (for example 25 Nov sale: customer TEST Customer One, Cash, 49,560, incl. VAT 7,560). |
+| L14 | Date edge cases: find the sale dated **2026-11-30** (total 50,740) and the sale dated **2026-12-16** (total 29,000) | They are listed with exactly those dates (23:50 and 00:30 Kigali sales are dated correctly). |
+
+## B. Sale detail and "View invoice"
+Click the 25 Nov sale (TEST Customer One, 49,560). Page title "Sale Detail".
+
+| # | Control / step | Expected result |
+|---|---|---|
+| D1 | Header block | Customer **TEST Customer One**, Date **2026-11-25**, Payment **Cash**, Status completed. No "VOIDED" banner. |
+| D2 | Section **Items Sold** | Line 1: **Brake pads**, part number **TEST-BP-1001**, its description and "Fits: Toyota · Corolla · 2010–2020", **2 × 15,000**, line total **30,000**. Line 2: **TEST Oil filter**, **TEST-OF-300**, **3 × 4,000**, **12,000**. |
+| D3 | Totals | Subtotal **42,000**, VAT (18%) **7,560**, Total **49,560**. |
+| D4 | Open the 26 Nov sale (Walk-in, 26,000) | Line "TEST Wiper blades" shows the italic **No part number**; no VAT line (Subtotal = Total = 26,000). |
+| D5 | Click **View invoice** on the 25 Nov sale | The invoice overlay opens (header "Invoice" with a close button, then the invoice body). |
+| D6 | Invoice content | "AutoParts Store Manager"; **Invoice #D1000000** (all seed sales share this number because their ids start the same; only note it); date 2026-11-25; Customer **TEST Customer One**; Salesman **TEST Salesman**. |
+| D7 | Invoice item table (columns Description, Qty, Price, Total) | Both items with part numbers; amounts 15,000 / 30,000 and 4,000 / 12,000 (whole numbers). Subtotal 42,000, VAT (18%) 7,560, Total 49,560, payment method Cash. |
+| D8 | Invoice buttons | Exactly ONE action button: **Print / Save as PDF**. There is NO WhatsApp and NO Email button. **Do not click it.** Mark BY HAND: the print dialog, the page count (one A4 page), the suggested file name "Invoice D1000000", and the printed layout. |
+| D9 | Close the invoice with its close (x) button | Back on Sale Detail. |
+| D10 | Small window check: resize to about 380 x 525 (or press the browser zoom up) and open **View invoice** again | The header with the close button stays visible at the top; the invoice scrolls inside the card; the single button is reachable at the bottom. If you cannot resize: BY HAND. |
+
+## C. Create one sale, then void it
+| # | Control / step | Expected result |
+|---|---|---|
+| V1 | New Sale: Walk-in, Salesman `TEST Btn`, Retail, **No VAT**, **Cash**, 1 x **TEST Wiper blades** (6,000). **Confirm Sale** | Saved, Home shows "Today's Sales" **6,000**. Inventory: Wiper blades store stock **18**. |
+| V2 | Sales > This month > the new sale is on top | Today's date, Walk-in, Cash, **6,000**. Open it. |
+| V3 | Button **Void Sale** (bottom) | Opens a modal "Void this sale?" with the text "Stock will be returned and the record will be marked as void." and a **Reason** box (placeholder "e.g. Customer returned, duplicate entry…"). |
+| V4 | Click **Cancel** | Modal closes, nothing changed (sale still not voided). Open **Void Sale** again. |
+| V5 | Type `ab` (2 characters) | Message "Reason must be at least 3 characters." and the **Yes, Void Sale** button is disabled. |
+| V6 | Type `TEST Btn void`, click **Yes, Void Sale** | Shows "Voiding…", then returns to the Sales list. The voided sale is **not** in the list. |
+| V7 | Home | "Today's Sales" is **0** again. |
+| V8 | Inventory: TEST Wiper blades | Store stock back to **19**. |
+| V9 | Reports > P & L > This Month | Revenue still **383,000** (voided sale excluded). |
+| V10 | Go back (browser Back twice) to the voided sale's detail page | Banner **VOIDED**, with the reason and date; there is no **Void Sale** button any more. |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 04_products_stock_import_transfer.md =====
+# 04. Products, Stock, import and stock transfer: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Products, Stock, import and stock transfer**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file CREATES products named "TEST Btn ..." and changes ONLY those. Do not edit, remove or transfer seed products.
+
+## A. Inventory list (title "Inventory", `#/products`)
+| # | Control / step | Expected result |
+|---|---|---|
+| P1 | Header buttons | **Import**, **Transfer**, **+ Add** (all readable). |
+| P2 | Filter pills | **All (6)** and **Low / Out (0)**. |
+| P3 | View toggle **Cards** / **Table** | Cards is the default. Switch to Table and back; the search text and filter stay. |
+| P4 | Cards view, first card (they are sorted by name: "Brake pads" x2, "TEST Car battery 60Ah", "TEST Oil filter", "TEST Spark plug set", "TEST Wiper blades") | Each card: name, part number box (e.g. `TEST-BP-1001`), description, "Fits: Toyota · Corolla · 2010–2020" for the first Brake pads, a green stock badge "N in stock", and Cost / Wholesale / Retail, Store and Warehouse units, Cost value, Wholesale value. |
+| P5 | First Brake pads (TEST-BP-1001) | Cost 9,000, Wholesale 12,000, Retail 15,000, Store 11, Warehouse 10. Second (TEST-BP-2002): 8,500 / 12,000 / 14,000, Store 5, Warehouse 5. |
+| P6 | "TEST Wiper blades" | Shows italic **No part number**; Store 19, Warehouse 0. |
+| P7 | Table view column headers | **Date, Item Details, Part No., Cost, Sell Price, Total Value**; footer totals; a note that Total Value uses the wholesale price. |
+| P8 | Table footer totals (all 6 products shown) | Cost value **820,500**, Wholesale (Total Value) **1,120,500**, Retail value **1,309,000**. |
+| P9 | Search box "Search name, SKU, part number, category…" | Type `brake`: 2 products. Type `TEST-BP-2002`: 1. Type `ceramic` (description): 1. Type `zzzz`: "No products match your search." |
+| P10 | The clear button (x) inside the search box | Appears when text is typed; clicking it clears the text and shows all 6 again. |
+| P11 | Pill **Low / Out (0)** | Empty list with a friendly message (no product is low in the seed). Back to **All**. |
+| P12 | Click a card | Opens the product's edit form ("Edit Product"). Go back. |
+
+## B. Add a product
+Click **+ Add** (title "Add Product"; there is no Active switch on a new product).
+
+| # | Control / step | Expected result |
+|---|---|---|
+| A1 | Click **Add Product** (the save button) with everything empty | Error "Product name is required." |
+| A2 | Type name `TEST Btn Pad`, leave **Part number** empty, click **Add Product** | Error "Part number is required." (the label has a red star). |
+| A3 | Type spaces only in Part number | Still "Part number is required." |
+| A4 | Fill: Part number `TEST-BTN-1`, Description `TEST Btn description`, Category `TEST`, Cost Price `1000`, Retail Price `2000`, Wholesale `1500`, Warehouse Qty `4`, Store Qty `6`, Reorder Level `5` | Number boxes show thousands commas and accept digits only (type a letter: it is ignored). |
+| A5 | Type `13500.5` into Cost Price (key by key, as a person does) | The box shows **13,500**; it must NEVER become 135,005. Then set Cost Price back to `1000`. |
+| A6 | Fields to look at (do not need values): OEM Number, Barcode, Supplier (dropdown "— None —"), Warranty (months), Vehicle Compatibility: Makes, Models, Year From, Year To | All present and editable. |
+| A7 | Click **Add Product** | Saved; returns to the list. "All (7)". The new card shows `TEST-BTN-1`, "TEST Btn description", badge "10 in stock", Store 6, Warehouse 4. |
+| A8 | Add a second product: name `TEST Btn Same Name`, part number `TEST-BTN-2`, Retail `3000`, Store `3`. Then add a third with the SAME name `TEST Btn Same Name` and part number `TEST-BTN-3`, Retail `3500`, Store `3` | Both are accepted; they appear as two separate cards told apart by part number. |
+
+## C. Edit, Remove product, Show inactive, re-activate
+Open **TEST Btn Pad** (title "Edit Product").
+
+| # | Control / step | Expected result |
+|---|---|---|
+| E1 | Section **Active** (text "Inactive products are hidden from the sales screen") | The switch is ON. |
+| E2 | Clear the Part number and click **Save Changes** | Error "Part number is required." (a product that has a part number must keep one). Re-type `TEST-BTN-1`. |
+| E3 | Change Retail Price to `2500` and **Save Changes** | List shows retail 2,500 for the product. |
+| E4 | Open the product again. Click **Remove product** (bottom link). **BY HAND** (it opens a browser confirm pop-up; do not click it yourself, ask the user to do E4, E5 and E12 and report) | A confirmation says: "This hides the product from the sales screens. Past sales and invoices keep it." Click Cancel (or the dialog's cancel): nothing changes. |
+| E5 | Remove the product WITHOUT a pop-up: switch **Active** OFF and click **Save Changes** (the user tests the real **Remove product** link by hand as E4; both leave the product inactive) | Back in the list; "TEST Btn Pad" is gone from the list. A pill **Show inactive (1)** appears. "All" now counts 6 + 2 = **8** (the two TEST Btn Same Name plus the 6 seed; Pad is hidden). |
+| E6 | Open New Sale > + Add Product, search `TEST Btn` | "TEST Btn Pad" is NOT offered; the two "TEST Btn Same Name" are. Close without adding anything. Repeat the search in **New Purchase > + Add Item**, **New Quotation > + Add Product** and **Stock Transfer > + Select Product** (needs warehouse stock): Pad is not offered. |
+| E7 | Global search (the Search page, type `TEST-BTN-1`) | The Products group does NOT list TEST Btn Pad. |
+| E8 | Inventory > click **Show inactive (1)** | The pill changes to "Hide inactive (1)"; "TEST Btn Pad" is listed with an **Inactive** badge. |
+| E9 | Open it: the **Active** switch | It is OFF (it must show the real state, also after a reload and a sync). |
+| E10 | Switch **Active** ON and **Save Changes** | The product is back in the normal list and in the New Sale picker. The **Show inactive** pill disappears. |
+| E11 | Reload the page (F5) and open Inventory | The product is still active (the removal and re-activation both survived a sync). |
+| E12 | Deactivate **TEST Btn Same Name** (part number TEST-BTN-3 only) with the **Active** switch and **Save Changes** as in E5, wait about 10 seconds, reload | Still inactive after the reload (it does not come back after a sync). Then re-activate it the same way as E10. |
+
+## D. Import part numbers (CSV)
+Click **Import** on Inventory (title "Import part numbers").
+
+| # | Control / step | Expected result |
+|---|---|---|
+| I1 | The pop-up text | Explains that part numbers and descriptions of EXISTING products are updated from a CSV; prices and stock never change; empty cells leave the value. |
+| I2 | Button "Download template (all N products)" | Shows the real product count (all products including inactive). The download itself and the file contents: BY HAND (file `product-part-numbers-template.csv`, columns id, product name, part number, description, retail price (info only)). |
+| I3 | Button **Choose CSV file…** | Opens a file chooser: BY HAND (Chrome cannot choose files). Hand-test list for the user: unknown name = "Not matched"; same name twice without id = "Needs manual review"; part number already used = "Needs manual review"; an `.xlsx` file shows "Excel files must be saved as CSV first…"; "Update N products" updates and shows "N products updated." |
+| I4 | Close button **Close** | Closes the pop-up; nothing changed. |
+
+## E. Stock Transfer (title "Stock Transfer", from Inventory > **Transfer**)
+Use only YOUR product **TEST Btn Pad** (warehouse 4, store 6). It is active again after E10.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| T1 | Header text | "Move stock from Warehouse → Store. Only warehouse stock can be transferred." |
+| T2 | **+ Select Product** | Picker "Select Product" lists ONLY products with warehouse stock and active: the seed ones with warehouse stock (Brake pads x2, Oil filter, Spark plug set, Car battery) and your TEST Btn Pad; **not** "TEST Wiper blades" (warehouse 0) and no removed product. |
+| T3 | Search `TEST-BTN-1` and pick **TEST Btn Pad** | Shows boxes Warehouse **4** and Store **6**. |
+| T4 | **Quantity to Transfer** | Cannot go below 1 or above 4 (type 9: it is limited to 4). Set 3. Optional **Note** `TEST Btn`. |
+| T5 | Button label | "Transfer 3 units to Store". Click it. |
+| T6 | Result | Green text "Transfer complete — stock updated."; the product now shows Warehouse **1**, Store **9**. In Inventory the card agrees (total still 10). |
+| T7 | Transfer 2 when warehouse is 1 | Not possible: the button is disabled or the quantity is limited to 1 ("Only 1 units in warehouse."). |
+| T8 | There is no store-to-warehouse transfer | Only one direction exists (note only). |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 05_purchases_quotations_returns.md =====
+# 05. Purchases, quotations and returns: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Purchases, quotations and returns**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file CREATES a supplier, a product, 2 purchases, 2 quotations (1 converted to a sale) and 1 return. Everything bought, sold or returned is YOUR product "TEST Btn Part", so no seed product changes.
+
+## Preparation
+1. **Suppliers > + Add**: Supplier name `TEST Btn Supplier`, Payment terms `Net 30`, **Save**. (The seed has no supplier.)
+2. **Inventory > + Add**: name `TEST Btn Part`, Part number `TEST-BTN-5`, Cost Price `1000`, Retail Price `2500`, Wholesale `2000`, Warehouse Qty `0`, Store Qty `5`, Reorder Level `1`. **Add Product**.
+
+## A. New Purchase (title "New Purchase", also the bottom "Purchase" tab)
+| # | Control / step | Expected result |
+|---|---|---|
+| U1 | Click **Save Purchase** with nothing chosen | Error "Select a supplier." |
+| U2 | **+ Select Supplier**, picker "Select Supplier" (search box "Search supplier name…") | Lists TEST Btn Supplier. Pick it: its name shows with a **Change** link. |
+| U3 | Click **Save Purchase** with no items | Error "Add at least one item." |
+| U4 | **+ Add Item**: picker "Select Product", search box "Search name or SKU…". Search `TEST-BTN-5` | Finds TEST Btn Part. Pick it; section "Items Received" shows the line. |
+| U5 | Line fields: **Unit cost** (placeholder), **Freight / item**, **Tax / item**, quantity | Set quantity 10, Unit cost `2000`, Freight / item `100`, Tax / item `50`. |
+| U6 | Line total | **21,500** (10 x (2,000 + 100 + 50)). A note under the line mentions the freight and tax. |
+| U7 | Field **Sea Freight / Shipping (overall)** (help text "Added on top of per-item freight.") | Type `5000`. Summary: Items subtotal **21,500**, Sea freight **5,000**, Total **26,500**. |
+| U8 | Type the unit cost key by key as `2000.5` | The box keeps whole francs (shows 2,000); the total does not become 100 times too big. Set it back to `2000` if needed. |
+| U9 | Toggle **China Supplier / RMB Pricing** ("Enter prices in Chinese Yuan (¥)") | Shows **Exchange Rate (1 ¥ =)** (default 190) with the text "Rate used for all items", and price boxes "RMB price". Enter RMB price `10` for a test line: local cost **1,900**. Then switch the RMB toggle OFF again (restore the first line to unit cost 2,000). Do not save with RMB on. |
+| U10 | **Deposit / Advance Paid** | Leave empty for now. |
+| U11 | **Payment Status**: buttons **Paid in Full** and **Pay Later** | Choose **Pay Later** (a yellow note says the full total is added to the supplier balance). |
+| U12 | Click **Save Purchase** | Saved; goes to Home. |
+| U13 | Inventory: TEST Btn Part | Warehouse **10**, Store **5** (a purchase adds to the WAREHOUSE). Cost price is now **2,150** (unit cost + freight + tax). |
+| U14 | Suppliers list | TEST Btn Supplier shows **Owe 26,500**. |
+| U15 | Second purchase: same supplier, 5 x TEST Btn Part, Unit cost `1000`, no freight or tax, no sea freight, **Paid in Full** | Total 5,000; saved. Supplier balance is still **26,500** (paid in full adds nothing). Warehouse stock now 15; cost price 1,000. |
+
+## B. Purchases list and detail (title "Purchases")
+| # | Control / step | Expected result |
+|---|---|---|
+| R1 | List opens with the last 30 days | Shows your 2 purchases; each row: supplier, date, total (26,500 and 5,000) and a status. |
+| R2 | Status pills (All / Paid / Unpaid / and similar) | **Unpaid** shows the 26,500 purchase only; **Paid** shows the 5,000 one. |
+| R3 | Search box "Search supplier, date, amount…" | `26500` or `26,500` finds the first; `TEST Btn` finds both; the clear (x) clears it. |
+| R4 | Click the 26,500 purchase (title "Purchase Detail") | Section **Items Received**: TEST Btn Part, 10, cost per unit 2,150, line 21,500; **Total 26,500**; the supplier's balance 26,500. |
+| R5 | Button **Record Payment to Supplier** (only on unpaid purchases) | Opens **Record Payment**. Go back without saving (the supplier payment test is in file 06). |
+
+## C. Quotations (title "Quotations")
+| # | Control / step | Expected result |
+|---|---|---|
+| Q1 | List page | Button **+ New Quotation**, search box "Search customer, date, amount…", status pills (All, Draft, Sent, Converted, Expired). Empty at first. |
+| Q2 | **+ New Quotation** (title "New Quotation") | Sections Customer ("Optional — tap to assign customer →"), Expiry Date (optional), Items ("No items yet." and **+ Add Product**), Notes (optional), VAT (18%) and Total, button **Save Quotation**. |
+| Q3 | **Save Quotation** with no items | Error "Add at least one product." |
+| Q4 | **+ Add Product**, search `TEST-BTN-5`, pick it | One line with unit price 2,500 and quantity buttons. Set quantity 2. Subtotal 5,000, VAT (18%) **900**, Total **5,900**. Notes: `TEST Btn quote`. |
+| Q5 | **Save Quotation** | Opens the quotation detail, status **Draft**. Items, Subtotal 5,000, VAT 900, Total 5,900, Notes. |
+| Q6 | Button **Mark as Sent** | Status becomes **Sent**. |
+| Q7 | Button **Convert to Sale** | Shows "Select payment method" with **Cash**, **Mobile Money**, **On Credit**, plus **Cancel** and **Confirm**. Click **Cancel**: nothing changes. |
+| Q8 | Convert to Sale again, choose **Cash**, click **Confirm** | Opens the new sale ("Sale Detail"): TEST Btn Part 2 x 2,500, VAT 900, Total 5,900. |
+| Q9 | Back on the quotation | Status **Converted** and a link **View Converted Sale →** that opens that sale. |
+| Q10 | Inventory | TEST Btn Part store stock now **3**. |
+| Q11 | Second quotation: 9 x TEST Btn Part, Save, then **Convert to Sale**, **Cash**, **Confirm** | Error text "Not enough store stock for …" naming the product (store has only 3). Nothing is converted; leave this quotation as Draft. |
+| Q12 | Quotation list | Pills: **Converted** shows 1, **Draft** shows 1. |
+
+## D. Returns (title "Returns")
+First note the invoice number of the converted sale: Sale Detail > **View invoice** > read "Invoice #XXXXXXXX" > close the invoice (do not print).
+
+| # | Control / step | Expected result |
+|---|---|---|
+| X1 | List page | Button **+ New Return**, search "Search reason, sale no., date, amount…", date presets, count and total. Empty. |
+| X2 | **+ New Return** (title "New Return"): field "Original Sale (optional)" with **Find** | Type `ZZZZZZZZ` and click **Find**: error "Sale not found. Check the ID and try again." |
+| X3 | Type the 8-character invoice number from above and click **Find** | Section **Items from original sale** lists TEST Btn Part x 2 with a **Return** link. |
+| X4 | Click **Return** | The link becomes "Added"; section **Items Being Returned** shows TEST Btn Part quantity 1 (maximum 2). |
+| X5 | Click **Save Return** with the Reason empty | Error "Enter a reason (at least 3 characters)." |
+| X6 | Reason `TEST Btn return`. Totals | Subtotal 2,500, VAT (18%) 450, **Return Total 2,950**. |
+| X7 | **Save Return** | Saved. |
+| X8 | Returns list | One row: reason "TEST Btn return", the date, a link "Sale #XXXXXXXX", total **2,950**; summary count 1. |
+| X9 | Inventory: TEST Btn Part | Store stock back to **4** (+1). |
+| X10 | **+ Add Item Manually** on a new return | Picker "Select Product" (search "Search name or SKU…") lists active products; pick one, then abandon the return with the back arrow (do not save). |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 06_customers_and_suppliers.md =====
+# 06. Customers and suppliers: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Customers and suppliers**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file CREATES a customer, a supplier, a product, one credit sale, one purchase and several payments, all named "TEST Btn". Never record a payment for a seed customer.
+
+## A. Customers (title "Customers")
+| # | Control / step | Expected result |
+|---|---|---|
+| C1 | List and search | Shows TEST Customer One and TEST Customer Two, no "Owes" or "Credit" text (balances are 0). Search box "Search name, phone, amount…". Type `two`: only Customer Two; type `+250 700 000 001`: only Customer One; type `zzzz`: "No customers match your search."; the clear (x) button empties the search. |
+| C2 | Button **+ Add** | Opens a form "New Customer" with Name * (placeholder), Phone, Credit limit, buttons **Save** and **Cancel**. |
+| C3 | Click **Save** with the name empty | Nothing is saved (the form stays open). |
+| C4 | Click **Cancel** | Form closes; nothing saved. |
+| C5 | **+ Add**: Name `TEST Btn Debtor`, Phone `0788000111`, Credit limit `50000` (type it as `50000.9`: the box shows 50,000, never 500,009). **Save** | Appears in the list. |
+| C6 | Click **TEST Btn Debtor** | Opens "Edit Customer" with the current values. Change Phone to `0788000222`, **Save**. The list shows the new phone and the balance is unchanged. |
+| C7 | There is no Delete button for a customer | Note only. |
+| C8 | Create a second customer with the SAME name `TEST Btn Debtor` and no phone | Allowed; both appear and can be told apart by phone. (Remember it is a test record.) |
+
+## B. A credit sale for the debtor
+Create the product first: **Inventory > + Add**: name `TEST Btn Part`, Part number `TEST-BTN-6`, Cost `4000`, Retail `10000`, Wholesale `9000`, Store Qty `5`, Warehouse Qty `0`. Then **New Sale**: customer **TEST Btn Debtor** (the one WITH phone 0788000222), Salesman `TEST Btn`, **On Credit**, **No VAT**, 1 x TEST Btn Part, **Confirm Sale**.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| B1 | Customers list | TEST Btn Debtor shows **Owes 10,000**. |
+| B2 | Home > Receivables | **10,000**. |
+
+## C. Record Payment from the customer (title "Record Payment", `More > Record Payment`)
+| # | Control / step | Expected result |
+|---|---|---|
+| Y1 | The direction buttons | **↓ Received from Customer** (default) and **↑ Paid to Supplier**. |
+| Y2 | Click **Record Payment** (save) with nothing filled | Error "Select a customer." |
+| Y3 | Pick **TEST Btn Debtor** (picker "Select Customer", search "Search name or phone…") and click save with the amount empty | Shows "Balance owed: 10,000" after choosing; error "Enter a valid amount." |
+| Y4 | Method buttons | **Cash, Mobile Money, AliPay, Bank Transfer**. Date defaults to today and can be changed. **Note (optional)** box (placeholder "Reference number, description…"). |
+| Y5 | Amount `4000`, Method **Cash**, Note `TEST Btn pay 1`, save | Saved (goes to More). Customers: Debtor **Owes 6,000**. |
+| Y6 | Record Payment again, pick the same debtor, click the link **Use full balance (6,000)** | The amount box fills with 6,000. Method **Mobile Money**, Note `TEST Btn pay 2`. Save. Customers: no "Owes" text any more (balance 0). |
+| Y7 | Record Payment, pick the debtor again, amount `1500`, Note `TEST Btn credit` | An amber note says the customer only owes 0 and the extra 1,500 will be kept as credit. Save. Customers: Debtor shows green **Credit 1,500**. |
+| Y8 | Home > Receivables | **0** (credit is not counted as receivables). |
+
+## D. Payment history (title "Payments", `More > Payment History`)
+| # | Control / step | Expected result |
+|---|---|---|
+| H1 | Summary cards and pills | Cards **Received** and **Paid Out**; pills **All, Received, Paid out**; date presets; search "Search note, method, date, amount…". |
+| H2 | After the 3 payments above (last 30 days) | Received **11,500** (4,000 + 6,000 + 1,500), Paid Out 0 (before section F). Rows show a green "+4,000", "+6,000", "+1,500" with method and note. |
+| H3 | Search `TEST Btn pay` | Two rows. Clear with the (x). |
+| H4 | There is no edit or delete on a payment | Note only. |
+
+## E. Suppliers (title "Suppliers")
+| # | Control / step | Expected result |
+|---|---|---|
+| E1 | The list | Empty: "No suppliers yet. Tap + Add." Search box "Search name, phone, amount…". |
+| E2 | **+ Add** | Form "New Supplier": Supplier name *, Phone, Email, Address, Payment terms (e.g. Net 30), Notes (optional); **Save**, **Cancel**. |
+| E3 | **Save** with the name empty | Nothing saved. |
+| E4 | Name `TEST Btn Supplier`, Phone `0788000333`, Email `test@example.com`, Address `TEST Btn street`, Terms `Net 30`, Notes `TEST Btn`. **Save** | Row shows the name, phone, terms and green **Paid in full**. |
+| E5 | Click the row | Opens "Supplier" detail with tabs **Overview**, **Purchase Tabs**, **Payments**. A balance banner shows **Balance Owed 0**. |
+| E6 | Tab **Overview** | Shows the phone, email, address, terms and notes you entered, **Total Purchases 0** and **Total Paid 0**. |
+| E7 | Tab **Purchase Tabs**: button **+ Open New Purchase Tab** | A tab appears with an "Open" badge and its opened date. |
+| E8 | Click **+ Open New Purchase Tab** again | Error text "Supplier already has an open tab." |
+| E9 | **Close this tab** | The tab becomes "Closed" with a close date. |
+| E10 | Tab **Payments** | "No payments recorded yet." |
+
+## F. Buy on credit, then pay the supplier
+**New Purchase**: supplier TEST Btn Supplier, add TEST Btn Part, quantity 1, Unit cost `8000`, **Pay Later**, **Save Purchase**.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| F1 | Suppliers list | TEST Btn Supplier **Owe 8,000**; detail banner "Balance Owed 8,000". |
+| F2 | **Record Payment**, direction **↑ Paid to Supplier** | Extra fields appear: **Supplier Payment Details**, **Recipient Name** (placeholder "Name of person / company paid"), **Proof of Payment (screenshot)** with **+ Upload Screenshot**, and a collapsible **RMB Currency Converter**. |
+| F3 | Save with no supplier chosen | Error "Select a supplier." |
+| F4 | RMB Currency Converter: Amount (¥ RMB) `100`, Rate (1 ¥ =) `190` | **Equivalent local amount 19,000**; it can fill the Amount box (yuan and rate boxes keep decimals). Do not save this. Clear the converter / reload the form. |
+| F5 | **+ Upload Screenshot** | BY HAND (file chooser). |
+| F6 | Pick TEST Btn Supplier, amount `8000`, Method **Bank Transfer**, Recipient Name `TEST Btn Recipient`, Note `TEST Btn supplier pay` | A green banner "✓ PAID IN FULL" appears (and says the balance will be cleared). Save. |
+| F7 | Suppliers list | TEST Btn Supplier shows **Paid in full** again. Tab **Payments** in its detail lists the payment (8,000, method, recipient). |
+| F8 | Payments page | Paid Out **8,000**; the row shows a red "-8,000"; Received still 11,500. |
+| F9 | Switch the direction buttons back and forth on an empty Record Payment form | The picked customer/supplier, recipient and amounts are cleared on every switch. |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 07_expenses.md =====
+# 07. Expenses: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Expenses**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file CREATES 3 one-off expenses with "TEST Btn" in the description. There is no edit and no delete for an expense in the app (this is by design in this release); the reset script removes them later.
+
+## A. Add Expense (title "Add Expense": More > Add Expense, or Home > Quick Actions > Add Expense)
+| # | Control / step | Expected result |
+|---|---|---|
+| X1 | The form | Fields **Date** (defaults to today), **Category** (a list starting with "— Select —"), **Amount**, **Description** (placeholder "Optional notes about this expense…"), button **Save Expense**. |
+| X2 | Category list contents | Rent, Salaries, Electricity, Water, Fuel, Bank Loan, Transport, Maintenance, Advertising, Supplies, Other (11 choices, no free text). |
+| X3 | Click **Save Expense** with nothing chosen | Error "Select a category." |
+| X4 | Choose Category **Fuel**, leave the amount empty, click **Save Expense** | Error "Enter a valid amount." |
+| X5 | Type Amount `0`, then `-5` | Error "Enter a valid amount." for both (never saved). |
+| X6 | Type Amount key by key as `1500.5` | The box shows **1,500** (the typed dot and the digit after it are dropped; it must never become 15,005). Letters typed in the box are ignored. |
+| X7 | **SAVE EXPENSE 1:** Date today, Category **Fuel**, Amount `3000`, Description `TEST Btn fuel`. Click **Save Expense** | Saved; goes to More. |
+| X8 | **SAVE EXPENSE 2:** Date `2026-12-12`, Category **Transport**, Amount `2500`, Description `TEST Btn transport` | Saved; accepts a past date. |
+| X9 | **SAVE EXPENSE 3:** Date `2026-11-27`, Category **Other**, Amount `1000`, Description `TEST Btn old` | Saved; a November date is accepted (it counts as Last Month in reports). |
+
+## B. Expense History (title "Expenses", More > Expense History)
+The counts below assume today is 16 to 26 December 2026 (the "last 30 days" must still reach 27 Nov).
+
+Seed expenses: 8 rows, 796,500 in total. With your 3 new ones: 11 rows, total **803,000** (796,500 + 3,000 + 2,500 + 1,000).
+
+| # | Control / step | Expected result |
+|---|---|---|
+| X10 | Open the list | Opens with the last 30 days; a red summary shows the number of expenses and the total: **11** and **803,000**. Newest first. |
+| X11 | Row content | Each row: description (or category), date, category, amount. Example: "TEST Btn fuel", today, Fuel, 3,000. The seed row "TEST DATA - one-off bank loan instalment" shows Bank Loan, 2026-12-03, **700,000**. |
+| X12 | Date presets (same pills as Sales: Today, This week, This month, Last 30d) | **Today**: only the Fuel expense (3,000). **This month**: Dec expenses = 768,500 + 3,000 + 2,500 = **774,000** (7 rows). **Last 30d**: all 11 rows (803,000). |
+| X13 | Category pills (All plus the categories that exist) | Click **Fuel**: one row, 3,000. **Bank Loan**: one row, 700,000. **All** shows everything again. |
+| X14 | Search box "Search description, category, date, amount…" | `loan` finds the Bank Loan expense; `700000` and `700,000` both find it; `TEST Btn` finds your 3; `2026-12-03` finds the Bank Loan one; the clear (x) button empties the box. |
+| X15 | Button **+ Add Expense** at the bottom | Opens Add Expense. Go back. |
+| X16 | Click a row | Nothing opens: there is no edit and no delete for an expense (note only). |
+
+## C. Effect on reports (read-only checks)
+| # | Control / step | Expected result |
+|---|---|---|
+| X17 | Reports > P & L > This Month | Operating Expenses **774,000** (was 768,500); Net Profit **-646,500**. Expenses by Category now includes **Fuel 3,000** and Transport **22,500**. |
+| X18 | Reports > P & L > Last Month | Operating Expenses **29,000** (was 28,000; your 27 Nov "Other" 1,000 is in November); Net Profit **50,500**. |
+| X19 | Reports > Cash Flow > This Month | Cash Out **774,000**. |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 08_fixed_expenses_and_loans.md =====
+# 08. Fixed Expenses and Loans: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Fixed Expenses and Loans**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file changes the SHARED fixed-expense settings (there is one record for the whole shop; the seed has none) and creates loans named "TEST Btn Loan ...". At the end you must put the fixed amounts back to 0 (step Z1). Removing a loan opens a browser pop-up, so loans are changed with **Edit** and the user removes them by hand (or RESET_TEST_DB.sql deletes them).
+
+The numbers come from the seed. "OpEx" = Operating Expenses, "NP" = Net Profit. Revenue, Cost of Goods and Gross Profit never change in this file (This Month 383,000 / 255,500 / 127,500, Last Month 224,000 / 144,500 / 79,500, All Time 607,000 / 400,000 / 207,000). Read the numbers on **Reports > P & L** with the pills **This Month**, **Last Month** and **All Time**. After every save wait about 5 seconds; reload the Reports page if a number looks stale.
+
+## A. The Fixed Monthly Expenses page (title "Fixed Monthly Expenses", More > Fixed Monthly Expenses)
+| # | Control / step | Expected result |
+|---|---|---|
+| F1 | The page | A blue explanation text; seven rows with money boxes: **Rent, Salaries, Electricity, Water, Fuel, Bank Loan, Other (Fixed)** (the label "Other (Fixed)" is not cut off); **Start month** and **End month** boxes; **Total per month**; button **Save Configuration**. All amounts are empty/0 at the start. |
+| F2 | Type in Rent `100000.9` key by key | The box shows **100,000** (never 1,000,009). The **Total per month** updates while typing. |
+| F3 | Click **Save Configuration** with everything empty on a fresh device | Nothing is saved (a blank form never creates a record). |
+| F4 | **End month** earlier than **Start month** | The month boxes do not allow it (the end box cannot be before the start box). |
+| F5 | Type a Bank Loan amount (any number above 0) | An amber box **"Loans belong in Loans"** appears with a link **Loans page**. Clear the Bank Loan again to remove it. |
+
+## B. Fixed Rent only (scenario d)
+Set **Rent = 100000**, leave Start month and End month empty, click **Save Configuration**. A green text "Saved! Reports now use these amounts." appears. Reload the page: the value is still 100,000 and the page shows **Total per month 100,000**.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| D1 | P & L This Month | OpEx **868,500**, NP **-741,000** (rent charged for December; there is no one-off Rent expense in the seed). |
+| D2 | P & L Last Month | OpEx **128,000**, NP **-48,500** (November counts because the first sale is on 25 Nov). |
+| D3 | P & L All Time | OpEx **996,500**, NP **-789,500** (November + December = 200,000). Never October, never January. |
+| D4 | Now set **Start month = 2026-12** and **Save Configuration** | This Month OpEx 868,500 / NP -741,000; Last Month OpEx **28,000** / NP **51,500**; All Time OpEx **896,500** / NP **-689,500**. |
+| D5 | Set **End month = 2026-11**, **Start month = 2026-11**, Save | This Month OpEx **768,500** (no rent in December); Last Month OpEx 128,000; All Time 896,500. |
+| D6 | Clear Start and End month, set Rent back to `0`, Save | Reports are back to the baseline: This Month 768,500 / -641,000; Last Month 28,000 / 51,500; All Time 796,500 / -589,500. |
+
+## C. Scenario (a): fixed Bank Loan 756,000, no loan on the Loans page
+Set **Bank Loan = 756000**, Save Configuration.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| A1 | P & L This Month | OpEx **768,500**, NP **-641,000** (the one-off 700,000 Bank Loan of 3 Dec REPLACES the fixed amount for December). |
+| A2 | P & L Last Month | OpEx **784,000**, NP **-704,500**. Expenses by Category shows **Bank Loan 756,000** (never 1,512,000). |
+| A3 | P & L All Time | OpEx **1,552,500**, NP **-1,345,500**; Bank Loan total 1,456,000. |
+| A4 | Open **More > Loans** | The amber box "Loan amounts found outside Loans" lists the fixed Bank Loan 756,000 and the one-off 3 Dec Bank Loan 700,000. |
+
+## D. The Loans page (title "Loans", More > Loans)
+| # | Control / step | Expected result |
+|---|---|---|
+| L1 | Search box "Search name, lender, amount…" | Visible even though there are no loans yet. |
+| L2 | Empty list text | "No loans yet. Add one below." Type `zzz` in the search: "No loans match your search." (no crash). Clear it with the (x) button. |
+| L3 | Form "Add a loan": fields Name (placeholder "Name (e.g. Equity Bank loan)"), Lender (optional), Amount per month, **Start month**, **End month**, Note (optional); button **Add loan** | All present. |
+| L4 | Click **Add loan** with the name empty | Error "Give the loan a name." |
+| L5 | Name `TEST Btn Loan 756k`, amount empty, click **Add loan** | Error "Enter the amount paid each month." |
+| L6 | Amount `756000`, no start month, click **Add loan** | Error "Choose the month the loan starts." |
+| L7 | Start `2026-10`, End `2026-09` | The boxes do not allow it, or the error "The end month is before the start month." appears. |
+| L8 | Type the amount key by key as `756000.5` | Shows 756,000. |
+
+## E. Scenario (b): one loan, fixed Bank Loan off
+First set **Fixed Monthly Expenses > Bank Loan = 0** and Save. Then in Loans: Name `TEST Btn Loan 756k`, Lender `TEST Btn Bank`, Amount `756000`, Start `2026-10`, End `2027-03`, click **Add loan**.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| B1 | The loan row | "TEST Btn Loan 756k · TEST Btn Bank" and "756,000 / month · Oct 2026 → Mar 2027". Buttons **Edit** and **Remove** (do not click Remove). |
+| B2 | P & L This Month | OpEx **824,500**, NP **-697,000** (the 700,000 Bank Loan one-off is NOT added on top: 68,500 + 756,000). Category line "Loan: TEST Btn Loan 756k" 756,000; no separate Bank Loan line. |
+| B3 | P & L Last Month | OpEx **784,000**, NP **-704,500**. |
+| B4 | P & L All Time | OpEx **2,364,500**, NP **-2,157,500** (loan charged for Oct, Nov, Dec = 2,268,000; Jan to Mar 2027 are future, not charged). |
+| B5 | Use the search box: `TEST Btn` | The loan stays listed; `zzz`: "No loans match your search."; clear it. |
+
+## F. Scenario (b2): the same loan AND the fixed Bank Loan on (double-count test)
+Set **Fixed Bank Loan = 756000** again, Save Configuration.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| G1 | P & L This Month / Last Month / All Time | **Identical to scenario (b)**: OpEx 824,500 / 784,000 / 2,364,500 and NP -697,000 / -704,500 / -2,157,500. Any higher number means the loan is counted twice: FAIL. |
+| G2 | Fixed Monthly Expenses page | The amber "Loans belong in Loans" box is shown. |
+
+## G. Scenario (c): two loans (use Edit, not Remove)
+Set Fixed **Bank Loan = 0**, Save. In Loans click **Edit** on the existing loan, change Name to `TEST Btn Loan A`, Amount `100000`, Start `2026-10`, End `2026-11`, click **Save changes**. Then add a second loan: `TEST Btn Loan B`, Amount `250000`, Start `2026-11`, End `2027-02`, **Add loan**.
+
+| # | Control / step | Expected result |
+|---|---|---|
+| E1 | The loan list | Two rows: "100,000 / month · Oct 2026 → Nov 2026 (finished)" and "250,000 / month · Nov 2026 → Feb 2027". |
+| E2 | P & L This Month | OpEx **318,500**, NP **-191,000** (68,500 + Loan B 250,000). |
+| E3 | P & L Last Month | OpEx **378,000**, NP **-298,500** (28,000 + 100,000 + 250,000). Category lines "Loan: TEST Btn Loan A" 100,000 and "Loan: TEST Btn Loan B" 250,000. |
+| E4 | P & L All Time | OpEx **796,500**, NP **-589,500** (Loan A 200,000 + Loan B 500,000 + 96,500). |
+
+## H. Clean up
+| # | Control / step | Expected result |
+|---|---|---|
+| Z1 | Fixed Monthly Expenses: every amount `0`, Start and End month empty, Save Configuration | Saved. |
+| Z2 | The two loans stay in the list | The user removes them BY HAND (pop-up) or runs RESET_TEST_DB.sql. Mark Z2 BY HAND. |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 09_reports_every_tab_and_period.md =====
+# 09. Reports, every tab and period: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Reports, every tab and period**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file creates NOTHING. It only reads the reports on the clean seed. All numbers assume today is 16 to 31 December 2026. If you cannot see these numbers, START STATE NOT CLEAN: stop.
+
+## A. Report screen (title "Reports", More > Financial Reports, or the sidebar "Reports")
+| # | Control / step | Expected result |
+|---|---|---|
+| R1 | Tabs | **P & L, Balance Sheet, Cash Flow, Inventory** (only these four). |
+| R2 | Date pills | **This Month, Last Month, 3 Months, This Year, All Time, Custom**; they show only on **P & L** and **Cash Flow** (not on Balance Sheet or Inventory). |
+| R3 | The range text under the pills | This Month: 2026-12-01 to 2026-12-31; Last Month: 2026-11-01 to 2026-11-30. |
+| R4 | Pill **Custom** | Shows **From** and **To** date boxes (default today). Set From `2026-12-01`, To `2026-12-15`. |
+| R5 | On first load of a brand-new device | A grey "Downloading your data… reports appear when the first sync finishes." state may show instead of zeros. BY HAND (needs a second, empty browser profile). |
+
+## B. P & L (tab "P & L"), pill by pill
+Rows are in the **Breakdown** card; KPI cards at the top show Revenue, Expenses and Net Profit as whole numbers.
+
+| # | Pill | Revenue | Cost of Goods Sold | Gross Profit | Operating Expenses | Net Profit | VAT Collected |
+|---|---|---|---|---|---|---|---|
+| P1 | **This Month** | 383,000 (9 sales) | 255,500 | 127,500 | 768,500 | -641,000 (shown as (641,000) in the Breakdown, red) | 44,640 |
+| P2 | **Last Month** | 224,000 (5 sales) | 144,500 | 79,500 | 28,000 | 51,500 (green) | 30,600 |
+| P3 | **All Time** | 607,000 (14 sales) | 400,000 | 207,000 | 796,500 | -589,500 | 75,240 |
+| P4 | **3 Months** | same as All Time (607,000 / 400,000 / 207,000 / 796,500 / -589,500) | | | | | 75,240 |
+| P5 | **This Year** | same as All Time | | | | | 75,240 |
+| P6 | **Custom** 2026-12-01 to 2026-12-15 | 354,000 (8 sales) | 238,000 | 116,000 | 768,500 | -652,500 | 44,640 |
+| P7 | **Custom** 2026-11-30 to 2026-12-01 | 57,000 (2 sales) | 34,000 | 23,000 | 5,000 | 18,000 | 7,740 |
+
+| # | Control / step | Expected result |
+|---|---|---|
+| P8 | Margin percentages next to Gross Profit and Net Profit (This Month) | About **33.3%** and about **-167.4%**. Last Month about 35.5% and 23.0%. All Time about 34.1% and -97.1%. |
+| P9 | The Breakdown rows | "Revenue (9 sales)", "Cost of Goods Sold" and "Operating Expenses" in brackets, "Gross Profit", "Net Profit". |
+| P10 | Card **VAT Collected (18%)** | Shown with the note "Shown for reference only — held for tax remittance, not counted as revenue or profit." VAT is NOT inside Revenue. |
+| P11 | **Expenses by Category** (This Month), largest first | Bank Loan **700,000**, Maintenance 30,000, Transport 20,000, Advertising 12,000, Supplies 6,500. Last Month: Transport 15,000, Supplies 8,000, Other 5,000. All Time: Bank Loan 700,000, Transport 35,000, Maintenance 30,000, Supplies 14,500, Advertising 12,000, Other 5,000. |
+| P12 | **Monthly Trend** chart | Appears only for ranges with more than one month (All Time, 3 Months, This Year): two months (Nov 26, Dec 26), blue Revenue bars and green Net Profit bars; the December Net Profit bar is RED (a loss). Under it: "Red bars = months with a net loss". Not shown for This Month. |
+| P13 | A custom range with no data: From `2026-01-01`, To `2026-01-31` | All zeros, no "NaN", no "Infinity", no error. |
+| P14 | Sale 5 (23:50 on 30 Nov) and sale 14 (00:30 on 16 Dec) | Sale 5 is counted in Last Month; sale 14 in This Month (the P1/P2 numbers already prove it: 5 and 9 sales). |
+
+## C. Balance Sheet (tab "Balance Sheet": no date pills; a snapshot of all data)
+| # | Control / step | Expected result |
+|---|---|---|
+| B1 | Top card **Owner's Equity** ("Assets − Liabilities") | **1,006,240** (green). |
+| B2 | Section **Assets**: Cash on Hand (est.) | **(114,260)** or -114,260 (negative: all sales 682,240 minus all one-off expenses 796,500), with the note "Negative cash indicates more outflows are recorded than inflows". Fixed expenses and loans are NOT in this number. |
+| B3 | **Inventory Value** | **1,120,500** (stock at WHOLESALE price; it is higher than the Inventory tab's cost value 820,500, by design in this release). |
+| B4 | **Accounts Receivable** | 0. **Total Assets** 1,006,240. |
+| B5 | Section **Liabilities**: Accounts Payable (suppliers), Customer Credit (overpayments), Total Liabilities | All 0. |
+| B6 | The footer text | "This is a snapshot based on all recorded data — not filtered by date." |
+
+## D. Cash Flow (tab "Cash Flow", with date pills)
+| # | Pill | Cash In | Cash Out | Net Flow |
+|---|---|---|---|---|
+| C1 | **This Month** | 427,640 (sales totals including VAT) | 768,500 | (340,860) |
+| C2 | **Last Month** | 254,600 | 28,000 | 226,600 |
+| C3 | **All Time** | 682,240 | 796,500 | (114,260) |
+
+| # | Control / step | Expected result |
+|---|---|---|
+| C4 | Chart and list | "Weekly Cash Movement" bar chart (weeks start Monday) and a dated list of movements such as "Sale · cash" (+), "Sale · mobile money", "Expense · Transport" and "Expense · Bank Loan" (-700,000). |
+| C5 | Custom range 2026-01-01 to 2026-01-31 | "No cash transactions in this period." |
+| C6 | Loans and fixed expenses | Do NOT appear in Cash Flow (they are only in P & L). |
+
+## E. Inventory report (tab "Inventory": no date pills)
+| # | Control / step | Expected result |
+|---|---|---|
+| I1 | Top cards **Cost Value** ("what you paid"), **Wholesale** ("at wholesale"), **Retail Value** ("if sold retail") | **820,500**, **1,120,500**, **1,309,000** (whole numbers, on one line even on a narrow window). |
+| I2 | Two cards **Store** and **Warehouse** | **472,000** and **348,500** (cost values). |
+| I3 | Line under the cards | "6 products · 0 out of stock · 0 low stock". |
+| I4 | Filter pills **All, Low Stock, Out of Stock, Slow Movers** | All lists 6; **Low Stock** and **Out of Stock** are empty ("No products match this filter."); **Slow Movers** is empty too (every product sold in the last 60 days). |
+| I5 | Sort selector: **Sort: Cost ↓**, **Sort: Retail ↓**, **Sort: Qty ↓**, **Sort: Name** | Cost: first row "TEST Car battery 60Ah" (248,000), then Brake pads TEST-BP-1001 (189,000). Qty: Oil filter first (49). Name: the two "Brake pads" first. |
+| I6 | Product rows | Show the product name, part number (or "No part number"), last sold date, per-unit Cost / Wholesale / Retail, Store and Warehouse stock and their values. Example: TEST Oil filter: Store 29, Warehouse 20. |
+| I7 | Footer **Total — 6 products · 120 units** | Cost value **820,500**, Retail value **1,309,000**. |
+| I8 | Narrow window (about 380 px wide), cards Store/Warehouse | The number (for example 348,500) does not overflow its card and does not touch the label "WAREHOUSE". If you cannot resize: BY HAND. |
+
+## F. Things that are NOT in Reports (do not report as bugs)
+No export, print or share button on a report; the tabs AR Aging, AP Aging, Sales by Product and Sales by Category do not exist in the app (their code is unused). The text under "Financial Reports" in More still mentions them (note it as a wording problem in the More file).
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 10_more_appearance_import_export.md =====
+# 10. More incl. Appearance, import data and export: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **More incl. Appearance, import data and export**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file creates nothing except one downloaded backup file. It temporarily changes the Appearance setting (saved only in this browser) and you must put it back to **Glass** at the end (step M8).
+
+## A. The More page (title "More", bottom tab "More" or sidebar "More")
+| # | Control / step | Expected result |
+|---|---|---|
+| M1 | Section headings in order | **Appearance, Quick Actions, Transactions, Reports, Data, Settings, Backup & Restore**. |
+| M2 | **Appearance**: two buttons **Classic** and **Glass**, text "Applies at once. Saved on this device only." | **Glass** is selected (highlighted) by default. |
+| M3 | Click **Classic** | The look changes at once (plain classic style, solid blue header and white cards); Classic is now the highlighted button. Open Home and Inventory: they use the classic look too. |
+| M4 | Reload the page (F5) | Still Classic (it is remembered in this browser). |
+| M5 | Click **Glass** | The glass look returns at once and stays after a reload. |
+| M6 | **Quick Actions**: **Add Expense** ("Record rent, salaries, utilities, etc.") and **Record Payment** ("Log a payment from a customer or to a supplier") | Add Expense opens "Add Expense"; Record Payment opens "Record Payment". Go back after each. |
+| M7 | **Transactions**: **Sales History**, **Purchase History**, **Expense History**, **Payment History**, **Quotations**, **Returns** | They open: Sales, Purchases, Expenses, Payments, Quotations, Returns. Each page opens scrolled to the top. |
+| M8 | Set Appearance back to **Glass** (end of the file, if you changed it) | Glass selected. |
+
+## B. Reports, Data and Settings
+| # | Control / step | Expected result |
+|---|---|---|
+| M9 | **Financial Reports** | Opens Reports at the top of the page. NOTE the description text under it still says "P&L, Balance Sheet, Cash Flow, Inventory, AR/AP Aging, By Part, By Category"; AR/AP Aging, By Part and By Category do not exist in Reports. Report this as a **wording problem**, not a bug in Reports. |
+| M10 | **Customers (2)** ("Add or manage customer accounts and credit") | The count in the label is **2**; opens Customers. |
+| M11 | **Suppliers (0)** ("Add or manage suppliers and balances") | The count is **0** on the seed (it matches the real number); opens Suppliers. |
+| M12 | **Fixed Monthly Expenses** ("Configure recurring costs: rent, salaries, utilities") | Opens the fixed expenses page at the top. |
+| M13 | **Loans** ("Track each loan: monthly amount, start and end month") | Opens Loans at the top. |
+| M14 | Things that are NOT on More | No **Stock Transfer** entry (it is reached from Inventory > Transfer; the New Sale screen's red notice says "More → Stock Transfer", which does not exist: report as a wording problem), no Sign out, no Sync button. |
+
+## C. Backup & Restore
+| # | Control / step | Expected result |
+|---|---|---|
+| M15 | **Export Data** ("Download all your data as a JSON backup file") | Click it once: a download of `autoparts-backup-YYYY-MM-DD.json` starts (the date is today's Kigali date). Chrome may only show a download bubble. The FILE CONTENT (all tables present, including `fixed_expense_config` and `loans`) is **BY HAND**. |
+| M16 | **Import Data** ("Restore data from a backup file…") | Opens a file chooser: **BY HAND**. Hand test for the user: import the file from M15 and expect "Imported N records successfully."; import a file that is not JSON and expect "Import failed: …" and nothing broken. WARNING for the user: an import overwrites rows that have the same id, without asking. |
+| M17 | Text while importing | "Importing…" shows while a file is processed (BY HAND with M16). |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 11_search_global_and_in_list.md =====
+# 11. Search, global and in-list: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Search, global and in-list**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file creates nothing. It tests the global Search page and the search box on every list page, on the clean seed.
+
+## A. Global Search page (title "Search")
+Open it by clicking the search bar on Home ("Search invoices, parts, customers…"), or the header search icon (label "Search") on any page, or `#/search`. The box (placeholder "Invoice no., part number, customer, amount…") is focused when the page opens.
+
+| # | Type | Expected result |
+|---|---|---|
+| G1 | (nothing) | "Type at least 2 characters to search invoices, products, customers, suppliers, expenses and pages." |
+| G2 | `b` (1 character) | The same message (no results yet). |
+| G3 | `zzzzzz` | "No results for “zzzzzz”." |
+| G4 | `brake` | Group **Products (2)**: two "Brake pads" with part numbers TEST-BP-1001 (15,000) and TEST-BP-2002 (14,000). Group **Invoices / Sales (8)** (the 8 sales that contain a brake pad): the first 5 are shown and a link **Show all 8**; click it and all 8 appear. |
+| G5 | `TEST-BP-2002` | **Products (1)**; **Invoices / Sales (5)** (sales that contain that part). |
+| G6 | `bp-1001` (lower case, part of the part number) | Finds the first Brake pads (Products 1). |
+| G7 | `semi-metallic` (a word in a description) | Finds the second Brake pads. |
+| G8 | `wiper` | Finds "TEST Wiper blades" (a product without a part number). |
+| G9 | `D1000000` | **Invoices / Sales (14)** (all seed sales share this invoice number; show 5 and **Show all 14**). Note it only. |
+| G10 | `29000` and then `29,000` | Both find the same single sale (the 16 Dec sale, total 29,000). |
+| G11 | `700000` | **Expenses (1)**: the one-off Bank Loan expense (right side 700,000). |
+| G12 | `customer one` | **Customers (1)**: TEST Customer One; **Invoices / Sales (4)** for that customer. |
+| G13 | `+250 700 000 002` | **Customers (1)** TEST Customer Two. |
+| G14 | `2026-12-16` | Finds the 16 Dec sale. |
+| G15 | `loan` | Group **Pages** lists **Loans** (first) and the group **Expenses (1)** lists the Bank Loan expense. |
+| G16 | `import` | **Pages** lists **Stock / Products** (product import is a pop-up on the Inventory page, the **Import** button) and **More** (the "Import Data" backup restore). There is no separate import page. |
+| G17 | `csv` and `upload` | **Stock / Products** is listed under Pages (for `upload` also More). |
+| G18 | `report` and `profit` | Pages: **Financial Reports**. |
+| G19 | `stock` | Pages: **Stock / Products** and **Stock Transfer**. |
+| G20 | Click each kind of result once (Pages, a Product, a Sale, a Customer, an Expense) | Page: that page opens. Product: its **Edit Product** page. Sale: **Sale Detail**. Customer: the Customers list. Expense: the Expenses list. Go back after each. |
+| G21 | The clear button or deleting the text | Back to the "Type at least 2 characters…" message. |
+| G22 | Header search icon on the Search page itself | Not shown there (you are already on it). |
+
+## B. Search box on each list (clean seed)
+Each list page has its own box with a clear (x) button that appears when you type and empties the box when clicked.
+
+| # | Page and placeholder | Type | Expected result |
+|---|---|---|---|
+| L1 | Inventory: "Search name, SKU, part number, category…" | `brake` | 2 products. `ceramic` finds 1; `TEST-BP-2002` finds 1; `zzzz`: "No products match your search." |
+| L2 | Sales: "Search invoice no., customer, date, amount, item…" | `customer one`; `29000`; `TEST-BAT-60`; `battery` | 4 sales; 1 sale; 3 sales; 3 sales (default last 30 days). |
+| L3 | Customers: "Search name, phone, amount…" | `two`; `zzzz` | 1; "No customers match your search." |
+| L4 | Expenses: "Search description, category, date, amount…" | `loan`; `700,000`; `2026-12-03` | 1 each (the Bank Loan expense). |
+| L5 | Purchases: "Search supplier, date, amount…" | (the list is empty on the seed) | The box is present and does not crash when you type. |
+| L6 | Quotations: "Search customer, date, amount…" | same | Present, no crash. |
+| L7 | Returns: "Search reason, sale no., date, amount…" | same | Present, no crash. |
+| L8 | Payments: "Search note, method, date, amount…" | same | Present, no crash. |
+| L9 | Suppliers: "Search name, phone, amount…" | same | Present, no crash (no suppliers in the seed). |
+| L10 | Loans: "Search name, lender, amount…" | `zzz` | The box is ALWAYS shown, even with no loans; the list says "No loans match your search." with no crash. |
+| L11 | Product pickers (New Sale / New Purchase / New Quotation / Stock Transfer / New Return) | `bp-1001`, `ceramic`, `TEST-BP-2002` | Each finds the matching product (name, part number, description are searched). Close the picker without choosing. |
+| L12 | Pickers for customers and suppliers | a name or a phone number | Finds by both. |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: 12_sync_offline_and_back_online.md =====
+# 12. Sync, offline and back online: Claude in Chrome test prompt
+
+> **For you (not for Claude):** run `RESET_TEST_DB.sql` in the TEST project first, clear the site data of `localhost:5176`, sign in yourself, then paste everything below the line into Claude in Chrome. Read the README for the order.
+
+---
+
+You are testing the AutoParts Manager web app in Chrome, as a careful real user would. Test ONLY the category **Sync, offline and back online**. Use the real labels below. Report what you actually see, never what you expect.
+
+**FIRST LINE OF YOUR REPORT (mandatory):** `TEST app (localhost:5176, Supabase jkjyjterbjvmpbrxdryl)`. Check it before anything else: the page address must be `localhost:5176`, and every network request to Supabase must go to `jkjyjterbjvmpbrxdryl.supabase.co`. **If any other Supabase host appears, STOP at once, do nothing else, and report only that.**
+
+## Safety rules (obey all of them)
+1. Never type a password, never click "Sign out". If the app shows the Login screen, stop and tell the user to sign in by hand.
+2. Never click **Print**, **WhatsApp**, **Email** or **Print / Save as PDF** (the print dialog cannot be driven). Opening the invoice with **View invoice** and closing it with **x** is allowed.
+3. Create records only with names that start with **"TEST Btn"** (customers, suppliers, products, loans, tabs). For records that have no name field (sales, payments, expenses, returns, quotations), put "TEST Btn" in the salesman, note, description or reason field.
+4. Never edit, remove, void or delete a seed record (every seed name starts with "TEST", plus the two products named exactly "Brake pads"). Only records YOU created with "TEST Btn" may be changed, removed or voided.
+5. Do not clear browser data, do not change the Appearance setting unless a step says so, and do not touch other sites or tabs.
+6. Native browser pop-ups (window.confirm / alert, for example when removing a product or a loan) block the page and cannot be driven safely: do NOT trigger them. Mark any step that opens one as **BY HAND** and skip it.
+7. If something breaks (blank screen, error banner), take note of the exact text, then continue with the next step.
+8. Finish with a **short list of every record you created** (type, name or description, amount).
+
+## Starting state
+Seed data, freshly reset. Today is between 16 and 31 December 2026. Seed: 6 products, 2 customers (TEST Customer One, TEST Customer Two), 0 suppliers, 14 sales (25 Nov to 16 Dec), 8 expenses, 0 loans, 0 fixed expenses. Baseline P&L (Reports > P & L): This Month Revenue 383,000, Cost of Goods Sold 255,500, Gross Profit 127,500, Operating Expenses 768,500, Net Profit -641,000.
+**Step 0:** open Reports > P & L > This Month and confirm Net Profit is -641,000. If it is not, STOP and write "START STATE NOT CLEAN"; the user must run RESET_TEST_DB.sql first.
+
+## Amounts
+Money is shown as whole francs with thousands commas (for example 383,000). Invoices keep cents when a value has cents.
+
+## Tables below
+Each row is one thing to do. "Expected" is what the app should do. Mark each row **PASS**, **FAIL** (write what you saw), **BY HAND** (Chrome cannot do it: real clipboard paste, print dialog, file chooser, download check, phone-only feature), or **BLOCKED** (could not reach it; say why). Do not skip a row.
+
+This file creates a few small "TEST Btn" records and checks that they reach the TEST Supabase project. The app syncs only when it opens (page load), when the connection comes back, and every 5 minutes; saving a record does NOT sync it at once. So after each save you reload the page to trigger a sync. If you can read network requests, use them; if not, mark the "network" parts BY HAND.
+
+Known and harmless: every sync re-sends ALL sale items, purchase items, quotation items and return items again (they have no "synced" flag). Do not report that as a bug.
+
+## A. First download (after a reset)
+| # | Control / step | Expected result |
+|---|---|---|
+| Y0 | The user has run RESET_TEST_DB.sql and cleared the site data of localhost:5176, then signed in. Wait 20 seconds on Home | Counters **Products 6, Customers 2, Sales 14** (all seed data was downloaded). Reports > P & L > This Month shows Net Profit -641,000. No yellow "not yet synced" banner. |
+
+## B. Local save, then upload
+| # | Control / step | Expected result |
+|---|---|---|
+| Y1 | Add Expense: Category **Other**, Amount `100`, Description `TEST Btn sync 1`, Save. Open Home | A yellow banner reads "1 change not yet synced — will upload when online." (If the 5-minute sync already ran, the banner is gone: also PASS; say so.) |
+| Y2 | Reload the page (F5), wait 10 seconds, open Home | The banner is gone. Network (if readable): a request to `jkjyjterbjvmpbrxdryl.supabase.co/rest/v1/expenses` (POST with `on_conflict=id`) went out, and its status is 200 or 201. No red "Sync error" text anywhere. |
+| Y3 | More > Loans: add a loan Name `TEST Btn Loan Sync`, Amount `1000`, Start month `2026-12`, no end month. Open Home | Banner "1 change not yet synced" (loans are counted). |
+| Y4 | Reload, wait 10 seconds, open Home | Banner gone; Network: a request to `/rest/v1/loans`. |
+| Y5 | More > Fixed Monthly Expenses: set **Other (Fixed)** to `1`, Save Configuration. Open Home | Banner "1 change not yet synced" (fixed expenses are counted too). |
+| Y6 | Reload, wait 10 seconds | Banner gone; Network: a request to `/rest/v1/fixed_expense_config`. Then set Other (Fixed) back to `0`, Save, reload once more. |
+| Y7 | Inventory > + Add: name `TEST Btn Sync Part`, Part number `TEST-BTN-7`, Retail `1000`, Store Qty `2`. Reload; wait 10 s | Network: `/rest/v1/products` upsert, status 200/201. |
+| Y8 | Open `TEST Btn Sync Part`, switch **Active** OFF, **Save Changes**. Reload, wait 10 s | Network: a `/rest/v1/products` request again (the removal is uploaded). |
+| Y9 | Reload twice more and wait 10 seconds each time | The product stays **inactive** (open it: the Active switch is OFF; it is hidden from the product list unless **Show inactive** is on; it is not offered in New Sale). It must NEVER come back as active by itself. |
+| Y10 | Reload after saving anything | The saved records are still there (the data is kept in this browser). |
+
+## C. Tests BY HAND (need a second device, a second browser profile, or the DevTools network switch)
+Use a second browser profile (its own local database) signed in to the SAME TEST account on `localhost:5176` as "device B"; this browser is "device A".
+
+| # | Step | Expected result |
+|---|---|---|
+| Z1 | BY HAND. On A add a loan `TEST Btn Loan Z`, reload A; reload B (wait 10 s) | B shows the loan in Loans and the same Reports numbers as A. |
+| Z2 | BY HAND. On A remove that loan (Remove pop-up), reload A, then reload B | B drops the loan; B's Reports numbers return to the previous values. |
+| Z3 | BY HAND. On A save fixed expenses, reload A, reload B | B's Fixed Monthly Expenses page shows the same amounts. Reports agree on both. |
+| Z4 | BY HAND. On A deactivate `TEST Btn Sync Part` (Active OFF), reload A, reload B | B hides it from New Sale; B's Show inactive lists it as Inactive. Re-activate on A: B offers it again. |
+| Z5 | BY HAND. On B make a sale of a TEST Btn product, reload B, reload A | A's stock and Today's Sales show the sale. |
+| Z6 | BY HAND. DevTools > Network > **Offline** on A. Reload (the app must still open), make an expense `TEST Btn offline` | The expense saves; Home shows "1 change not yet synced". |
+| Z7 | BY HAND. Switch Network back to **No throttling** (online) | Within a few seconds the banner disappears and the expense reaches B after B reloads. |
+| Z8 | BY HAND. A brand-new empty browser profile signs in and opens Reports first | Shows "Downloading your data… reports appear when the first sync finishes." and then the correct numbers (never zeros that stay). |
+| Z9 | BY HAND. Deploy test: the user starts a second app version; an open tab reloads itself within about 30 seconds | A half-typed sale in an open tab is lost on that reload (known); saved data is not. |
+
+## Final report format
+Start with the mandatory first line. Then one table, one row per step above:
+
+| # | Step | PASS / FAIL / BY HAND / BLOCKED | What you saw (only for FAIL, BY HAND, BLOCKED) |
+|---|---|---|---|
+
+Then: **Totals** (how many PASS / FAIL / BY HAND / BLOCKED), **Top problems** (up to 5, worst first, with the exact text on screen), and **Records created** (every "TEST Btn" record: type, name or description, amount).
+===== FILE: README.md =====
+# release-tests: how to use these files
+
+1. **`MARK_TEST_PROJECT.sql`**: paste it ONCE into the SQL Editor of the **TEST** Supabase project (never the real one; it refuses to run if the project holds real-looking products).
+2. **`RESET_TEST_DB.sql`**: paste it into the TEST project before every test file; it refuses to run unless the marker from step 1 exists, wipes only app rows, reloads the seed and ends with a check query (expected numbers are in its comments). Afterwards clear the site data of `localhost:5176` and sign in again yourself.
+3. **`01_*.md` to `12_*.md`**: each one is a ready-to-paste prompt for Claude in Chrome (one category per file); run them one at a time, each after a reset, because some of them create "TEST Btn" records and change the numbers.
+4. Steps marked **BY HAND** (print dialog, file pickers, downloads, pop-up confirmations, a second device, offline mode) are yours to do; the prompt tells Claude to skip them and list them.
+5. Never paste a password or a key into a prompt; the files are untracked and are meant for the TEST project only (`localhost:5176`, Supabase `jkjyjterbjvmpbrxdryl`).
